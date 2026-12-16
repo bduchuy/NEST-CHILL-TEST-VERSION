@@ -96,3 +96,21 @@ Lỗi trả về `{ "ok": false, "error": "<mã>", "message": "<nội dung tiế
 - Vercel giới hạn body 4.5 MB. Trước khi gửi, nên thu nhỏ ảnh bằng canvas về cạnh dài khoảng 1600 px và xuất JPEG chất lượng 0.85. Cỡ này đủ để đọc chữ trên màn hình đơn.
 - Bảo mật: endpoint này sử dụng quota API nên không nên để mở hoàn toàn. Đặt `ALLOWED_ORIGINS` là tên miền của app (origin phải khớp chính xác, ví dụ `https://nest-chill.vercel.app`) để chặn gọi từ trang web khác. Cách này không chặn được script tự gọi trực tiếp, vì vậy nên bật thêm Rate Limiting trong Vercel Firewall cho đường dẫn `/api/parse-order`, hoặc bật Deployment Protection nếu chỉ dùng nội bộ.
 - Kết quả do AI đọc nên có thể sai ở ảnh mờ, bị che hoặc tiếng lóng. Luôn cho người dùng xem lại trước khi lưu.
+
+
+## Vision AI dự phòng (Gemini + Groq)
+
+Hai endpoint `/api/parse-menu` và `/api/parse-order` sử dụng chung `api/_lib/vision.js`:
+
+1. Ưu tiên Gemini nếu có `GEMINI_API_KEY`, giữ model `gemini-2.5-flash` hiện tại.
+2. Nếu Gemini lỗi, hết quota/rate limit hoặc trả JSON không hợp lệ, tự động thử Groq Vision nếu đã cấu hình.
+3. Kết quả được chuẩn hóa thành JSON trước khi chạy logic đối chiếu menu/đơn hiện tại. Không thay đổi cấu trúc dữ liệu chính mà giao diện đang dùng; response thành công có thêm trường `provider` để nhận biết nhà cung cấp.
+
+### Cấu hình trên Vercel
+
+- `GEMINI_API_KEY`: khóa Google AI Studio (không bắt buộc nếu chỉ dùng Groq).
+- `GROQ_API_KEY`: khóa Groq, tạo tại [Groq Console](https://console.groq.com/keys).
+- `GROQ_VISION_MODEL`: tùy chọn; mặc định `meta-llama/llama-4-scout-17b-16e-instruct`. Cần chọn model Vision đang được Groq hỗ trợ và bật cho tài khoản của bạn.
+- Phải cấu hình ít nhất một trong hai API key. Thêm biến cho Production/Preview/Development phù hợp rồi redeploy.
+
+Các gói miễn phí có quota và rate limit; fallback tận dụng hạn mức của nhiều nhà cung cấp, không tạo ra API miễn phí vô hạn. Kết quả OCR vẫn cần người dùng kiểm tra trước khi lưu.
