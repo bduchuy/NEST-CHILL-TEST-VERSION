@@ -407,6 +407,17 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 @media (prefers-reduced-motion:no-preference){.selpanel{animation:selIn .16s var(--ease);transform-origin:top center}.selwrap.up .selpanel{transform-origin:bottom center}}
 @keyframes selIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 @media (max-width:700px){.selpanel{min-width:0;max-height:min(280px,38vh)}.selopt{padding:12px}}
+/* ---------- Chuyển trang: nội dung trượt theo hướng của tab, tiêu đề đổi mượt ---------- */
+@keyframes pageInFwd{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pageInBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  #page-orders.enter-fwd,#page-menu.enter-fwd,#page-dashboard.enter-fwd{animation:pageInFwd .34s var(--ease) both}
+  #page-orders.enter-back,#page-menu.enter-back,#page-dashboard.enter-back{animation:pageInBack .34s var(--ease) both}
+  .toolbar-caption.enter-fwd,.toolbar-caption.enter-back{animation:capIn .3s var(--ease) both}
+  .navdropdown-panel button svg{transition:transform .22s var(--ease)}
+  .navdropdown-panel button[aria-current="page"] svg{transform:translateY(-1px) scale(1.08)}
+}
 </style>
 
 <div class="wrap">
@@ -1782,9 +1793,24 @@ $('btnReport').onclick=function(){
 
 /* ---------- Điều hướng trang, quản lý menu và dashboard ---------- */
 var activePage='orders',editingMenuName=null;
+var PAGE_ORDER=['orders','menu','dashboard'];
+function playPageEnter(page,prev){
+  if(page===prev||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+  var dir=PAGE_ORDER.indexOf(page)>PAGE_ORDER.indexOf(prev)?'enter-fwd':'enter-back';
+  [$('page-'+page),document.querySelector('.toolbar-caption')].forEach(function(el){
+    if(!el)return;
+    el.classList.remove('enter-fwd','enter-back');
+    void el.offsetWidth;
+    el.classList.add(dir);
+    el.addEventListener('animationend',function done(){el.classList.remove('enter-fwd','enter-back');el.removeEventListener('animationend',done)});
+  });
+  if(window.scrollY>140)window.scrollTo({top:0,behavior:'smooth'});
+}
 function showPage(page){
+  var prevPage=activePage;
   activePage=page;
   ['orders','menu','dashboard'].forEach(function(k){$('page-'+k).hidden=k!==page});
+  playPageEnter(page,prevPage);
   var caption={
     orders:['Đơn và tem Food App','Nhập đơn GrabFood, ShopeeFood, beFood, Xanh SM, xem tem 50x30 mm và tải file in cho máy ZYWELL.'],
     menu:['Quản lý Menu','Chỉnh sửa danh sách món, nhóm, giá theo size và các tùy chọn áp dụng khi nhập đơn. Có thể nhập nhanh từ ảnh menu.'],
