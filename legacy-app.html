@@ -834,7 +834,76 @@ function printFile(tems){
    '.bar{padding:10px;font:14px Arial;background:#eee}.bar button{font:inherit;padding:8px 14px}'+
    '@media screen{body{background:#ddd}.tem{margin:10px auto;box-shadow:0 1px 4px #0004}}@media print{.bar{display:none}}'+
    '</style></head><body><div class="bar"><button onclick="print()">In '+tems.length+' tem</button> Chọn khổ giấy 50 x 30 mm, lề 0 trong cửa sổ in.</div>'+body+
-   '<script>document.querySelectorAll(".fit").forEach(function(e){var s=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&s>4&&n<40){s-=.4;e.style.fontSize=s+"px";n++}})<\/script></body></html>';
+   '<script>document.querySelectorAll(".fit").forEach(function(e){var s=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&s>4&&n<40){s-=.4;e.style.fontSize=s+"px";n++}})<\/script>
+<style id="rox-inspired-motion">
+/* Inspired by Rox's restrained, editorial motion: reveal, stagger, hover and state transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  .top { animation: nx-intro .7s cubic-bezier(.2,.75,.25,1) both; }
+  .stats > *, .layout > .card, .layout > main, .temsec,
+  .page-panel .card, .page-panel .dash-cards > *, .dashboard-grid > .card {
+    opacity: 0; transform: translate3d(0,18px,0);
+    transition: opacity .65s cubic-bezier(.2,.75,.25,1), transform .65s cubic-bezier(.2,.75,.25,1);
+    transition-delay: var(--nx-delay, 0ms);
+  }
+  .nx-revealed { opacity: 1 !important; transform: translate3d(0,0,0) !important; }
+  .card, .stat, .dash-card, .menu-admin-group, .order-item, .order-card {
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  .card:hover, .stat:hover, .dash-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    box-shadow: 0 10px 28px rgba(20,32,26,.055);
+  }
+  .btn, .chip, a, .navdropdown-panel button {
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .btn:not(:disabled):hover, .navdropdown-panel button:hover { transform: translateY(-1px); }
+  .btn:not(:disabled):active, .chip:not(:disabled):active { transform: translateY(0) scale(.985); }
+  .navdropdown-panel { transform-origin: top right; }
+}
+@keyframes nx-intro { from {opacity:0;transform:translate3d(0,-10px,0)} to {opacity:1;transform:translate3d(0,0,0)} }
+@media (prefers-reduced-motion: reduce) {
+  #rox-inspired-motion ~ * { scroll-behavior: auto !important; }
+}
+</style>
+<script id="rox-inspired-motion-runtime">
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var selector = '.stats > *, .layout > .card, .layout > main, .temsec, .page-panel .card, .page-panel .dash-cards > *, .dashboard-grid > .card';
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('nx-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    if (root.matches && root.matches(selector) && !root.classList.contains('nx-motion-ready')) {
+      root.classList.add('nx-motion-ready');
+      observer.observe(root);
+    }
+    root.querySelectorAll(selector).forEach(function (el) {
+      if (el.classList.contains('nx-motion-ready')) return;
+      el.classList.add('nx-motion-ready');
+      observer.observe(el);
+    });
+  }
+  scan(document);
+  new MutationObserver(function (records) {
+    records.forEach(function (record) {
+      record.addedNodes.forEach(function (node) { if (node.nodeType === 1) scan(node); });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', function (event) {
+    var page = event.target.closest && event.target.closest('[data-page]');
+    if (page) requestAnimationFrame(function () { scan(document.getElementById('page-' + page.dataset.page)); });
+  });
+})();
+</script>
+
+</body></html>';
 }
 
 /* ---------- Vẽ giao diện ---------- */
