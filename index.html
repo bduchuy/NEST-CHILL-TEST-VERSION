@@ -55,7 +55,7 @@ h2{font-size:16px;font-weight:700;letter-spacing:-.005em}
 .banner{display:block;width:100%;height:auto;aspect-ratio:1600/210;min-height:84px;object-fit:cover;object-position:50% 62%;border-radius:20px}
 
 /* ---------- Điều hướng: tab ngang cố định ở trên (desktop), thanh tab ở dưới (điện thoại) ---------- */
-.navdropdown{position:sticky;top:0;z-index:30;margin:10px -16px 0;padding:0 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navdropdown{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:30;margin:10px -16px 0;padding:0 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .navtoggle{display:none}
 .navdropdown-panel{display:flex;gap:4px;padding:0;margin:0;background:transparent;border:0;box-shadow:none}
 .navdropdown-panel button{position:relative;display:flex;align-items:center;gap:9px;height:var(--nav-h);padding:0 16px;border:0;border-radius:0;background:transparent;color:var(--muted);font-weight:600;font-size:14.5px;text-align:left}
@@ -70,11 +70,11 @@ h2{font-size:16px;font-weight:700;letter-spacing:-.005em}
 .navarrow{display:none}
 
 /* ---------- Tiêu đề trang ---------- */
-.titlebar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;justify-content:space-between;padding:26px 0 20px}
-.toolbar-caption{display:flex;flex:1 1 320px;flex-direction:column;gap:6px;min-width:0}
+.titlebar{display:block;padding:26px 0 20px}
+.toolbar-caption{display:flex;width:100%;flex-direction:column;gap:6px;min-width:0}
 .toolbar-caption strong{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(28px,4.2vw,40px);line-height:1.08;letter-spacing:-.02em;font-optical-sizing:auto}
-.toolbar-caption-description{max-width:62ch;font-size:13.5px;line-height:1.55;color:var(--muted)}
-.data-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.toolbar-caption-description{font-size:13.5px;line-height:1.55;color:var(--muted)}
+.data-tools{display:flex;flex:none;gap:8px;justify-content:flex-end;margin-left:auto}
 .sync{display:none}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
 .sync.ok i{background:var(--done)}
@@ -305,7 +305,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   .navdropdown-panel button{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:0 4px;font-size:12px}
   .navdropdown-panel button::after{left:30%;right:30%;top:-1px;bottom:auto;height:3px;border-radius:0 0 3px 3px}
   .titlebar{padding:20px 0 16px}
-  .data-tools{justify-content:flex-start}
+  .navdropdown{display:block;padding:12px 0 0}
+  .data-tools{justify-content:flex-start;margin-left:0}
   .data-note{text-align:left}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .stat{padding:10px 12px 9px;border-radius:14px}
@@ -431,6 +432,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <button type="button" data-page="menu"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8l1.2-4.5H15"/></svg></span><span><b>Menu</b><small>Chỉnh sửa món, giá, size và tùy chọn</small></span></button>
       <button type="button" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span><b>Dashboard</b><small>Tổng quan hoạt động kinh doanh</small></span></button>
     </div>
+    <div class="data-tools" aria-label="Quản lý dữ liệu">
+    <button class="btn small" id="btnExportJson" type="button">↓ Xuất JSON</button>
+    <button class="btn small" id="btnImportJson" type="button">↑ Nhập JSON</button>
+    <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
+    </div>
   </nav>
   <div class="titlebar">
     <span class="sync sr" id="sync" role="status" aria-live="polite"><i></i><span id="syncTxt">Đang kết nối…</span></span>
@@ -440,11 +446,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     <span class="toolbar-caption-description" id="toolbarCaptionDescription">Nhập đơn GrabFood, ShopeeFood, beFood, Xanh SM, xem tem 50x30 mm và tải file in cho máy ZYWELL.</span>
     </div>
 
-    <div class="data-tools" aria-label="Quản lý dữ liệu">
-    <button class="btn small" id="btnExportJson" type="button">↓ Xuất JSON</button>
-    <button class="btn small" id="btnImportJson" type="button">↑ Nhập JSON</button>
-    <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
-    </div>
 
   </div>
 
