@@ -381,6 +381,32 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .appname{filter:brightness(1.5)}}
 :root[data-theme="dark"] .appname{filter:brightness(1.5)}
+/* ---------- Dropdown tự vẽ (thay danh sách mặc định của trình duyệt) ---------- */
+.selwrap{position:relative;min-width:0}
+.tools .selwrap{flex:0 1 210px}
+.selwrap.open{z-index:25}
+.selwrap>select{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.seltrigger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:9px 12px;text-align:left;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.seltrigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seltrigger.placeholder>span{color:color-mix(in srgb,var(--muted) 78%,transparent)}
+.seltrigger svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+.selwrap.open .seltrigger{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.selwrap.open .seltrigger svg{transform:rotate(180deg)}
+.seltrigger:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.seltrigger:disabled{opacity:.5;cursor:not-allowed}
+.selpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:1;max-height:min(300px,42vh);overflow:auto;overscroll-behavior:contain;padding:6px;margin:0;list-style:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow-pop);min-width:max-content}
+.selwrap.up .selpanel{top:auto;bottom:calc(100% + 6px)}
+.selpanel[hidden]{display:none!important}
+.selopt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;line-height:1.35}
+.selopt.ph{color:var(--muted)}
+.selopt[aria-selected="true"]{font-weight:700;background:var(--accent-soft)}
+.selopt[aria-selected="true"]::after{content:"";flex:none;width:14px;height:8px;margin-top:-3px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+.selopt.active{background:var(--surface2)}
+.selopt[aria-selected="true"].active{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.selopt[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:no-preference){.selpanel{animation:selIn .16s var(--ease);transform-origin:top center}.selwrap.up .selpanel{transform-origin:bottom center}}
+@keyframes selIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:700px){.selpanel{min-width:0;max-height:min(280px,38vh)}.selopt{padding:12px}}
 </style>
 
 <div class="wrap">
@@ -1895,4 +1921,109 @@ setSync();renderForm();render();initData();
 })();
 </script>
 
+<script>
+/* Dropdown tự vẽ: bọc mỗi <select> bằng nút + danh sách; <select> gốc vẫn giữ nguyên giá trị và sự kiện change cho logic của app */
+(function(){
+  var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var uid=0,openWrap=null;
+  function enhance(sel){
+    if(sel.dataset.dd||sel.multiple||sel.closest('[data-dd-skip]'))return;
+    sel.dataset.dd='1';
+    var wrap=document.createElement('div');wrap.className='selwrap';
+    sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);
+    sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+    var id=++uid,lab=sel.id&&document.querySelector('label[for="'+sel.id+'"]');
+    if(lab&&!lab.id)lab.id='ddl'+id;
+    var btn=document.createElement('button');btn.type='button';btn.className='seltrigger';
+    btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+    if(lab)btn.setAttribute('aria-labelledby',lab.id);
+    btn.innerHTML='<span></span>'+CHEV;
+    var panel=document.createElement('ul');panel.className='selpanel';panel.id='ddp'+id;panel.setAttribute('role','listbox');panel.hidden=true;
+    if(lab)panel.setAttribute('aria-labelledby',lab.id);
+    btn.setAttribute('aria-controls',panel.id);
+    wrap.appendChild(btn);wrap.appendChild(panel);
+    var active=-1,typed='',typedAt=0;
+    function opts(){return Array.prototype.slice.call(sel.options)}
+    function label(){var o=sel.options[sel.selectedIndex];return o?o.text:''}
+    function sync(){
+      var o=sel.options[sel.selectedIndex];
+      btn.firstChild.textContent=label();
+      btn.classList.toggle('placeholder',!o||o.value==='');
+      btn.disabled=sel.disabled;
+    }
+    function build(){
+      panel.innerHTML='';
+      opts().forEach(function(o,i){
+        var li=document.createElement('li');li.className='selopt'+(o.value===''?' ph':'');li.setAttribute('role','option');
+        li.id=panel.id+'o'+i;li.dataset.i=i;li.textContent=o.text;
+        li.setAttribute('aria-selected',String(i===sel.selectedIndex));
+        if(o.disabled)li.setAttribute('aria-disabled','true');
+        panel.appendChild(li);
+      });
+    }
+    function setActive(i,scroll){
+      var items=panel.children;if(!items.length)return;
+      if(active>=0&&items[active])items[active].classList.remove('active');
+      active=Math.max(0,Math.min(items.length-1,i));
+      var el=items[active];el.classList.add('active');btn.setAttribute('aria-activedescendant',el.id);
+      if(scroll!==false)el.scrollIntoView({block:'nearest'});
+    }
+    function open(){
+      if(sel.disabled)return;
+      if(openWrap&&openWrap!==wrap)openWrap._close();
+      build();panel.hidden=false;wrap.classList.add('open');btn.setAttribute('aria-expanded','true');openWrap=wrap;
+      var r=wrap.getBoundingClientRect(),navTop=window.innerWidth<=700?window.innerHeight-80:window.innerHeight;
+      wrap.classList.toggle('up',navTop-r.bottom<Math.min(300,panel.scrollHeight+12)&&r.top>navTop-r.bottom);
+      setActive(sel.selectedIndex>=0?sel.selectedIndex:0);
+    }
+    function close(focus){
+      if(panel.hidden)return;
+      panel.hidden=true;wrap.classList.remove('open','up');btn.setAttribute('aria-expanded','false');btn.removeAttribute('aria-activedescendant');
+      if(openWrap===wrap)openWrap=null;active=-1;if(focus)btn.focus();
+    }
+    wrap._close=close;
+    function choose(i){
+      var o=sel.options[i];if(!o||o.disabled)return;
+      var changed=sel.selectedIndex!==i;
+      sel.selectedIndex=i;sync();close(true);
+      if(changed)sel.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    function move(from,dir){var n=sel.options.length,i=from;do{i+=dir}while(i>=0&&i<n&&sel.options[i].disabled);return i<0||i>=n?from:i}
+    btn.addEventListener('click',function(){panel.hidden?open():close(true)});
+    panel.addEventListener('mousedown',function(e){e.preventDefault()});
+    panel.addEventListener('click',function(e){var li=e.target.closest('.selopt');if(li)choose(+li.dataset.i)});
+    panel.addEventListener('mousemove',function(e){var li=e.target.closest('.selopt');if(li&&+li.dataset.i!==active)setActive(+li.dataset.i,false)});
+    btn.addEventListener('keydown',function(e){
+      var k=e.key,isOpen=!panel.hidden;
+      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(!isOpen)open();else setActive(move(active,k==='ArrowDown'?1:-1))}
+      else if(k==='Home'&&isOpen){e.preventDefault();setActive(0)}
+      else if(k==='End'&&isOpen){e.preventDefault();setActive(panel.children.length-1)}
+      else if((k==='Enter'||k===' ')&&isOpen&&!(k===' '&&typed)){e.preventDefault();choose(active)}
+      else if(k==='Escape'&&isOpen){e.preventDefault();e.stopPropagation();close(true)}
+      else if(k==='Tab'&&isOpen){close(false)}
+      else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        var now=Date.now();typed=(now-typedAt>700?'':typed)+k.toLowerCase();typedAt=now;
+        var list=opts(),start=isOpen?active:sel.selectedIndex,hit=-1;
+        for(var j=1;j<=list.length;j++){var idx=(start+(typed.length>1?0:j))%list.length;if(list[idx].text.toLowerCase().indexOf(typed)===0&&!list[idx].disabled){hit=idx;break}}
+        if(hit>=0){e.preventDefault();if(!isOpen)open();setActive(hit)}
+      }
+    });
+    sel.addEventListener('focus',function(){btn.focus()});
+    sel.addEventListener('change',sync);
+    new MutationObserver(function(){sync();if(!panel.hidden)build()}).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+    sel._ddSync=sync;sync();
+  }
+  /* App gán select.value / selectedIndex bằng code, nên đồng bộ lại nhãn ngay sau mỗi lần gán */
+  ['value','selectedIndex'].forEach(function(p){
+    var d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,p);
+    Object.defineProperty(HTMLSelectElement.prototype,p,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){d.set.call(this,v);if(this._ddSync)this._ddSync()}});
+  });
+  function scan(root){Array.prototype.forEach.call((root.querySelectorAll?root.querySelectorAll('select'):[]),enhance);if(root.tagName==='SELECT')enhance(root)}
+  scan(document);
+  new MutationObserver(function(ms){ms.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)scan(n)})})}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('mousedown',function(e){if(openWrap&&!openWrap.contains(e.target))openWrap._close()});
+  document.addEventListener('focusin',function(e){if(openWrap&&!openWrap.contains(e.target))openWrap._close()});
+  window.addEventListener('resize',function(){if(openWrap)openWrap._close()});
+})();
+</script>
 </body></html>
