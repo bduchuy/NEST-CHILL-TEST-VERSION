@@ -839,8 +839,8 @@ function printFile(tems){
 /* Inspired by Rox's restrained, editorial motion: reveal, stagger, hover and state transitions. */
 @media (prefers-reduced-motion: no-preference) {
   .top { animation: nx-intro .7s cubic-bezier(.2,.75,.25,1) both; }
-  .stats > *, .layout > .card, .layout > main, .temsec,
-  .page-panel .card, .page-panel .dash-cards > *, .dashboard-grid > .card {
+  html.nx-motion-enabled .stats > *, html.nx-motion-enabled .layout > .card, html.nx-motion-enabled .layout > main, html.nx-motion-enabled .temsec,
+  html.nx-motion-enabled .page-panel .card, html.nx-motion-enabled .page-panel .dash-cards > *, html.nx-motion-enabled .dashboard-grid > .card {
     opacity: 0; transform: translate3d(0,18px,0);
     transition: opacity .65s cubic-bezier(.2,.75,.25,1), transform .65s cubic-bezier(.2,.75,.25,1);
     transition-delay: var(--nx-delay, 0ms);
@@ -870,6 +870,7 @@ function printFile(tems){
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('nx-motion-enabled');
   var selector = '.stats > *, .layout > .card, .layout > main, .temsec, .page-panel .card, .page-panel .dash-cards > *, .dashboard-grid > .card';
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
