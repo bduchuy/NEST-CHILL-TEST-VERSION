@@ -3,6 +3,7 @@
 <meta name="claude:search" content="Công cụ nhập đơn từ GrabFood, ShopeeFood, beFood, Xanh SM cho quán nước yến, cà phê, matcha, trà. Nhập món, chọn size, xem tem 50x30mm, tải file in tem, theo dõi trạng thái đơn và doanh thu trong ngày. Có bộ lọc trạng thái đơn và xuất báo cáo Excel theo ngày, tuần, tháng.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Bố cục: thanh trạng thái trên cùng; trái là form nhập đơn (dính khi cuộn), phải là danh sách đơn; dưới cùng là bảng xem tem. */
@@ -833,7 +834,213 @@ function printFile(tems){
    '.l1{font-size:6.5pt;font-weight:700}.l1 span{font-weight:400}.l2{font-size:6pt;color:#6b6b6b}.l3{font-size:10pt;font-weight:700;margin:.3mm 0}.l4,.l5{font-size:7.5pt}.l6{font-size:6pt;font-style:italic}'+
    '.bar{padding:10px;font:14px Arial;background:#eee}.bar button{font:inherit;padding:8px 14px}'+
    '@media screen{body{background:#ddd}.tem{margin:10px auto;box-shadow:0 1px 4px #0004}}@media print{.bar{display:none}}'+
-   '</style></head><body><div class="bar"><button onclick="print()">In '+tems.length+' tem</button> Chọn khổ giấy 50 x 30 mm, lề 0 trong cửa sổ in.</div>'+body+
+   '
+/* ---------- MONTE COASTAL DESIGN OVERRIDES ---------- */
+/* Visual-only layer: preserve existing DOM hooks, data attributes and application behavior. */
+:root{
+  color-scheme:light!important;
+  --bg:#f8f4e9;
+  --surface:#f8f4e9;
+  --surface2:#ffffff;
+  --ink:#000000;
+  --muted:#666666;
+  --line:#e5e7eb;
+  --accent:#b84b30;
+  --accent-ink:#b84b30;
+  --accent-soft:#f8f4e9;
+  --new:#8a5a00; --new-bg:#fff2cc;
+  --printed:#245b91; --printed-bg:#e7eff8;
+  --done:#286b45; --done-bg:#e7f1e9;
+  --cancel:#a4262c; --cancel-bg:#f5e8e7;
+  --danger:#a4262c; --warn-bg:#fff2cc;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-display:'Playfair Display',Georgia,'Times New Roman',serif;
+  --font-data:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  color-scheme:light!important;
+  --bg:#f8f4e9;--surface:#f8f4e9;--surface2:#ffffff;--ink:#000000;--muted:#666666;--line:#e5e7eb;
+  --accent:#b84b30;--accent-ink:#b84b30;--accent-soft:#f8f4e9;
+  --new:#8a5a00;--new-bg:#fff2cc;--printed:#245b91;--printed-bg:#e7eff8;
+  --done:#286b45;--done-bg:#e7f1e9;--cancel:#a4262c;--cancel-bg:#f5e8e7;
+  --danger:#a4262c;--warn-bg:#fff2cc;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:14px;line-height:1.5;letter-spacing:.01em;
+}
+.wrap{max-width:1200px}
+h1,h2,h3,.toolbar-caption strong,.navdropdown-panel b,.current-page{
+  font-family:var(--font-display);font-weight:600;letter-spacing:.015em;
+}
+h2{font-size:20px;line-height:1.2}
+h3{line-height:1.25}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Compact terracotta masthead: retains the existing company banner and all header actions. */
+.top{
+  width:calc(100% + 32px);margin:0 -16px 28px;padding:20px 24px 18px;
+  background:var(--accent);color:var(--surface);border:0;border-radius:0;
+}
+.banner{
+  display:block;width:min(100%,520px);max-height:90px;height:auto;object-fit:contain;
+  margin:0 auto 14px;border:0;border-radius:0;background:transparent;
+}
+.titlebar{margin-top:0}
+.head-tools{gap:12px}
+.toolbar-caption{color:var(--surface);margin-left:2px}
+.toolbar-caption strong{font-size:19px;font-weight:500;letter-spacing:.02em}
+.toolbar-caption-description{color:#f8f4e9;font-size:11px;line-height:1.4}
+.sync{color:var(--surface)}
+.data-tools{gap:8px}
+.top .btn,.top .btn.primary,.top .btn.ghost{
+  color:var(--surface);background:transparent;border:1.5px solid rgba(248,244,233,.85);
+}
+.top .btn:hover{background:transparent;color:var(--surface);border-color:#fff;box-shadow:none}
+.navdropdown-panel{
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:14px;box-shadow:none;padding:7px;
+}
+.navdropdown-panel button{border-radius:10px;color:var(--ink)}
+.navdropdown-panel button:hover{background:#ffffff;transform:none}
+.navdropdown-panel small{color:var(--muted)}
+.current-page{color:var(--accent)}
+
+/* Dashboard rhythm: cream canvas, restrained hairlines and no artificial elevation. */
+.stats{gap:12px;margin-bottom:20px}
+.stat,.dash-card,.card,.order,.options-admin-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:none;
+}
+.stat{padding:14px 16px}
+.stat b,.dash-card b,.stt,.code,.time,.line .pr,.tembox .cap,.page-info,
+.dash-date,.datenav input,.field input,.field select,.field textarea{
+  font-family:var(--font-data);font-variant-numeric:tabular-nums;
+}
+.stat b,.dash-card b{font-size:22px;line-height:1.2}
+.stat span,.dash-card span{color:var(--muted);font-size:11px;letter-spacing:.025em}
+.stat.money{grid-column:span 2}
+button.stat[aria-pressed="true"]{border:1.5px solid var(--accent);box-shadow:none}
+.layout{grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:20px}
+.card{padding:20px}
+.form h2{font-size:21px;margin-bottom:16px}
+.page-panel{margin-bottom:24px}
+.page-heading{margin:4px 0 20px}
+.menu-admin-grid{gap:20px}
+.menu-admin-row{border:1px solid var(--line);border-radius:14px;background:transparent;padding:12px}
+.menu-admin-group h3{color:var(--accent);font-family:var(--font-display);font-size:17px}
+.dashboard-grid{gap:20px}
+.dash-card{padding:16px}
+.tools{gap:10px 12px}
+.order{padding:14px 16px;border-left:3px solid var(--other)}
+.order.sel{border-color:var(--accent);box-shadow:none}
+.order .head{gap:8px 12px}
+.stt{font-size:15px}
+.code{font-size:12px;font-weight:500}
+.time,.line .opt,.hint,.toolbar-caption-description{letter-spacing:0}
+.lab,.field>label{
+  color:var(--smoke,#666666);font-size:10px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.field{gap:6px;margin-bottom:13px}
+.field>label,.lab{font-family:var(--font-data)}
+/* Pill controls echo the reference; long notes and print surfaces retain practical geometry. */
+input[type=text],input[type=date],input[type=time],input[type=search],select{
+  background:#ffffff;border:1px solid var(--line);border-radius:9999px;
+  min-height:42px;padding:9px 15px;color:var(--ink);font-size:12px;
+}
+textarea{
+  background:#ffffff;border:1px solid var(--line);border-radius:14px;
+  min-height:68px;padding:11px 14px;color:var(--ink);font-size:12px;
+}
+input::placeholder,textarea::placeholder{color:#999999}
+.qty{background:#ffffff;border:1px solid var(--line);border-radius:9999px}
+.qty input[type=text]{background:transparent;border:0;border-radius:0;min-height:40px}
+.chip{
+  border:1px solid var(--line);background:transparent;border-radius:9999px;
+  padding:7px 14px;min-height:36px;font-size:12px;font-weight:500;
+}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip.app[aria-pressed="true"]{color:#fff}
+.btn,.confirm-dialog .dlg-actions button{
+  border:1.5px solid var(--accent);background:transparent;color:var(--accent);
+  border-radius:9999px;padding:9px 17px;min-height:40px;
+  font-family:var(--font-display);font-size:14px;font-weight:500;letter-spacing:.025em;
+  box-shadow:none;
+}
+.btn.small{min-height:34px;padding:6px 13px;font-size:12px}
+.btn.primary,.menu-import-dialog .dlg-confirm{
+  background:transparent;color:var(--accent);border:1.5px solid var(--accent);
+}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn:disabled{opacity:.45}
+.actions{gap:9px}
+.note{background:#ffffff;border:1px solid var(--line);border-radius:14px}
+.pill{border-radius:9999px;font-family:var(--font-data);font-size:10px;font-weight:500;letter-spacing:.015em}
+.seg{border:1px solid var(--line);border-radius:9999px}
+.seg button{background:transparent;border-color:var(--line);font-size:11px}
+.empty{border:1px dashed var(--line);border-radius:14px}
+.tembox .cap{font-size:10px}
+.tem{border-radius:0;box-shadow:none}
+.temimg{border-radius:0}
+.toast{background:var(--espresso,#3e3d3a);color:#fff;border-radius:9999px;font-family:var(--font-data);font-size:11px}
+.confirm-dialog{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  box-shadow:none;
+}
+.confirm-dialog::backdrop{background:rgba(0,0,0,.32);backdrop-filter:none}
+.confirm-dialog .dlg-confirm{background:var(--danger);border-color:var(--danger);color:#fff}
+.confirm-dialog .dlg-back{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.options-admin-card{padding:14px}
+.menu-import-row,.import-preview-item{border-color:var(--line)}
+.bar-track{background:#ffffff;border-radius:9999px}
+.bar-fill{background:var(--accent);border-radius:9999px}
+.pagination{gap:10px}
+.navdropdown-panel,.confirm-dialog{box-shadow:none}
+
+/* Preserve each delivery platform's identity colors and semantic order-state colors. */
+.chip.app[aria-pressed="true"]{border-color:transparent}
+.pill.new{background:var(--new-bg);color:var(--new)}
+.pill.printed{background:var(--printed-bg);color:var(--printed)}
+.pill.done{background:var(--done-bg);color:var(--done)}
+.pill.cancel{background:var(--cancel-bg);color:var(--cancel)}
+
+/* Restrained motion; no hover lift, glow or shadow. Respect reduced-motion preferences. */
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip,button.stat,.seg button,.qty button,.navdropdown-panel button{
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease;
+  }
+  .btn:hover,.chip:hover,.navdropdown-panel button:hover{transform:none;box-shadow:none}
+  .btn.primary:hover,.btn:hover{filter:none}
+  .order,.stat,.dash-card{transition:border-color .18s ease,opacity .18s ease}
+  .order:hover{transform:none}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .stat.money{grid-column:span 1}
+}
+@media(max-width:600px){
+  .top{padding:16px 16px 15px;margin-bottom:20px}
+  .banner{width:min(100%,390px);max-height:68px;margin-bottom:12px}
+  .head-tools{align-items:flex-start;gap:10px}
+  .toolbar-caption{flex:1 1 100%;order:3;margin:2px 0 0}
+  .data-tools{margin-left:auto}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat.money{grid-column:1/-1}
+  .card{padding:15px}
+  .layout{gap:14px}
+  .btn{padding:8px 13px}
+}
+@media(max-width:380px){
+  .data-tools{width:100%;justify-content:flex-start;margin-left:0}
+  .toolbar-caption{order:4}
+  .form h2{align-items:flex-start;gap:8px;flex-wrap:wrap}
+}
+/* ---------- END MONTE COASTAL DESIGN OVERRIDES ---------- */
+
+</style></head><body><div class="bar"><button onclick="print()">In '+tems.length+' tem</button> Chọn khổ giấy 50 x 30 mm, lề 0 trong cửa sổ in.</div>'+body+
    '<script>document.querySelectorAll(".fit").forEach(function(e){var s=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&s>4&&n<40){s-=.4;e.style.fontSize=s+"px";n++}})<\/script></body></html>';
 }
 
