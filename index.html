@@ -1,66 +1,5 @@
 <!doctype html><html lang="vi"><head><meta charset=utf8><title>Nest Chill · Quản lý đơn Food Apps</title><meta name="theme-color" content="#fbf3ec"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="favicon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<style id="nestchill-heritage-luxury-review">
-/* Heritage Luxury review layer — visual-only overrides; preserve application logic. */
-:root{
-  --bg:#f5f0e6;
-  --surface:#fffdf8;
-  --surface2:#eee6d8;
-  --ink:#202321;
-  --muted:#716c62;
-  --line:#e4dac9;
-  --line-strong:#cfc0a8;
-  --accent:#761b27;
-  --accent-ink:#fffaf2;
-  --accent-soft:#f1e3df;
-  --brand:#761b27;
-  --danger:#761b27;
-  --danger-bg:#f4e4e1;
-  --shadow:0 2px 4px rgba(32,35,33,.045),0 14px 36px -20px rgba(32,35,33,.22);
-  --shadow-pop:0 28px 72px -24px rgba(32,35,33,.42);
-  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
-}
-body{background:var(--bg);color:var(--ink)}
-.banner{border-radius:18px;box-shadow:0 8px 28px rgba(32,35,33,.08)}
-.navdropdown{border-bottom-color:rgba(198,161,91,.35)}
-.navdropdown-panel button[aria-current="page"]{color:var(--accent)}
-.navdropdown-panel button::after{background:#c6a15b}
-.toolbar-caption strong,.stat b,.stt,.foot>b,.empty b,.confirm-dialog h2{
-  font-family:var(--serif);letter-spacing:-.025em
-}
-.card,.stat,.order,.confirm-dialog{border-color:var(--line);box-shadow:var(--shadow)}
-.card{border-radius:20px}
-.order{border-left-color:#c6a15b;border-radius:16px}
-.order.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
-.btn{border-radius:11px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fffaf2}
-.btn.primary:hover{background:#5f1520;box-shadow:0 5px 14px rgba(118,27,39,.2);transform:translateY(-1px)}
-.btn:not(:disabled):active{transform:translateY(1px)}
-input[type=text],input[type=date],input[type=time],input[type=search],select,textarea{
-  border-color:var(--line-strong);border-radius:11px
-}
-input:focus,select:focus,textarea:focus{border-color:#c6a15b!important;box-shadow:0 0 0 3px rgba(198,161,91,.18)!important}
-.chip[aria-pressed="true"],.seg button[aria-pressed="true"].on-rep{background:var(--accent);border-color:var(--accent);color:#fffaf2}
-.stat.money{background:var(--accent);border-color:var(--accent);color:#fffaf2}
-.stat.money span{color:#fffaf2}
-.pill.new{background:#f5ead0;color:#79551b}
-.pill.printed{background:#e4e9ed;color:#405b70}
-.pill.done{background:#e3ebe2;color:#3f6046}
-.pill.cancel{background:#eee2df;color:#76514b}
-.line .pr{color:#202321}
-.foot>b{color:var(--accent)}
-.temgrid{background:var(--surface2)}
-.toast{background:#202321;color:#f5f0e6}
-:focus-visible{outline-color:#c6a15b}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
-@media(max-width:700px){
-  .card{border-radius:16px;padding:16px}
-  .order{padding:12px}
-  .stats{gap:8px}
-}
-</style>
+
 </head><body>
 <meta name="claude:search" content="Công cụ nhập đơn từ GrabFood, ShopeeFood, beFood, Xanh SM cho quán nước yến, cà phê, matcha, trà. Nhập món, chọn size, xem tem 50x30mm, tải file in tem, theo dõi trạng thái đơn và doanh thu trong ngày. Có bộ lọc trạng thái đơn và xuất báo cáo Excel theo ngày, tuần, tháng.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -483,6 +422,69 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   .navdropdown-panel button[aria-current="page"] svg{transform:translateY(-1px) scale(1.08)}
 }
 </style>
+<style id="nestchill-heritage-luxury-review">
+/* Heritage Luxury review layer — visual-only overrides; preserve application logic. */
+:root{
+  --bg:#f5f0e6;
+  --surface:#fffdf8;
+  --surface2:#eee6d8;
+  --ink:#202321;
+  --muted:#716c62;
+  --line:#e4dac9;
+  --line-strong:#cfc0a8;
+  --accent:#761b27;
+  --accent-ink:#fffaf2;
+  --accent-soft:#f1e3df;
+  --brand:#761b27;
+  --danger:#761b27;
+  --danger-bg:#f4e4e1;
+  --shadow:0 2px 4px rgba(32,35,33,.045),0 14px 36px -20px rgba(32,35,33,.22);
+  --shadow-pop:0 28px 72px -24px rgba(32,35,33,.42);
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+}
+body{background:var(--bg);color:var(--ink)}
+.banner{border-radius:18px;box-shadow:0 8px 28px rgba(32,35,33,.08)}
+.navdropdown{border-bottom-color:rgba(198,161,91,.35)}
+.navdropdown-panel button[aria-current="page"]{color:var(--accent)}
+.navdropdown-panel button::after{background:#c6a15b}
+.toolbar-caption strong,.stat b,.stt,.foot>b,.empty b,.confirm-dialog h2{
+  font-family:var(--serif);letter-spacing:-.025em
+}
+.card,.stat,.order,.confirm-dialog{border-color:var(--line);box-shadow:var(--shadow)}
+.card{border-radius:20px}
+.order{border-left-color:#c6a15b;border-radius:16px}
+.order.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.btn{border-radius:11px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fffaf2}
+.btn.primary:hover{background:#5f1520;box-shadow:0 5px 14px rgba(118,27,39,.2);transform:translateY(-1px)}
+.btn:not(:disabled):active{transform:translateY(1px)}
+input[type=text],input[type=date],input[type=time],input[type=search],select,textarea{
+  border-color:var(--line-strong);border-radius:11px
+}
+input:focus,select:focus,textarea:focus{border-color:#c6a15b!important;box-shadow:0 0 0 3px rgba(198,161,91,.18)!important}
+.chip[aria-pressed="true"],.seg button[aria-pressed="true"].on-rep{background:var(--accent);border-color:var(--accent);color:#fffaf2}
+.stat.money{background:var(--accent);border-color:var(--accent);color:#fffaf2}
+.stat.money span{color:#fffaf2}
+.pill.new{background:#f5ead0;color:#79551b}
+.pill.printed{background:#e4e9ed;color:#405b70}
+.pill.done{background:#e3ebe2;color:#3f6046}
+.pill.cancel{background:#eee2df;color:#76514b}
+.line .pr{color:#202321}
+.foot>b{color:var(--accent)}
+.temgrid{background:var(--surface2)}
+.toast{background:#202321;color:#f5f0e6}
+:focus-visible{outline-color:#c6a15b}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media(max-width:700px){
+  .card{border-radius:16px;padding:16px}
+  .order{padding:12px}
+  .stats{gap:8px}
+}
+</style>
+
 
 <div class="wrap">
   <header class="top">
