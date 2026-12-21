@@ -521,7 +521,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
         <label class="toolbar-control toolbar-status"><select id="ordersStatusFilter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option></select></label>
         <label class="toolbar-date" title="Chọn ngày xem đơn hàng">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>
-          <span class="toolbar-date-value" id="vDateStart"></span><span class="toolbar-date-separator" aria-hidden="true">→</span><span class="toolbar-date-end" id="vDateEnd"></span>
+          <span class="toolbar-date-value" id="vDateLabel"></span>
           <svg class="toolbar-date-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
           <input type="date" id="vDate" aria-label="Chọn ngày xem đơn hàng">
         </label>
@@ -1145,7 +1145,7 @@ function render(){
   renderStats(gs);renderList(gs);renderOrdersOverview(gs);renderTems(gs);
   if($('btnClearSample'))$('btnClearSample').hidden=!lines.some(function(l){return l.sample});
   lastTems=[];gs.filter(function(g){return sel.has(g.key)}).forEach(function(g){lastTems=lastTems.concat(temsOf(g))});
-  $('vDate').value=view.date;$('vDateStart').textContent=vnDate(view.date);$('vDateEnd').textContent=vnDate(view.date);
+  $('vDate').value=view.date;$('vDateLabel').textContent=vnDate(view.date);
   renderReportInfo();
   if(activePage==='dashboard')renderDashboard();
   $('vApp').innerHTML='<option value="">Tất cả ứng dụng</option>'+APPS.map(function(a){return '<option value="'+esc(a.n)+'"'+(view.app===a.n?' selected':'')+'>'+esc(a.n)+'</option>'}).join('');
