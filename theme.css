@@ -889,3 +889,5 @@ main .tools{padding:10px 12px;gap:8px}
 #page-orders .orders-table input[type=checkbox]{accent-color:var(--burgundy-700)}
 @media(max-width:1180px){#page-orders .orders-table{min-width:760px}}
 @media(max-width:700px){#page-orders .orders-table{min-width:760px}}
+
+#page-orders tr.order{position:static;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
