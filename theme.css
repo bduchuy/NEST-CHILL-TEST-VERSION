@@ -2264,3 +2264,13 @@ body{background:#fbf4ec}
 #page-orders .status-pill.cancel{color:#4c433e}
 #page-orders .order-time small{color:#5c4b40}
 #page-orders .order-app{color:#493b32}
+
+#page-orders #btnClearSample[hidden]{display:none!important}
+#page-orders .data-backup-panel #btnClearSample{margin-top:9px}
+#page-orders .toolbar-control.toolbar-app{flex-basis:140px;width:140px}
+#page-orders .toolbar-control.toolbar-status{flex-basis:148px;width:148px}
+@media(max-width:1240px){
+  #page-orders .toolbar-control.toolbar-app,
+  #page-orders .toolbar-control.toolbar-status{flex:1 1 136px;width:auto}
+}
+.navdropdown-panel button[aria-current="page"]{text-shadow:none}
