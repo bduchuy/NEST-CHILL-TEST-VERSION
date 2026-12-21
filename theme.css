@@ -660,3 +660,99 @@ main .tools{padding:10px 12px;gap:8px}
   .menu-admin-row .actions{top:98px}
   .temgrid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* ==========================================================================
+   DASHBOARD — screen-specific composition, aligned to the supplied concept
+   ========================================================================= */
+#page-dashboard{padding-bottom:22px}
+#page-dashboard .dash-intro{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  margin:4px 0 20px;padding:18px 0 16px;border-bottom:1px solid var(--line);
+}
+#page-dashboard .dash-intro-copy{min-width:0}
+#page-dashboard .dash-eyebrow{
+  display:block;margin-bottom:7px;color:var(--gold-500);font-size:10px;
+  font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+}
+#page-dashboard .dash-intro h1{
+  margin:0;color:var(--burgundy-900);font-family:var(--serif);
+  font-size:clamp(27px,3vw,36px);font-weight:650;line-height:1.12;letter-spacing:-.025em;
+}
+#page-dashboard .dash-intro p{margin:7px 0 0;color:var(--muted);font-size:13px}
+#page-dashboard .page-heading{flex:none;margin:0}
+#page-dashboard .dash-date{background:var(--cream-50);box-shadow:0 4px 16px rgba(72,35,25,.055)}
+#page-dashboard .kpis.dash-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+#page-dashboard .kpi{
+  min-height:104px;padding:16px 17px;border-radius:15px;
+  background:linear-gradient(145deg,#fffdfa 0%,#fbf2e8 100%);
+  border:1px solid rgba(185,143,99,.27);box-shadow:0 4px 15px rgba(67,35,23,.055);
+}
+#page-dashboard .kpi-ico{width:46px;height:46px}
+#page-dashboard .kpi-label{font-size:12px;color:#806657}
+#page-dashboard .kpi-val{font-size:clamp(21px,1.8vw,27px);color:var(--burgundy-800)}
+#page-dashboard .kpi .delta{font-size:11px}
+#page-dashboard .dash-grid{grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr);gap:15px;margin-bottom:15px}
+#page-dashboard .dash-grid.two{grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr)}
+#page-dashboard .dash-grid>.card,
+#page-dashboard .dash-grid.two>.card,
+#page-dashboard .dash-grid.two>div>.card{
+  min-width:0;padding:18px;border:1px solid rgba(185,143,99,.24);
+  border-radius:15px;background:var(--surface);box-shadow:0 4px 16px rgba(67,35,23,.05);
+}
+#page-dashboard .card-head{align-items:center;gap:12px;margin-bottom:14px}
+#page-dashboard .card-head h2{font-size:15px;font-weight:700;color:var(--burgundy-900)}
+#page-dashboard .card-head h2 .i{width:19px;height:19px;color:var(--gold-600)}
+#page-dashboard .seg-tabs{flex:none}
+#page-dashboard .seg-tabs button{min-height:31px;padding-inline:11px;font-size:11.5px}
+#page-dashboard .rev-chart{min-height:270px}
+#page-dashboard .chart-legend{font-size:11.5px;color:var(--muted)}
+#page-dashboard .top-list{gap:0}
+#page-dashboard .top-row{grid-template-columns:27px 42px minmax(0,1fr) auto;gap:10px;padding:11px 0}
+#page-dashboard .top-ico{width:42px;height:42px}
+#page-dashboard .top-name{font-size:12.5px}
+#page-dashboard .top-val{font-size:12px;color:var(--burgundy-800)}
+#page-dashboard .dash-grid.two>div[style*="flex-direction:column"]{gap:14px!important;min-width:0}
+#page-dashboard .promo{
+  min-height:196px;padding:23px 24px;border-radius:15px;
+  background:
+    radial-gradient(260px 150px at 92% 100%,rgba(230,193,130,.34),transparent 72%),
+    linear-gradient(135deg,#8e2733 0%,#641723 100%);
+}
+#page-dashboard .promo b{font-size:27px;letter-spacing:.045em}
+#page-dashboard .promo em{font-size:16px}
+#page-dashboard .promo p{max-width:250px;font-size:12.5px}
+#page-dashboard #dashStatus{gap:13px}
+#page-dashboard #dashStatus .bar-row{grid-template-columns:minmax(76px,100px) minmax(0,1fr) auto;gap:9px;font-size:12px}
+#page-dashboard #dashStatus .bar-track{height:8px}
+#page-dashboard .table-scroll{border:1px solid var(--line);border-radius:10px}
+#page-dashboard .data-table{font-size:12px;min-width:760px}
+#page-dashboard .data-table th{padding:10px 11px;font-size:11px;white-space:nowrap}
+#page-dashboard .data-table td{padding:10px 11px;white-space:nowrap}
+#page-dashboard .data-table tbody tr:hover{background:var(--cream-100)}
+#page-dashboard .data-table .btn{min-height:29px;padding:4px 9px;font-size:11px}
+#page-dashboard .dash-footnote{margin-top:4px;padding:10px 14px;font-size:11.5px}
+@media(max-width:1050px){
+  #page-dashboard .dash-grid,#page-dashboard .dash-grid.two{grid-template-columns:minmax(0,1fr)}
+  #page-dashboard .kpis.dash-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-dashboard .dash-grid.two>div[style*="flex-direction:column"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #page-dashboard .dash-intro{align-items:flex-start;flex-direction:column;gap:14px;margin-top:0;padding:14px 0}
+  #page-dashboard .page-heading{width:100%;justify-content:flex-start}
+  #page-dashboard .dash-date{width:100%;justify-content:space-between}
+  #page-dashboard .dash-date input{max-width:58%}
+  #page-dashboard .kpis.dash-cards{gap:9px}
+  #page-dashboard .kpi{min-height:92px;padding:12px 10px;gap:9px}
+  #page-dashboard .kpi-ico{width:36px;height:36px}
+  #page-dashboard .kpi-ico svg{width:20px;height:20px}
+  #page-dashboard .kpi-label{font-size:10.5px}
+  #page-dashboard .kpi-val{font-size:19px}
+  #page-dashboard .dash-grid>.card,#page-dashboard .dash-grid.two>.card,#page-dashboard .dash-grid.two>div>.card{padding:13px}
+  #page-dashboard .card-head{align-items:flex-start;flex-direction:column}
+  #page-dashboard .seg-tabs{width:100%;justify-content:space-between}
+  #page-dashboard .seg-tabs button{flex:1;padding-inline:5px}
+  #page-dashboard .dash-grid.two>div[style*="flex-direction:column"]{grid-template-columns:minmax(0,1fr)}
+  #page-dashboard .promo{min-height:175px}
+  #page-dashboard .rev-chart{min-height:220px}
+}
