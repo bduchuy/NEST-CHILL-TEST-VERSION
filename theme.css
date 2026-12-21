@@ -418,3 +418,125 @@ main .tools:nth-of-type(2){margin-top:-2px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* ==========================================================================
+   CONCEPT UI REFINEMENT — desktop-first layout matching the supplied boards
+   Keep the existing DOM and application behavior intact; this layer is visual.
+   ========================================================================== */
+:root{--side-w:132px}
+body{background:
+  radial-gradient(900px 360px at 82% 0,rgba(232,193,151,.30),transparent 72%),
+  linear-gradient(180deg,#fbf1e6 0%,#f8eee4 48%,#fbf4ec 100%)}
+.wrap{padding:0 22px 28px;margin-left:var(--side-w)}
+.navdropdown{width:var(--side-w);padding:22px 9px 18px}
+.side-brand{padding:4px 2px 24px}
+.side-brand svg{width:70px;height:42px}
+.side-brand b{font-size:19px;letter-spacing:.025em}
+.side-brand small{font-size:11px;white-space:nowrap}
+.navdropdown-panel{gap:5px}
+.navdropdown-panel button{min-height:44px;padding:9px 10px;gap:9px;border-radius:9px;font-size:12px;line-height:1.25}
+.navdropdown-panel .ico,.navdropdown-panel .ico svg{width:19px;height:19px}
+.navdropdown-panel button[aria-current="page"]{background:linear-gradient(100deg,#d8b27a,#bd8d51);box-shadow:0 5px 13px -7px rgba(0,0,0,.55)}
+.side-foot{padding:112px 2px 8px}
+.side-foot p{font-size:11px}
+.top{min-height:206px;margin:0 -22px;padding:15px 22px 0;overflow:hidden}
+.hero{height:245px;opacity:.96;mask-image:linear-gradient(180deg,#000 48%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 100%)}
+.topbar{min-height:44px}
+.pill-field{min-height:40px;background:rgba(255,250,244,.78);border-color:rgba(176,132,92,.32)}
+.pill-field.search{max-width:360px}
+.bell{width:40px;height:40px}
+.avatar span{width:36px;height:36px}
+.titlebar{padding:25px 0 17px}
+.toolbar-caption strong{font-size:clamp(30px,3.2vw,42px);color:#761b25}
+.toolbar-caption-description{font-style:italic;font-size:13px}
+.kpis{gap:12px;margin-bottom:16px}
+.kpi{min-height:82px;padding:13px 15px;border-radius:14px}
+.kpi-ico{width:46px;height:46px}
+.kpi-ico svg{width:23px;height:23px}
+.kpi-label{font-size:12px}
+.kpi-val{font-size:clamp(20px,1.65vw,25px)}
+.card{padding:18px;border-radius:15px;background:linear-gradient(180deg,rgba(255,251,245,.98),rgba(250,240,228,.98));box-shadow:0 2px 8px rgba(110,66,38,.055),0 10px 22px -16px rgba(90,40,25,.2)}
+.card-head{margin-bottom:12px}
+.card-head h2,.card>h2,.section-title h2,.temhead h2,.menu-editor-heading h2{font-size:18px}
+.btn{min-height:38px;border-radius:9px}
+.btn.primary{background:linear-gradient(180deg,#8f2630,#6f1421);box-shadow:0 5px 12px -8px rgba(79,15,25,.55)}
+.btn.gold{background:#fffaf3}
+.tools{border-radius:12px}
+.order{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:13px 16px;border-left-width:3px;border-radius:12px;box-shadow:0 2px 8px rgba(110,66,38,.05)}
+.order .head{gap:8px 12px}
+.order .lines{margin-top:8px}
+.order .line{padding:7px 0}
+.order .foot{margin-top:7px;padding-top:9px}
+.list{gap:9px}
+.menu-admin-grid{grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.menu-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.menu-admin-row{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border-radius:13px;background:linear-gradient(180deg,#fffaf4,#f8ecdf);min-width:0}
+.menu-admin-row:hover{transform:translateY(-2px);border-color:var(--gold-500);box-shadow:0 8px 18px -14px rgba(79,15,25,.35)}
+.menu-admin-row .mi-ico{width:100%;height:112px;border-radius:9px;background:
+  radial-gradient(ellipse at 50% 78%,rgba(218,172,119,.34),transparent 52%),
+  linear-gradient(145deg,#f4dfc8,#fffaf3 58%,#ead1b8)}
+.menu-admin-row .mi-ico svg{width:43px;height:43px;stroke-width:1.35}
+.menu-admin-row .mi-body{width:100%;min-height:62px}
+.menu-admin-row b{font-size:13px;line-height:1.35;min-height:35px}
+.menu-admin-row .mi-price{font-size:16px}
+.menu-admin-row small{font-size:10.5px;line-height:1.35}
+.menu-admin-row .actions{position:absolute;right:14px;top:119px;margin:0}
+.menu-admin-row .actions .btn{width:31px;min-height:31px;background:rgba(255,250,244,.94);box-shadow:0 2px 6px rgba(58,26,20,.12)}
+.menu-admin-group h3{font-size:18px;margin-bottom:10px}
+.menu-toolbar{border-radius:12px;padding:10px 12px}
+.menu-editor{border-top:3px solid var(--gold-500)}
+.options-editor{margin-top:16px}
+.dash-grid{gap:15px;margin-bottom:15px}
+.dash-grid.two{gap:15px}
+.dash-grid>.card{min-width:0}
+.rev-chart{min-height:260px}
+.top-row{gap:9px;padding:8px 0}
+.temsec{margin-top:16px;padding:18px;border-top:3px solid var(--gold-500)}
+.temhead{align-items:center}
+.temhead p{font-size:12.5px}
+.temgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;border-radius:13px}
+.tembox{padding:9px;background:rgba(255,250,244,.9);border-radius:10px}
+.temimg{box-shadow:0 2px 8px rgba(58,26,20,.10)}
+#reportsec{margin-top:14px}
+.page-panel{min-width:0}
+.page-heading{margin:0 0 12px}
+.dash-date{padding:5px 8px 5px 13px}
+.dash-date input{min-height:30px}
+.promo{min-height:190px;border-radius:14px}
+@media(max-width:1400px){
+  .menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .menu-admin-grid{grid-template-columns:minmax(0,1fr) 280px}
+}
+@media(max-width:1120px){
+  :root{--side-w:112px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .menu-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-admin-grid{grid-template-columns:minmax(0,1fr)}
+  .menu-editor{position:static}
+}
+@media(max-width:900px){
+  :root{--side-w:0px}
+  .wrap{margin:0;padding:0 16px 92px}
+  .top{margin:0 -16px;padding-left:16px;padding-right:16px;min-height:0}
+  .hero{height:180px}
+  .navdropdown{width:100%;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .navdropdown-panel button{font-size:10px}
+  .side-brand,.side-foot{display:none}
+  .titlebar{padding:22px 0 14px}
+}
+@media(max-width:640px){
+  .menu-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .menu-admin-row{padding:8px}
+  .menu-admin-row .mi-ico{height:92px}
+  .menu-admin-row .actions{top:98px;right:11px}
+  .menu-admin-row b{font-size:12px;min-height:32px}
+  .menu-admin-row .mi-price{font-size:14px}
+  .menu-admin-row small{font-size:10px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{min-height:74px;padding:10px}
+  .kpi-ico{width:38px;height:38px}
+  .kpi-val{font-size:18px}
+  .temgrid{grid-template-columns:1fr}
+  .toolbar-caption strong{font-size:29px}
+}
