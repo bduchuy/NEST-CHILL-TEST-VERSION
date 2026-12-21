@@ -1008,3 +1008,78 @@ body.order-form-visible{overflow:hidden}
   #page-orders .orders-primary>.tools #vApp{flex-basis:100%}
   #page-orders .orders-primary .order-bulk-actions{align-items:flex-start;flex-direction:column}
 }
+
+
+/* ---------- Orders: phân cấp trạng thái và khả năng đọc bảng ---------- */
+#page-orders #stats .status-filter{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  margin:11px 0 13px;padding:9px 11px;
+  border:1px solid rgba(176,132,92,.2);border-radius:12px;
+  background:rgba(255,251,245,.78)
+}
+#page-orders #stats .status-filter .schip{
+  display:inline-flex;align-items:center;gap:8px;min-height:32px;
+  padding:6px 11px;border:1px solid rgba(176,132,92,.24);
+  border-radius:99px;background:#fffdf9;color:var(--cocoa-soft);
+  font-size:11px;font-weight:650;transition:background .16s,border-color .16s,color .16s
+}
+#page-orders #stats .status-filter .schip i{
+  display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;
+  border-radius:99px;background:#f1e7dc;color:var(--cocoa);font-size:10px;font-style:normal;font-weight:750
+}
+#page-orders #stats .status-filter .schip[aria-pressed="true"]{
+  border-color:var(--burgundy-700);background:var(--burgundy-800);color:#fff;
+  box-shadow:0 3px 8px rgba(91,24,39,.13)
+}
+#page-orders #stats .status-filter .schip[aria-pressed="true"] i{background:rgba(255,255,255,.16);color:#fff}
+#page-orders #stats .status-filter .schip:hover:not([aria-pressed="true"]){border-color:var(--gold-600);background:#fff8ed}
+#page-orders .orders-table-wrap{scrollbar-color:#c7a77e #f4eadf;scrollbar-width:thin}
+#page-orders .orders-table{border-spacing:0}
+#page-orders .orders-table thead th{position:sticky;top:0;z-index:2;letter-spacing:.015em}
+#page-orders .orders-table tbody tr.order-row:nth-child(even) td{background:rgba(250,244,235,.48)}
+#page-orders .orders-table tbody tr.order-row:hover td{background:#fff6e9}
+#page-orders .orders-table tbody tr.order-row.is-selected td{background:#fff0d9}
+#page-orders .orders-table td{padding-top:13px;padding-bottom:13px}
+#page-orders .orders-table .order-identity{min-width:112px}
+#page-orders .orders-table .order-identity>b{font-size:13px;letter-spacing:.015em}
+#page-orders .orders-table .order-app{font-weight:600}
+#page-orders .orders-table .order-items{min-width:190px;max-width:300px}
+#page-orders .orders-table .table-item-main b{color:#50342e;font-size:11.7px}
+#page-orders .orders-table .table-item-sub{max-width:290px;color:#927d70;font-size:10.5px}
+#page-orders .orders-table td>.pill{
+  display:inline-flex;align-items:center;justify-content:center;min-height:24px;
+  padding:4px 9px;border:1px solid transparent;border-radius:99px;
+  font-size:10px;font-weight:750;white-space:nowrap
+}
+#page-orders .orders-table .table-status-controls{gap:7px;margin-top:9px;padding:0 2px}
+#page-orders .orders-table .status-dot{width:9px;height:9px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+#page-orders .orders-table .status-dot[aria-pressed="true"]{outline:2px solid var(--burgundy-700);outline-offset:2px}
+#page-orders .orders-table .qty-badge{min-width:34px;height:29px;background:#f5e6df;color:var(--burgundy-800);font-size:12px}
+#page-orders .orders-table .col-total>b{font-size:13px;font-weight:800}
+#page-orders .orders-table .order-time{color:#624b40;font-size:11.5px;font-weight:650}
+#page-orders .orders-table .order-time small{color:#9a887c;font-weight:450}
+#page-orders .orders-table .table-actions{gap:5px}
+#page-orders .orders-table .table-actions button{
+  width:30px;height:30px;border-color:rgba(176,132,92,.24);
+  background:#fffaf3;transition:transform .15s,border-color .15s,background .15s
+}
+#page-orders .orders-table .table-actions button:hover{transform:translateY(-1px);border-color:var(--gold-600);background:#f7ead8}
+#page-orders .orders-table .table-item-actions button{font-size:10.5px;text-decoration:underline;text-decoration-color:rgba(111,39,50,.25);text-underline-offset:2px}
+#page-orders .orders-table input[type=checkbox]{width:15px;height:15px;cursor:pointer}
+#page-orders .order-bulk-actions{
+  border:1px solid rgba(176,132,92,.18);border-radius:10px;background:rgba(255,251,245,.65)
+}
+#page-orders .order-bulk-actions #deleteSelectionInfo{font-size:11.5px;font-weight:650}
+#page-orders .pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 2px}
+#page-orders .pagination .page-info{color:var(--cocoa-soft);font-size:11px;font-variant-numeric:tabular-nums}
+#page-orders .pagination .btn{min-height:33px;padding:6px 12px;border-radius:9px}
+#page-orders .orders-table button:focus-visible,
+#page-orders .orders-table input:focus-visible,
+#page-orders #stats .status-filter button:focus-visible{
+  outline:2px solid var(--gold-600);outline-offset:3px
+}
+@media(max-width:700px){
+  #page-orders #stats .status-filter{gap:6px;padding:8px}
+  #page-orders #stats .status-filter .schip{min-height:30px;padding:5px 9px;font-size:10.5px}
+  #page-orders .orders-table td{padding:11px 8px}
+}
