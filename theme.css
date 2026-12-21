@@ -1083,3 +1083,65 @@ body.order-form-visible{overflow:hidden}
   #page-orders #stats .status-filter .schip{min-height:30px;padding:5px 9px;font-size:10.5px}
   #page-orders .orders-table td{padding:11px 8px}
 }
+
+
+/* ---------- Orders: hoàn thiện khoảng thở và Trung tâm in tem theo concept ---------- */
+#page-orders .orders-page-intro{margin-bottom:14px}
+#page-orders .orders-page-intro h1{letter-spacing:-.035em}
+#page-orders .orders-head{align-items:stretch;gap:12px}
+#page-orders .orders-head>#stats{flex:1;min-width:0}
+#page-orders .orders-head>#btnAddOrderTop{align-self:center;flex:none;min-height:42px;padding-inline:17px;border-radius:11px;box-shadow:0 5px 13px rgba(104,19,33,.16)}
+#page-orders #stats .kpis{gap:10px}
+#page-orders #stats .kpi{min-height:78px}
+#page-orders #stats .status-filter{margin-top:10px;margin-bottom:12px}
+#page-orders .orders-primary .empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:164px;padding:25px 18px;border:1px dashed rgba(176,132,92,.42);
+  border-radius:16px;background:rgba(255,250,243,.62);text-align:center;
+  color:var(--cocoa-soft);line-height:1.65
+}
+#page-orders .orders-primary .empty>b{
+  display:block;margin-bottom:3px;color:var(--burgundy-800);
+  font-family:var(--serif);font-size:17px;font-style:italic;font-weight:650
+}
+#page-orders .orders-primary .empty .btn{
+  min-height:34px;margin-top:12px;padding:7px 14px;border:1px solid rgba(176,132,92,.36);
+  border-radius:9px;background:linear-gradient(180deg,#fffdf9,#f8eee2);
+  color:var(--burgundy-800);font-weight:650
+}
+#page-orders .orders-primary .empty .btn:hover{border-color:var(--gold-600);background:#fff8ed}
+#page-orders .orders-overview{gap:10px}
+#page-orders .overview-card{padding:14px 13px}
+#page-orders .orders-promo{min-height:160px}
+#temsec.temsec{
+  margin-top:18px;padding:17px 18px 16px;border:1px solid rgba(176,132,92,.28);
+  border-top:2px solid rgba(201,160,99,.55);border-radius:16px;
+  background:linear-gradient(145deg,rgba(255,253,249,.98),rgba(250,241,229,.96));
+  box-shadow:0 5px 18px rgba(80,39,25,.055)
+}
+#temsec .temhead{gap:12px 18px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(176,132,92,.2)}
+#temsec .temhead h2{
+  display:flex;align-items:center;gap:9px;margin:0;color:var(--burgundy-800);
+  font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em
+}
+#temsec .temhead h2 .i{width:19px;height:19px;color:var(--burgundy-700);stroke-width:1.8}
+#temsec .temhead p{margin:3px 0 0 28px;color:var(--cocoa-soft);font-size:11.5px}
+#temsec .temhead .actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#temsec .temhead .actions .btn{min-height:34px;padding:7px 12px;border-radius:9px;font-size:11px}
+#temsec .temhead .actions .btn.primary{box-shadow:0 3px 9px rgba(104,19,33,.12)}
+#temsec .temhead .actions .btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+#temsec .tem-kpis{gap:9px;margin:0 0 12px}
+#temsec .temgrid{padding:14px;border:1px solid rgba(176,132,92,.16);background:rgba(246,235,222,.62)}
+#temsec .hint{max-width:1050px;color:#8b7669;font-size:11px;line-height:1.6}
+@media(max-width:700px){
+  #page-orders .orders-head{flex-direction:column}
+  #page-orders .orders-head>#btnAddOrderTop{align-self:stretch;justify-content:center}
+  #temsec.temsec{padding:14px 12px}
+  #temsec .temhead{align-items:flex-start}
+  #temsec .temhead .actions{width:100%}
+  #temsec .temhead .actions .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  #page-orders .orders-primary .empty .btn{transition:background .16s,border-color .16s,transform .16s}
+  #page-orders .orders-primary .empty .btn:active{transform:translateY(1px)}
+}
