@@ -891,3 +891,27 @@ main .tools{padding:10px 12px;gap:8px}
 @media(max-width:700px){#page-orders .orders-table{min-width:760px}}
 
 #page-orders tr.order{position:static;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+
+
+/* ---------- Orders: nhập / chỉnh sửa bằng modal để ưu tiên bảng ---------- */
+#page-orders .layout{display:block}
+#page-orders .form[hidden],#page-orders .order-form-backdrop[hidden]{display:none!important}
+#page-orders .form:not(.is-open){display:none}
+#page-orders .order-form-backdrop{position:fixed;inset:0;z-index:120;background:rgba(43,18,20,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .2s ease}
+#page-orders .order-form-backdrop.is-open{opacity:1}
+#page-orders .form.is-open{position:fixed;z-index:121;top:50%;left:50%;display:block;width:min(620px,calc(100vw - 32px));max-width:620px;max-height:min(88vh,900px);overflow:auto;transform:translate(-50%,-48%);padding:20px 22px;border:1px solid rgba(196,157,103,.52);border-top:4px solid var(--gold-500);border-radius:18px;background:linear-gradient(155deg,#fffdf9,#fbf1e7);box-shadow:0 28px 90px rgba(30,10,12,.3);animation:orderFormIn .22s ease forwards}
+#page-orders .form.is-open h2{position:sticky;top:-20px;z-index:2;margin:-20px -22px 17px;padding:17px 22px 13px;border-bottom:1px solid rgba(176,132,92,.22);background:rgba(255,252,247,.96);backdrop-filter:blur(12px)}
+#page-orders .form.is-open .form-head-actions{display:flex;align-items:center;gap:6px}
+#page-orders .form-close{width:34px;height:34px;padding:0;border-radius:10px;font-size:22px;line-height:1}
+#page-orders .form.is-open .hint{margin-bottom:14px!important}
+#page-orders .form.is-open .field{margin-bottom:12px}
+#page-orders .form.is-open .actions{position:sticky;bottom:-20px;z-index:2;margin:16px -22px -20px;padding:13px 22px 17px;border-top:1px solid rgba(176,132,92,.22);background:rgba(255,252,247,.97);backdrop-filter:blur(12px)}
+body.order-form-visible{overflow:hidden}
+@keyframes orderFormIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(max-width:600px){
+ #page-orders .form.is-open{width:calc(100vw - 18px);max-height:calc(100dvh - 18px);padding:16px 15px;border-radius:15px}
+ #page-orders .form.is-open h2{top:-16px;margin:-16px -15px 14px;padding:13px 15px 11px;gap:7px}
+ #page-orders .form.is-open .actions{bottom:-16px;margin:14px -15px -16px;padding:11px 15px 14px}
+ #page-orders .form-head-actions{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(prefers-reduced-motion:reduce){#page-orders .form.is-open{animation:none}#page-orders .order-form-backdrop{transition:none}}
