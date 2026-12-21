@@ -998,7 +998,74 @@ function printFile(tems){
    '.l1{font-size:6.5pt;font-weight:700}.l1 span{font-weight:400}.l2{font-size:6pt;color:#6b6b6b}.l3{font-size:10pt;font-weight:700;margin:.3mm 0}.l4,.l5{font-size:7.5pt}.l6{font-size:6pt;font-style:italic}'+
    '.bar{padding:10px;font:14px Arial;background:#eee}.bar button{font:inherit;padding:8px 14px}'+
    '@media screen{body{background:#ddd}.tem{margin:10px auto;box-shadow:0 1px 4px #0004}}@media print{.bar{display:none}}'+
-   '</style></head><body><div class="bar"><button onclick="print()">In '+tems.length+' tem</button> Chọn khổ giấy 50 x 30 mm, lề 0 trong cửa sổ in.</div>'+body+
+   '
+/* ===== Order list: reference-matched compact table ===== */
+.orders-primary{min-width:0}
+.orders-table-wrap{overflow-x:auto;border:1px solid #eadfd3;border-radius:13px;background:#fffdf9;box-shadow:0 2px 12px rgba(80,42,28,.045)}
+.orders-table{width:100%;min-width:850px;border-collapse:separate;border-spacing:0;table-layout:fixed;color:#241b18;font-size:12px}
+.orders-table thead th{height:36px;padding:7px 10px;background:#fbf7f0;border-bottom:1px solid #e9dfd5;color:#302923;font-size:11px;font-weight:700;text-align:left;white-space:nowrap}
+.orders-table thead th:first-child{border-top-left-radius:12px}
+.orders-table thead th:last-child{border-top-right-radius:12px}
+.orders-table tbody td{padding:10px 9px;border-bottom:1px solid #eee5dc;vertical-align:middle;background:#fffdf9}
+.orders-table tbody tr:last-child td{border-bottom:0}
+.orders-table tbody tr:hover td{background:#fffaf3}
+.orders-table tbody tr.is-selected td{background:#fff6ed}
+.orders-table .col-check{width:38px;text-align:center}
+.orders-table .col-check input{width:14px;height:14px;accent-color:#7a1626;cursor:pointer}
+.orders-table th:nth-child(2){width:128px}
+.orders-table th:nth-child(3){width:205px}
+.orders-table .col-qty{width:84px;text-align:center}
+.orders-table .col-total{width:112px;text-align:center}
+.orders-table th:nth-child(6){width:108px}
+.orders-table th:nth-child(7){width:105px}
+.orders-table .col-actions{width:112px;text-align:center}
+.order-identity>b{display:block;color:#211916;font-size:14px;font-weight:800;line-height:1.35;white-space:nowrap}
+.order-app{display:flex;align-items:center;gap:5px;margin-top:3px;color:#55483f;font-size:10.5px;line-height:1.3}
+.order-app i{width:12px;height:12px;flex:none;border-radius:3px;background:var(--app-color);position:relative}
+.order-app i:after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.9);border-radius:1px}
+.order-items{font-size:11.5px;line-height:1.45}
+.table-item{position:relative;margin:0 0 3px;padding:0;color:#302923}
+.table-item:last-child{margin-bottom:0}
+.table-item-main{display:flex;gap:4px;align-items:baseline;flex-wrap:wrap}
+.table-item-main b{font-weight:500}
+.table-item-main span{white-space:nowrap;color:#39312c}
+.table-item-sub{display:none}
+.table-item-actions{display:none}
+.table-item.is-cancelled .table-item-main{text-decoration:line-through;color:#988b82}
+.qty-badge{display:inline-flex;min-width:50px;min-height:27px;align-items:center;justify-content:center;gap:7px;padding:3px 10px;border-radius:999px;background:#fbe8e7;color:#81202a;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.qty-badge span{font-size:12px}
+.col-total>b{color:#8e1e2b;font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.status-pill{display:inline-flex;align-items:center;gap:6px;min-height:25px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.status-pill .status-symbol{font-size:13px;line-height:1}
+.status-pill.s-new,.status-pill.new,.status-pill.s-wait,.status-pill.wait{background:#fbe6e5;color:#a02d36}
+.status-pill.s-printed,.status-pill.printed{background:#e3f2e6;color:#276a40}
+.status-pill.s-done,.status-pill.done{background:#e4effb;color:#28609b}
+.status-pill.s-cancel,.status-pill.cancel{background:#efede9;color:#554f49}
+.table-status-controls{display:none}
+.order-time{white-space:nowrap;font-size:11px;color:#302923;font-variant-numeric:tabular-nums}
+.order-time small{display:block;margin-top:2px;color:#6e625a;font-size:10.5px}
+.table-actions{display:flex;justify-content:center;align-items:center;gap:6px}
+.icon-action{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid #e2d9cf;border-radius:7px;background:#fffdf9;color:#342b25;font-size:17px;line-height:1;cursor:pointer}
+.icon-action:hover{border-color:#bda99a;background:#faf3eb}
+.icon-action:disabled{opacity:.4;cursor:not-allowed}
+.print-action.is-pending{border-color:#8c2530;background:#8c2530;color:#fff}
+.order-more-wrap{position:relative}
+.order-more-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:20;min-width:140px;padding:5px;border:1px solid #e6dbd0;border-radius:9px;background:#fffefa;box-shadow:0 8px 24px rgba(42,25,16,.16)}
+.order-more-menu button{display:block;width:100%;padding:8px 9px;border:0;border-radius:6px;background:transparent;text-align:left;color:#3d3029;font-size:11px;white-space:nowrap}
+.order-more-menu button:hover{background:#f8eee5}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;padding:11px 12px;border:1px solid #eadfd3;border-top:0;border-radius:0 0 13px 13px;background:#fbf7f0}
+.page-info{padding:0;color:#5f5148;font-size:11px}
+.page-controls{display:flex;align-items:center;gap:5px}
+.page-number,.page-arrow{display:grid;place-items:center;min-width:27px;height:28px;padding:0 7px;border:1px solid transparent;border-radius:7px;background:transparent;color:#342923;font-size:11px;cursor:pointer}
+.page-number.active{background:#7a1626;color:#fff;font-weight:700}
+.page-number:hover:not(.active),.page-arrow:hover:not(:disabled){background:#f0e6dc}
+.page-arrow{border-color:#e3d8cd;background:#fffdf9;font-size:18px}
+.page-arrow:disabled{opacity:.35;cursor:not-allowed}
+.page-size select{height:29px;padding:0 8px;border:1px solid #e2d8cd;border-radius:7px;background:#fffdf9;color:#352b24;font-size:11px}
+.order-bulk-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 8px;font-size:11px;color:var(--muted)}
+@media(max-width:900px){.orders-table{min-width:790px}.orders-table th:nth-child(3){width:180px}}
+@media(max-width:620px){.orders-table{min-width:760px}.pagination{align-items:flex-start}.page-controls{flex-wrap:wrap}}
+</style></head><body><div class="bar"><button onclick="print()">In '+tems.length+' tem</button> Chọn khổ giấy 50 x 30 mm, lề 0 trong cửa sổ in.</div>'+body+
    '<script>document.querySelectorAll(".fit").forEach(function(e){var s=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&s>4&&n<40){s-=.4;e.style.fontSize=s+"px";n++}})<\/script></body></html>';
 }
 
@@ -1084,7 +1151,9 @@ function renderList(gs){
     var b=$('btnSample');if(b)b.onclick=loadSample;return;
   }
   if(!shown.length){el.innerHTML='<div class="empty"><b>Không có đơn khớp bộ lọc</b>Bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.</div>';return}
-  el.innerHTML='<div class="orders-table-wrap"><table class="orders-table"><thead><tr><th class="col-check"><span class="sr-only">Chọn</span></th><th>Đơn hàng</th><th>Món trong đơn</th><th class="col-qty">Tổng số ly</th><th class="col-total">Tổng tiền</th><th>Trạng thái</th><th>Thời gian</th><th class="col-actions">Thao tác</th></tr></thead><tbody>'+pageItems.map(function(g){
+  var pageCount=Math.min(ordersPerPage,shown.length);
+  var selectedOnPage=pageItems.filter(function(g){return deleteSel.has(g.key)}).length;
+  el.innerHTML='<div class="orders-table-wrap"><table class="orders-table"><thead><tr><th class="col-check"><input type="checkbox" data-delete-select-all aria-label="Chọn tất cả đơn trên trang" '+(pageCount&&selectedOnPage===pageCount?'checked':'')+'></th><th>Đơn hàng</th><th>Món trong đơn</th><th class="col-qty">Tổng số ly</th><th class="col-total">Tổng tiền</th><th>Trạng thái</th><th>Thời gian</th><th class="col-actions">Thao tác</th></tr></thead><tbody>'+pageItems.map(function(g){
     var sm=statusMeta(g.status);
     var ls=g.lines.map(function(l){
       var cx=l.status==='Hủy';
@@ -1092,17 +1161,21 @@ function renderList(gs){
         '<div class="table-item-sub">'+esc(l.ice||'')+(l.sweet?' · '+esc(l.sweet):'')+(l.note?' · '+esc(l.note):'')+(l.options?' · '+esc(Object.keys(l.options).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]}).join(', ')):'')+'</div>'+
         '<div class="table-item-actions"><button type="button" data-edit="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Sửa</button><button type="button" data-del="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Xóa</button></div></div>';
     }).join('');
+    var statusIcon=g.status==='Mới'?'printer':g.status==='Đã in'?'check-circle':g.status==='Đã giao'?'truck':'x-circle';
+    var statusText=g.status==='Mới'?'Chưa in':g.status;
     return '<tr class="order order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
       '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
       '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" style="--app-color:'+appColor(g.app)+'"><i></i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
       '<td class="order-items">'+ls+'</td>'+
-      '<td class="col-qty"><span class="qty-badge">'+(g.qty||0)+'</span></td>'+
+      '<td class="col-qty"><span class="qty-badge"><span aria-hidden="true">🏆</span>'+ (g.qty||0)+'</span></td>'+
       '<td class="col-total"><b>'+money(g.total)+'</b></td>'+
-      '<td><span class="pill '+sm.c+'">'+sm.lab+'</span><div class="table-status-controls">'+STATUS.map(function(s){return '<button type="button" class="status-dot s-'+s.c+'" title="'+s.lab+'" aria-label="'+s.lab+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'></button>'}).join('')+'</div></td>'+
-      '<td class="order-time">'+esc(g.time)+'<small>'+esc(vnDate(g.date))+'</small></td>'+
-      '<td class="col-actions"><div class="table-actions"><button type="button" data-sel="1" title="Xem tem" aria-label="Xem tem"'+(!g.qty?' disabled':'')+'>◉</button><button type="button" data-add="'+esc(g.code)+'" title="Thêm món" aria-label="Thêm món"'+(g.status==='Hủy'?' disabled':'')+'>＋</button><button type="button" data-delete-order title="Xóa đơn" aria-label="Xóa đơn">⋯</button></div></td></tr>';
+      '<td class="order-status-cell"><span class="pill '+sm.c+' status-pill"><span class="status-symbol" aria-hidden="true">'+(g.status==='Mới'?'▣':g.status==='Đã in'?'✓':g.status==='Đã giao'?'➤':'⊗')+'</span>'+statusText+'</span><div class="table-status-controls">'+STATUS.map(function(s){return '<button type="button" class="status-dot s-'+s.c+'" title="'+s.lab+'" aria-label="'+s.lab+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'></button>'}).join('')+'</div></td>'+
+      '<td class="order-time"><span>'+esc(g.time)+'</span><small>'+esc(vnDate(g.date))+'</small></td>'+
+      '<td class="col-actions"><div class="table-actions"><button type="button" class="icon-action" data-sel="1" title="Xem tem" aria-label="Xem tem"'+(!g.qty?' disabled':'')+'>◉</button><button type="button" class="icon-action print-action '+(g.status==='Mới'?'is-pending':'')+'" data-print-order title="In tem" aria-label="In tem"'+(!g.qty||g.status==='Hủy'?' disabled':'')+'>▣</button><div class="order-more-wrap"><button type="button" class="icon-action" data-more-toggle aria-expanded="false" title="Thao tác khác" aria-label="Thao tác khác">•••</button><div class="order-more-menu" hidden><button type="button" data-add="'+esc(g.code)+'"'+(g.status==='Hủy'?' disabled':'')+'>＋ Thêm món</button><button type="button" data-delete-order>⌫ Xóa đơn</button></div></div></div></td></tr>';
   }).join('')+'</tbody></table></div>';
-  $('pagination').innerHTML=shown.length>ordersPerPage?'<button class="btn small" id="prevOrderPage" '+(currentOrderPage===1?'disabled':'')+'>← Trước</button><span class="page-info">Trang '+currentOrderPage+' / '+totalPages+' · '+shown.length+' đơn</span><button class="btn small" id="nextOrderPage" '+(currentOrderPage===totalPages?'disabled':'')+'>Sau →</button>':'<span class="page-info">'+shown.length+' đơn</span>';
+  var pageButtons='';
+  for(var p=1;p<=totalPages;p++)pageButtons+='<button type="button" class="page-number '+(p===currentOrderPage?'active':'')+'" data-order-page="'+p+'" aria-current="'+(p===currentOrderPage?'page':'false')+'">'+p+'</button>';
+  $('pagination').innerHTML='<span class="page-info">Hiển thị '+pageItems.length+' / '+shown.length+' đơn</span><div class="page-controls"><button type="button" class="page-arrow" id="prevOrderPage" '+(currentOrderPage===1?'disabled':'')+' aria-label="Trang trước">‹</button>'+pageButtons+'<button type="button" class="page-arrow" id="nextOrderPage" '+(currentOrderPage===totalPages?'disabled':'')+' aria-label="Trang sau">›</button><label class="page-size"><select id="ordersPageSize" aria-label="Số đơn mỗi trang"><option value="5" '+(ordersPerPage===5?'selected':'')+'>5 / trang</option><option value="10" '+(ordersPerPage===10?'selected':'')+'>10 / trang</option><option value="20" '+(ordersPerPage===20?'selected':'')+'>20 / trang</option></select></label></div>';
 }
 function renderTems(gs){
   var chosen=gs.filter(function(g){return sel.has(g.key)});
@@ -1593,6 +1666,8 @@ document.addEventListener('click',function(e){
   }
   if(b.id==='prevOrderPage'){currentOrderPage=Math.max(1,currentOrderPage-1);render();return}
   if(b.id==='nextOrderPage'){currentOrderPage++;render();return}
+  if(b.dataset.orderPage){currentOrderPage=+b.dataset.orderPage;render();return}
+  if(b.id==='ordersPageSize'){return}
   if(b.id==='btnClearSample'){var ids=lines.filter(function(l){return l.sample}).map(function(l){return l.id});sel.clear();Promise.all(ids.map(removeLine)).then(function(){toast('Đã xóa đơn mẫu')});return}
   if(b.id==='btnDeleteSelected'){requestDeleteOrders(new Set(deleteSel));return}
   if(b.dataset.app!==undefined&&b.closest('#fApp')){f.app=b.dataset.app;renderForm();return}
