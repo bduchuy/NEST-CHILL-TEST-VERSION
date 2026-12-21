@@ -1856,3 +1856,12 @@ body{background:#fbf4ec}
   #page-orders .orders-overview{grid-template-columns:minmax(0,1fr)}
   #page-orders .orders-table{min-width:740px}
 }
+
+/* Final icon and promotional-card detail pass */
+#page-orders .overview-chart-icon:before{content:none}
+#page-orders .overview-chart-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-orders .orders-promo{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:14px 15px 14px 16px}
+#page-orders .orders-promo .promo-bird{position:absolute;right:19px;top:18px;width:76px;height:46px;opacity:.42;fill:none;stroke:#a77c44;stroke-width:2}
+#page-orders .orders-promo b{font-family:var(--serif);font-size:14px;letter-spacing:.01em}
+#page-orders .orders-promo em{margin-top:5px;font-size:13px}
+#page-orders .orders-promo p{font-family:var(--serif);font-size:12px;font-style:italic}
