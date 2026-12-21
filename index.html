@@ -525,6 +525,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
           <div class="grow"><input type="search" id="vSearch" placeholder="Tìm mã đơn hoặc tên món" aria-label="Tìm đơn"></div>
         </div>
         <div class="tools"><label class="lab" for="orderSort">Sắp xếp</label><select id="orderSort" style="max-width:210px"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="chips" id="vApp" role="group" aria-label="Lọc theo Food App"></div></div>
+        <div class="status-filter" id="ordersStatusFilter" role="group" aria-label="Lọc theo trạng thái"></div>
       </div>
       <div class="orders-content"><div class="orders-primary">
       <div class="order-bulk-actions"><span id="deleteSelectionInfo">0 đơn được chọn</span><button class="btn small danger" id="btnDeleteSelected" type="button" disabled>Xóa đơn đã chọn</button></div>
@@ -1042,11 +1043,12 @@ function renderStats(gs){
     kpi({tone:'gold',icon:'cup',label:'Tổng số ly',val:cur.cups,sub:delta(cur.cups,prev.cups),spark:spark(ag.map(function(a){return a.cups}),'gold')})+
     kpi({tone:'dark',icon:'coins',label:'Doanh thu <small style="font-weight:400">(không tính đơn hủy)</small>',val:money(cur.rev),sub:delta(cur.rev,prev.rev),spark:spark(ag.map(function(a){return a.rev}),'dark')})+
     kpi({st:'Mới',pressed:view.status==='Mới',tone:'green',icon:'printer',label:'Chờ in tem',val:cur.wait,spark:spark(ag.map(function(a){return a.wait}),'green')})+
-  '</div><div class="status-filter" role="group" aria-label="Lọc theo trạng thái">'+
-    '<button type="button" class="schip" data-st="" aria-pressed="'+(!view.status)+'"><span>Tất cả</span><i>'+gs.length+'</i></button>'+
-    STATUS.map(function(s){return '<button type="button" class="schip s-'+s.c+'" data-st="'+s.k+'" aria-pressed="'+(view.status===s.k)+'"><span>'+s.lab+'</span><i>'+c[s.k]+'</i></button>'}).join('')+
   '</div>';
   $('stats').innerHTML=h;
+  var statusFilter=$('ordersStatusFilter');
+  if(statusFilter)statusFilter.innerHTML=
+    '<button type="button" class="schip" data-st="" aria-pressed="'+(!view.status)+'"><span>Tất cả</span><i>'+gs.length+'</i></button>'+
+    STATUS.map(function(s){return '<button type="button" class="schip s-'+s.c+'" data-st="'+s.k+'" aria-pressed="'+(view.status===s.k)+'"><span>'+s.lab+'</span><i>'+c[s.k]+'</i></button>'}).join('');
 }
 function renderOrdersOverview(gs){
   var total=gs.length,done=0,cups=0,revenue=0,waiting=0;

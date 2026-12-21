@@ -1417,3 +1417,33 @@ body.order-form-visible{overflow:hidden}
   #page-orders .pagination{flex-wrap:wrap;justify-content:center}
   #page-orders .pagination .page-info{flex-basis:100%;text-align:center}
 }
+
+
+/* ---------- Orders: hợp nhất bộ lọc trạng thái vào thanh công cụ ---------- */
+#page-orders #stats .status-filter{display:none!important}
+#page-orders .orders-toolbar #ordersStatusFilter{
+  order:3;display:flex;align-items:center;flex:0 1 auto;flex-wrap:nowrap;
+  gap:5px;min-width:0;margin:0;padding:0;border:0;background:transparent;
+  overflow-x:auto;scrollbar-width:thin;
+}
+#page-orders .orders-toolbar #ordersStatusFilter .schip{
+  flex:0 0 auto;min-height:32px;padding:6px 10px;font-size:10.5px;
+}
+#page-orders .orders-toolbar #ordersStatusFilter .schip i{
+  min-width:17px;height:17px;line-height:17px;
+}
+#page-orders .orders-toolbar .grow{order:1;flex:1 1 220px;min-width:180px}
+#page-orders .orders-toolbar #vApp{order:2;flex:0 1 auto;max-width:100%}
+#page-orders .orders-toolbar .datenav{order:4}
+#page-orders .orders-toolbar .lab{order:5}
+#page-orders .orders-toolbar #orderSort{order:6}
+@media(max-width:1180px){
+  #page-orders .orders-toolbar{align-items:center}
+  #page-orders .orders-toolbar #vApp{order:3;flex:1 1 100%}
+  #page-orders .orders-toolbar #ordersStatusFilter{order:4;flex:1 1 100%}
+  #page-orders .orders-toolbar .datenav{order:2}
+}
+@media(max-width:620px){
+  #page-orders .orders-toolbar #ordersStatusFilter{flex:1 1 100%}
+  #page-orders .orders-toolbar #ordersStatusFilter .schip{padding-inline:8px}
+}
