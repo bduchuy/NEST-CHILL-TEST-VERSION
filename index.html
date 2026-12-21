@@ -1095,7 +1095,7 @@ function renderList(gs){
         '<div class="table-item-actions"><button type="button" data-edit="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Sửa</button><button type="button" data-del="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Xóa</button></div></div>';
     }).join('');
     var statusIcon=g.status==='Mới'?'printer':g.status==='Đã in'?'check-circle':g.status==='Đã giao'?'truck':'x-circle';
-    var statusText=g.status==='Mới'?'Chưa in':g.status;
+    var statusText=g.status==='Mới'?'Chưa in':g.status==='Hủy'?'Đã hủy':g.status;
     return '<tr class="order order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
       '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
       '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" style="--app-color:'+appColor(g.app)+'"><i></i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
@@ -1106,8 +1106,8 @@ function renderList(gs){
       '<td class="order-time"><span>'+esc(g.time)+'</span><small>'+esc(vnDate(g.date))+'</small></td>'+
       '<td class="col-actions"><div class="table-actions"><button type="button" class="icon-action" data-sel="1" title="Xem tem" aria-label="Xem tem"'+(!g.qty?' disabled':'')+'>◉</button><button type="button" class="icon-action print-action '+(g.status==='Mới'?'is-pending':'')+'" data-print-order title="In tem" aria-label="In tem"'+(!g.qty||g.status==='Hủy'?' disabled':'')+'>▣</button><div class="order-more-wrap"><button type="button" class="icon-action" data-more-toggle aria-expanded="false" title="Thao tác khác" aria-label="Thao tác khác">•••</button><div class="order-more-menu" hidden><button type="button" data-add="'+esc(g.code)+'"'+(g.status==='Hủy'?' disabled':'')+'>＋ Thêm món</button><button type="button" data-delete-order>⌫ Xóa đơn</button></div></div></div></td></tr>';
   }).join('')+'</tbody></table></div>';
-  var pageButtons='';
-  for(var p=1;p<=totalPages;p++)pageButtons+='<button type="button" class="page-number '+(p===currentOrderPage?'active':'')+'" data-order-page="'+p+'" aria-current="'+(p===currentOrderPage?'page':'false')+'">'+p+'</button>';
+  var pageButtons='',pageStart=Math.max(1,Math.min(currentOrderPage-2,totalPages-4)),pageEnd=Math.min(totalPages,pageStart+4);
+  for(var p=pageStart;p<=pageEnd;p++)pageButtons+='<button type="button" class="page-number '+(p===currentOrderPage?'active':'')+'" data-order-page="'+p+'" aria-current="'+(p===currentOrderPage?'page':'false')+'">'+p+'</button>';
   $('pagination').innerHTML='<span class="page-info">Hiển thị '+pageItems.length+' / '+shown.length+' đơn</span><div class="page-controls"><button type="button" class="page-arrow" id="prevOrderPage" '+(currentOrderPage===1?'disabled':'')+' aria-label="Trang trước">‹</button>'+pageButtons+'<button type="button" class="page-arrow" id="nextOrderPage" '+(currentOrderPage===totalPages?'disabled':'')+' aria-label="Trang sau">›</button><label class="page-size"><select id="ordersPageSize" aria-label="Số đơn mỗi trang"><option value="5" '+(ordersPerPage===5?'selected':'')+'>5 / trang</option><option value="10" '+(ordersPerPage===10?'selected':'')+'>10 / trang</option><option value="20" '+(ordersPerPage===20?'selected':'')+'>20 / trang</option></select></label></div>';
 }
 function renderTems(gs){
