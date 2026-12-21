@@ -1899,3 +1899,114 @@ body{background:#fbf4ec}
     width:220px;
   }
 }
+
+
+/* ---------- Orders toolbar: precise reference proportions ---------- */
+#page-orders .orders-toolbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:8px;
+  min-height:52px;
+  padding:7px 8px;
+  margin-bottom:11px;
+  border-radius:12px;
+  border-color:rgba(176,132,92,.25);
+  background:rgba(255,251,245,.9);
+  box-shadow:0 2px 8px rgba(80,39,25,.035);
+}
+#page-orders .toolbar-search{
+  flex:0 0 190px;
+  width:190px;
+  min-width:0;
+  height:36px;
+  gap:8px;
+  padding:0 9px;
+  border-radius:8px;
+}
+#page-orders .toolbar-search input{font-size:11.5px}
+#page-orders .toolbar-control{flex:0 0 124px;width:124px;min-width:0}
+#page-orders .toolbar-control:nth-of-type(3){flex-basis:120px;width:120px}
+#page-orders .toolbar-control select{
+  height:36px;
+  min-height:36px;
+  padding-left:10px;
+  font-size:11.5px;
+  border-radius:8px;
+}
+#page-orders .toolbar-date{
+  flex:0 0 208px;
+  width:208px;
+  min-width:0;
+  height:36px;
+  gap:7px;
+  padding:0 9px;
+  border-radius:8px;
+}
+#page-orders .toolbar-date input{
+  flex:0 0 76px;
+  width:76px;
+  min-width:0;
+  height:32px;
+  font-size:11px;
+}
+#page-orders .toolbar-date-separator{flex:none;color:#76675c;font-size:12px}
+#page-orders .toolbar-date-end{flex:1 1 auto;min-width:0;color:#35251e;font-size:11px;white-space:nowrap}
+#page-orders .toolbar-date-chevron{flex:none;color:#625449;font-size:13px}
+#page-orders .advanced-filter{flex:0 0 120px;width:120px}
+#page-orders .advanced-filter summary{
+  justify-content:center;
+  width:100%;
+  height:36px;
+  padding:0 8px;
+  gap:6px;
+  border-radius:8px;
+  font-size:11.5px;
+}
+#page-orders .toolbar-spacer{display:block;flex:1 1 auto;min-width:10px}
+#page-orders .toolbar-action{
+  flex:0 0 92px;
+  width:92px;
+  height:36px;
+  min-height:36px;
+  justify-content:center;
+  gap:6px;
+  padding:0 8px;
+  border-radius:8px;
+  font-size:11.5px;
+}
+#page-orders .toolbar-action svg{width:15px;height:15px}
+
+/* Slightly larger, more legible order-list typography */
+#page-orders .orders-table{font-size:12px}
+#page-orders .orders-table thead th{font-size:11.5px;padding:9px 7px}
+#page-orders .orders-table tbody td{padding:9px 7px}
+#page-orders .order-identity>b{font-size:13.5px;line-height:1.32}
+#page-orders .order-app{font-size:10.5px}
+#page-orders .order-items{font-size:11.5px;line-height:1.4}
+#page-orders .table-item-main{font-size:12px;line-height:1.38}
+#page-orders .table-item-main b{font-size:12px}
+#page-orders .table-item-main span{font-size:11.5px}
+#page-orders .qty-badge{font-size:13.5px;min-width:44px;height:27px}
+#page-orders .col-total>b{font-size:15px}
+#page-orders .status-pill{font-size:11px;min-height:25px}
+#page-orders .order-time{font-size:11px}
+#page-orders .table-actions .icon-action{width:30px;height:30px}
+#page-orders .table-actions .icon-action svg{width:16px;height:16px}
+#page-orders .pagination .page-info{font-size:11px}
+#page-orders .pagination .page-number,
+#page-orders .pagination .page-arrow{font-size:11px}
+
+@media(max-width:1100px){
+  #page-orders .orders-toolbar{flex-wrap:wrap}
+  #page-orders .toolbar-spacer{display:none}
+  #page-orders .toolbar-search{flex:1 1 190px;width:auto}
+  #page-orders .toolbar-control{flex:1 1 120px;width:auto}
+  #page-orders .toolbar-date{flex:1 1 208px;width:auto}
+  #page-orders .advanced-filter{flex:0 1 120px;width:auto}
+  #page-orders .toolbar-action{flex:1 1 92px;width:auto}
+}
+@media(max-width:700px){
+  #page-orders .toolbar-date{flex:1 1 100%;width:100%}
+  #page-orders .toolbar-date input{flex:1 1 76px}
+}
