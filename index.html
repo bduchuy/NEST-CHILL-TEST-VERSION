@@ -488,6 +488,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   </nav>
 
 <div id="page-orders">
+  <div class="orders-page-intro"><div><span class="orders-eyebrow">NEST-CHILL · ORDER MANAGEMENT</span><h1>Quản lý đơn hàng</h1><p>Theo dõi và quản lý đơn hàng từ các ứng dụng Food App một cách hiệu quả.</p></div></div>
   <div class="orders-head"><section id="stats" aria-label="Tổng quan trong ngày"></section><button class="btn primary" id="btnAddOrderTop" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Thêm đơn hàng</button></div>
 
   <div class="layout">
@@ -518,6 +519,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     </aside>
 
     <main>
+      <div class="orders-content"><div class="orders-primary">
       <div class="tools">
         <div class="datenav"><button class="btn small" id="dPrev" type="button" aria-label="Ngày trước">◀</button><input type="date" id="vDate" aria-label="Ngày xem"><button class="btn small" id="dNext" type="button" aria-label="Ngày sau">▶</button><button class="btn small" id="dToday" type="button">Hôm nay</button></div>
         <div class="grow"><input type="search" id="vSearch" placeholder="Tìm mã đơn hoặc tên món" aria-label="Tìm đơn"></div>
@@ -525,6 +527,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <div class="tools"><label class="lab" for="orderSort">Sắp xếp</label><select id="orderSort" style="max-width:210px"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="chips" id="vApp" role="group" aria-label="Lọc theo Food App"></div></div>
       <div class="order-bulk-actions"><span id="deleteSelectionInfo">0 đơn được chọn</span><button class="btn small danger" id="btnDeleteSelected" type="button" disabled>Xóa đơn đã chọn</button></div>
       <div class="list" id="list"></div><div class="pagination" id="pagination"></div>
+      </div><aside class="orders-overview" aria-label="Tổng quan hôm nay"><section class="card overview-card"><div class="overview-title"><span class="overview-chart-icon">▥</span><h2>Tổng quan hôm nay</h2></div><div id="ordersOverview"></div></section><section class="orders-promo"><span class="promo-bird">✦</span><b>NEST-CHILL</b><em>Tinh hoa từ thiên nhiên</em><p>Chăm chút từng đơn hàng, trọn vẹn từng trải nghiệm.</p></section></aside></div>
     </main>
   </div>
 
@@ -1043,6 +1046,23 @@ function renderStats(gs){
   '</div>';
   $('stats').innerHTML=h;
 }
+function renderOrdersOverview(gs){
+  var total=gs.length,done=0,cups=0,revenue=0,waiting=0;
+  gs.forEach(function(g){
+    if(g.status==='Đã giao')done++;
+    if(g.status==='Mới')waiting++;
+    if(g.status!=='Hủy')revenue+=g.total||0;
+    cups+=g.status==='Hủy'?0:(g.qty||0);
+  });
+  var pct=total?Math.round(done/total*100):0;
+  $('ordersOverview').innerHTML=
+    '<div class="overview-revenue"><span>Doanh thu</span><b>'+money(revenue)+'</b><small>'+total+' đơn trong ngày</small></div>'+
+    '<div class="overview-metric"><div><span>Số đơn hoàn thành</span><b>'+done+'</b></div><strong>'+pct+'%</strong></div>'+
+    '<div class="overview-track"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="overview-metric"><div><span>Số ly bán ra</span><b>'+cups+'</b></div><strong>'+cups+' ly</strong></div>'+
+    '<div class="overview-track gold"><i style="width:'+Math.min(100,cups?Math.max(8,cups):0)+'%"></i></div>'+
+    '<div class="overview-wait"><span>Đơn đang chờ xử lý</span><b>'+waiting+'</b></div>';
+}
 function renderList(gs){
   var q=view.q.trim().toLowerCase();
   var shown=gs.filter(function(g){
@@ -1108,7 +1128,7 @@ function render(){
   deleteSel.forEach(function(k){if(!gs.some(function(g){return g.key===k}))deleteSel.delete(k)});
   $('deleteSelectionInfo').textContent=deleteSel.size+' đơn được chọn';
   $('btnDeleteSelected').disabled=!deleteSel.size;
-  renderStats(gs);renderList(gs);renderTems(gs);
+  renderStats(gs);renderList(gs);renderOrdersOverview(gs);renderTems(gs);
   if(ready&&lines.some(function(l){return l.sample}))$('list').insertAdjacentHTML('beforeend','<div class="hint" style="text-align:center;padding:6px"><button class="btn small danger" id="btnClearSample" type="button">Xóa tất cả đơn mẫu</button></div>');
   lastTems=[];gs.filter(function(g){return sel.has(g.key)}).forEach(function(g){lastTems=lastTems.concat(temsOf(g))});
   $('vDate').value=view.date;
