@@ -1088,7 +1088,7 @@ function renderList(gs){
         '<div class="table-item-sub">'+esc(l.ice||'')+(l.sweet?' · '+esc(l.sweet):'')+(l.note?' · '+esc(l.note):'')+(l.options?' · '+esc(Object.keys(l.options).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]}).join(', ')):'')+'</div>'+
         '<div class="table-item-actions"><button type="button" data-edit="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Sửa</button><button type="button" data-del="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Xóa</button></div></div>';
     }).join('');
-    return '<tr class="order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
+    return '<tr class="order order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
       '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
       '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" style="--app-color:'+appColor(g.app)+'"><i></i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
       '<td class="order-items">'+ls+'</td>'+
