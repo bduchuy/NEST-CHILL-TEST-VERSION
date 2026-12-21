@@ -1220,3 +1220,54 @@ body.order-form-visible{overflow:hidden}
 @media(max-width:460px){
   #page-orders .orders-overview{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* ---------- Orders: khôi phục cấu trúc hàng/cột của bảng dữ liệu ---------- */
+#page-orders .orders-table{
+  display:table;
+  width:100%;
+  min-width:940px;
+  table-layout:fixed;
+}
+#page-orders .orders-table thead{display:table-header-group}
+#page-orders .orders-table tbody{display:table-row-group}
+#page-orders .orders-table tr.order-row{
+  display:table-row!important;
+  position:static;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+#page-orders .orders-table tr.order-row>td{
+  display:table-cell!important;
+  float:none;
+  vertical-align:middle;
+}
+#page-orders .orders-table th:nth-child(1),
+#page-orders .orders-table td:nth-child(1){width:42px}
+#page-orders .orders-table th:nth-child(2),
+#page-orders .orders-table td:nth-child(2){width:145px}
+#page-orders .orders-table th:nth-child(3),
+#page-orders .orders-table td:nth-child(3){width:30%}
+#page-orders .orders-table th:nth-child(4),
+#page-orders .orders-table td:nth-child(4){width:82px}
+#page-orders .orders-table th:nth-child(5),
+#page-orders .orders-table td:nth-child(5){width:112px}
+#page-orders .orders-table th:nth-child(6),
+#page-orders .orders-table td:nth-child(6){width:118px}
+#page-orders .orders-table th:nth-child(7),
+#page-orders .orders-table td:nth-child(7){width:104px}
+#page-orders .orders-table th:nth-child(8),
+#page-orders .orders-table td:nth-child(8){width:104px}
+#page-orders .orders-table .order-items{
+  min-width:0;
+  max-width:none;
+  overflow-wrap:anywhere;
+}
+#page-orders .orders-table .order-identity,
+#page-orders .orders-table .order-time{white-space:nowrap}
+#page-orders .orders-table .table-item-sub{overflow-wrap:anywhere}
+@media(max-width:700px){
+  #page-orders .orders-table{min-width:940px}
+}
