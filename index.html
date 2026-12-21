@@ -1080,24 +1080,24 @@ function renderList(gs){
     var b=$('btnSample');if(b)b.onclick=loadSample;return;
   }
   if(!shown.length){el.innerHTML='<div class="empty"><b>Không có đơn khớp bộ lọc</b>Bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.</div>';return}
-  el.innerHTML=pageItems.map(function(g){
+  el.innerHTML='<div class="orders-table-wrap"><table class="orders-table"><thead><tr><th class="col-check"><span class="sr-only">Chọn</span></th><th>Đơn hàng</th><th>Món trong đơn</th><th class="col-qty">Tổng số ly</th><th class="col-total">Tổng tiền</th><th>Trạng thái</th><th>Thời gian</th><th class="col-actions">Thao tác</th></tr></thead><tbody>'+pageItems.map(function(g){
     var sm=statusMeta(g.status);
     var ls=g.lines.map(function(l){
       var cx=l.status==='Hủy';
-      return '<li class="line"><div class="nm">'+esc(l.item)+' ('+esc(l.size)+') × '+(l.qty||1)+(cx?' <span class="pill cancel">hủy</span>':'')+'</div><div class="pr">'+money(priceOf(l))+'</div>'+
-        '<div class="opt">'+esc(l.ice||'')+(l.sweet?' · '+esc(l.sweet):'')+(l.note?' · '+esc(l.note):'')+(l.options?' · '+esc(Object.keys(l.options).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]}).join(', ')):'')+'</div>'+
-        '<div class="acts"><button class="btn small" data-edit="'+l.id+'" type="button"'+(g.status==='Hủy'?' disabled':'')+'>Sửa</button><button class="btn small danger" data-del="'+l.id+'" type="button"'+(g.status==='Hủy'?' disabled':'')+'>Xóa</button></div></li>';
+      return '<div class="table-item'+(cx?' is-cancelled':'')+'"><div class="table-item-main"><b>'+esc(l.item)+'</b><span>('+esc(l.size)+') × '+(l.qty||1)+(cx?' · hủy':'')+'</span></div>'+
+        '<div class="table-item-sub">'+esc(l.ice||'')+(l.sweet?' · '+esc(l.sweet):'')+(l.note?' · '+esc(l.note):'')+(l.options?' · '+esc(Object.keys(l.options).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]}).join(', ')):'')+'</div>'+
+        '<div class="table-item-actions"><button type="button" data-edit="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Sửa</button><button type="button" data-del="'+l.id+'"'+(g.status==='Hủy'?' disabled':'')+'>Xóa</button></div></div>';
     }).join('');
-    return '<article class="order'+(sel.has(g.key)?' sel':'')+(g.status==='Hủy'?' cancelled':'')+'" style="border-left-color:'+appColor(g.app)+'" data-key="'+esc(g.key)+'">'+
-      '<div class="head"><label class="order-pick"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"><span>Chọn xóa</span></label><span class="stt">#'+g.stt+'</span><span class="code">'+esc(g.code)+'</span><span class="appname" style="color:'+appColor(g.app)+'">'+esc(g.app)+'</span><span class="time">'+esc(g.time)+'</span>'+
-      (g.mixed?'<span class="pill warn">Trùng mã khác app</span>':'')+'<span class="spacer"></span><span class="pill '+sm.c+'">'+sm.lab+'</span></div>'+
-      '<ul class="lines">'+ls+'</ul>'+
-      '<div class="foot"><div class="seg" role="group" aria-label="Trạng thái đơn '+esc(g.code)+'">'+STATUS.map(function(s){return '<button type="button" class="s-'+s.c+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'>'+s.lab+'</button>'}).join('')+'</div>'+
-      '<button class="btn small" data-add="'+esc(g.code)+'" type="button"'+(g.status==='Hủy'?' disabled':'')+'>Thêm món</button>'+
-      '<button class="btn small danger" data-delete-order type="button">Xóa đơn</button>'+
-      '<span class="spacer"></span>'+(g.qty?'<button class="btn small'+(sel.has(g.key)?' primary':'')+'" data-sel="1" type="button">'+(sel.has(g.key)?'Đang xem ':'Xem ')+'tem '+(g.t1===g.t2?g.t1:g.t1+'–'+g.t2)+'</button>':'')+
-      '<b style="font-variant-numeric:tabular-nums">'+money(g.total)+'</b></div></article>';
-  }).join('');
+    return '<tr class="order order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
+      '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
+      '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" style="--app-color:'+appColor(g.app)+'"><i></i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
+      '<td class="order-items">'+ls+'</td>'+
+      '<td class="col-qty"><span class="qty-badge">'+(g.qty||0)+'</span></td>'+
+      '<td class="col-total"><b>'+money(g.total)+'</b></td>'+
+      '<td><span class="pill '+sm.c+'">'+sm.lab+'</span><div class="table-status-controls">'+STATUS.map(function(s){return '<button type="button" class="status-dot s-'+s.c+'" title="'+s.lab+'" aria-label="'+s.lab+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'></button>'}).join('')+'</div></td>'+
+      '<td class="order-time">'+esc(g.time)+'<small>'+esc(vnDate(g.date))+'</small></td>'+
+      '<td class="col-actions"><div class="table-actions"><button type="button" data-sel="1" title="Xem tem" aria-label="Xem tem"'+(!g.qty?' disabled':'')+'>◉</button><button type="button" data-add="'+esc(g.code)+'" title="Thêm món" aria-label="Thêm món"'+(g.status==='Hủy'?' disabled':'')+'>＋</button><button type="button" data-delete-order title="Xóa đơn" aria-label="Xóa đơn">⋯</button></div></td></tr>';
+  }).join('')+'</tbody></table></div>';
   $('pagination').innerHTML=shown.length>ordersPerPage?'<button class="btn small" id="prevOrderPage" '+(currentOrderPage===1?'disabled':'')+'>← Trước</button><span class="page-info">Trang '+currentOrderPage+' / '+totalPages+' · '+shown.length+' đơn</span><button class="btn small" id="nextOrderPage" '+(currentOrderPage===totalPages?'disabled':'')+'>Sau →</button>':'<span class="page-info">'+shown.length+' đơn</span>';
 }
 function renderTems(gs){
