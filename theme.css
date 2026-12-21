@@ -839,3 +839,53 @@ main .tools{padding:10px 12px;gap:8px}
  #page-orders .order{padding:11px}
  #page-orders .foot .seg{max-width:100%;overflow-x:auto}
 }
+
+
+/* ---------- Orders: bảng quản lý theo concept ---------- */
+#page-orders .orders-content{grid-template-columns:minmax(0,1fr) 246px}
+#page-orders .orders-table-wrap{width:100%;overflow-x:auto;border:1px solid rgba(176,132,92,.27);border-radius:14px;background:rgba(255,253,249,.97);box-shadow:0 5px 16px rgba(80,39,25,.05)}
+#page-orders .orders-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:12px}
+#page-orders .orders-table th{padding:12px 9px;border-bottom:1px solid rgba(176,132,92,.28);background:linear-gradient(180deg,#fffaf2,#f8eee2);color:var(--cocoa);font-size:11px;font-weight:750;text-align:left;white-space:nowrap}
+#page-orders .orders-table td{padding:11px 9px;border-bottom:1px solid rgba(176,132,92,.19);vertical-align:middle;color:var(--cocoa)}
+#page-orders .orders-table tbody tr:last-child td{border-bottom:0}
+#page-orders .orders-table tbody tr:hover td{background:#fffaf2}
+#page-orders .orders-table .col-check{width:34px;text-align:center}
+#page-orders .orders-table .col-qty{width:74px;text-align:center}
+#page-orders .orders-table .col-total{width:104px;text-align:right}
+#page-orders .orders-table .col-actions{width:104px}
+#page-orders .order-identity{min-width:104px}
+#page-orders .order-identity>b{display:block;color:var(--cocoa);font-size:13px;font-weight:800;white-space:nowrap}
+#page-orders .order-app{display:flex;align-items:center;gap:5px;margin-top:5px;color:var(--cocoa-soft);font-size:10px;white-space:nowrap}
+#page-orders .order-app i{width:7px;height:7px;border-radius:50%;background:var(--app-color)}
+#page-orders .order-items{min-width:170px;max-width:270px}
+#page-orders .table-item{position:relative;padding:3px 0 5px}
+#page-orders .table-item+.table-item{margin-top:4px;padding-top:7px;border-top:1px dashed rgba(176,132,92,.24)}
+#page-orders .table-item-main{display:flex;flex-wrap:wrap;gap:3px 5px;line-height:1.35}
+#page-orders .table-item-main b{font-size:11.5px;font-weight:650}
+#page-orders .table-item-main span{color:var(--cocoa-soft);font-size:11px}
+#page-orders .table-item-sub{margin-top:2px;color:var(--muted);font-size:10px;line-height:1.4}
+#page-orders .table-item-actions{display:flex;gap:9px;margin-top:3px}
+#page-orders .table-item-actions button{padding:0;border:0;background:transparent;color:var(--burgundy-700);font-size:10px;font-weight:650;cursor:pointer}
+#page-orders .table-item-actions button+button{color:#a14b42}
+#page-orders .table-item-actions button:disabled{opacity:.35;cursor:not-allowed}
+#page-orders .qty-badge{display:inline-grid;place-items:center;min-width:31px;height:27px;padding:0 8px;border-radius:99px;background:#f8e8e4;color:var(--burgundy-800);font-weight:750}
+#page-orders .col-total>b{color:var(--burgundy-700);font-size:13px;white-space:nowrap}
+#page-orders .table-status-controls{display:flex;gap:4px;margin-top:6px}
+#page-orders .status-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#d9c9b8;cursor:pointer}
+#page-orders .status-dot.s-new{background:#c65b4d}
+#page-orders .status-dot.s-printed{background:#3f8d62}
+#page-orders .status-dot.s-done{background:#477eb5}
+#page-orders .status-dot.s-cancel{background:#9a8b80}
+#page-orders .status-dot[aria-pressed="true"]{outline:2px solid var(--burgundy-700);outline-offset:2px}
+#page-orders .status-dot:disabled{cursor:not-allowed;opacity:.35}
+#page-orders .order-time{white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
+#page-orders .order-time small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+#page-orders .table-actions{display:flex;gap:4px}
+#page-orders .table-actions button{display:grid;place-items:center;width:29px;height:29px;padding:0;border:1px solid rgba(176,132,92,.3);border-radius:8px;background:#fffaf3;color:var(--burgundy-800);font-size:15px;cursor:pointer}
+#page-orders .table-actions button:hover{border-color:var(--gold-500);background:#f8eddf}
+#page-orders .table-actions button:disabled{opacity:.35;cursor:not-allowed}
+#page-orders .order-row.is-selected td{background:#fff8ed}
+#page-orders .order-row.is-cancelled td{opacity:.65}
+#page-orders .orders-table input[type=checkbox]{accent-color:var(--burgundy-700)}
+@media(max-width:1180px){#page-orders .orders-table{min-width:760px}}
+@media(max-width:700px){#page-orders .orders-table{min-width:760px}}
