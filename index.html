@@ -1050,7 +1050,7 @@ function renderStats(gs){
   '</div>';
   $('stats').innerHTML=h;
   var statusFilter=$('ordersStatusFilter');
-  if(statusFilter)statusFilter.innerHTML='<option value="">Tất cả trạng thái ('+gs.length+')</option>'+
+  if(statusFilter)statusFilter.innerHTML='<option value="">Tất cả trạng thái</option>'+
     STATUS.map(function(s){return '<option value="'+s.k+'"'+(view.status===s.k?' selected':'')+'>'+s.lab+' ('+c[s.k]+')</option>'}).join('');
 }
 function renderOrdersOverview(gs){
