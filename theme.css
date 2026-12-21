@@ -1175,3 +1175,48 @@ body.order-form-visible{overflow:hidden}
   .toolbar-caption-description{font-size:12.5px}
   #page-orders .orders-head{margin-bottom:10px}
 }
+
+
+/* ---------- Orders: cân bằng tỷ lệ danh sách và cột tổng quan theo concept ---------- */
+#page-orders .orders-content{
+  grid-template-columns:minmax(0,1fr) 292px;
+  column-gap:18px;
+}
+#page-orders .orders-overview{
+  gap:12px;
+}
+#page-orders .overview-card{
+  padding:17px 16px;
+}
+#page-orders .overview-title{
+  gap:10px;
+}
+#page-orders .overview-title h2{
+  font-size:18px;
+}
+#page-orders .orders-promo{
+  min-height:174px;
+  padding:24px 18px;
+}
+@media(max-width:1180px){
+  #page-orders .orders-content{
+    grid-template-columns:minmax(0,1fr) 252px;
+    column-gap:13px;
+  }
+  #page-orders .overview-card{padding:15px 13px}
+}
+@media(max-width:980px){
+  #page-orders .orders-content{
+    grid-template-columns:minmax(0,1fr) 230px;
+    column-gap:12px;
+  }
+}
+@media(max-width:700px){
+  #page-orders .orders-content{grid-template-columns:minmax(0,1fr)}
+  #page-orders .orders-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-orders .overview-card{padding:14px 12px}
+  #page-orders .orders-promo{min-height:150px}
+}
+@media(max-width:460px){
+  #page-orders .orders-overview{grid-template-columns:minmax(0,1fr)}
+}
