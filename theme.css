@@ -1139,3 +1139,39 @@ body.order-form-visible{overflow:hidden}
   #page-orders .orders-primary .empty .btn{transition:background .16s,border-color .16s,transform .16s}
   #page-orders .orders-primary .empty .btn:active{transform:translateY(1px)}
 }
+
+
+/* ---------- Orders: cân chỉnh banner và nhịp chuyển xuống nội dung ---------- */
+.top{
+  min-height:218px;
+  padding-top:14px;
+}
+.hero{height:260px}
+.titlebar{
+  align-items:flex-end;
+  padding:29px 0 16px;
+}
+.toolbar-caption{gap:5px}
+.toolbar-caption strong{
+  font-size:clamp(34px,3.35vw,44px);
+  line-height:1.04;
+  letter-spacing:-.025em;
+}
+.toolbar-caption-description{
+  max-width:680px;
+  font-size:13.5px;
+  line-height:1.45;
+}
+#page-orders .orders-head{margin-top:0;margin-bottom:12px}
+#page-orders .orders-head .kpi{min-height:82px}
+@media(max-width:900px){
+  .top{min-height:0;padding-top:12px}
+  .hero{height:230px}
+  .titlebar{padding:24px 0 15px}
+}
+@media(max-width:640px){
+  .titlebar{padding:20px 0 13px}
+  .toolbar-caption strong{font-size:clamp(30px,8vw,38px)}
+  .toolbar-caption-description{font-size:12.5px}
+  #page-orders .orders-head{margin-bottom:10px}
+}
