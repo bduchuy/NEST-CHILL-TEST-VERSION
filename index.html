@@ -519,12 +519,14 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     </aside>
 
     <main>
-      <div class="orders-content"><div class="orders-primary">
-      <div class="tools">
-        <div class="datenav"><button class="btn small" id="dPrev" type="button" aria-label="Ngày trước">◀</button><input type="date" id="vDate" aria-label="Ngày xem"><button class="btn small" id="dNext" type="button" aria-label="Ngày sau">▶</button><button class="btn small" id="dToday" type="button">Hôm nay</button></div>
-        <div class="grow"><input type="search" id="vSearch" placeholder="Tìm mã đơn hoặc tên món" aria-label="Tìm đơn"></div>
+      <div class="orders-toolbar" aria-label="Công cụ lọc và tìm kiếm đơn hàng">
+        <div class="tools">
+          <div class="datenav"><button class="btn small" id="dPrev" type="button" aria-label="Ngày trước">◀</button><input type="date" id="vDate" aria-label="Ngày xem"><button class="btn small" id="dNext" type="button" aria-label="Ngày sau">▶</button><button class="btn small" id="dToday" type="button">Hôm nay</button></div>
+          <div class="grow"><input type="search" id="vSearch" placeholder="Tìm mã đơn hoặc tên món" aria-label="Tìm đơn"></div>
+        </div>
+        <div class="tools"><label class="lab" for="orderSort">Sắp xếp</label><select id="orderSort" style="max-width:210px"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="chips" id="vApp" role="group" aria-label="Lọc theo Food App"></div></div>
       </div>
-      <div class="tools"><label class="lab" for="orderSort">Sắp xếp</label><select id="orderSort" style="max-width:210px"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="chips" id="vApp" role="group" aria-label="Lọc theo Food App"></div></div>
+      <div class="orders-content"><div class="orders-primary">
       <div class="order-bulk-actions"><span id="deleteSelectionInfo">0 đơn được chọn</span><button class="btn small danger" id="btnDeleteSelected" type="button" disabled>Xóa đơn đã chọn</button></div>
       <div class="list" id="list"></div><div class="pagination" id="pagination"></div>
       </div><aside class="orders-overview" aria-label="Tổng quan hôm nay"><section class="card overview-card"><div class="overview-title"><span class="overview-chart-icon">▥</span><h2>Tổng quan hôm nay</h2></div><div id="ordersOverview"></div></section><section class="orders-promo"><span class="promo-bird">✦</span><b>NEST-CHILL</b><em>Tinh hoa từ thiên nhiên</em><p>Chăm chút từng đơn hàng, trọn vẹn từng trải nghiệm.</p></section></aside></div>
