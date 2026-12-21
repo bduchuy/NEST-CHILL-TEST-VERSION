@@ -114,3 +114,8 @@ Hai endpoint `/api/parse-menu` và `/api/parse-order` sử dụng chung `api/_li
 - Phải cấu hình ít nhất một trong hai API key. Thêm biến cho Production/Preview/Development phù hợp rồi redeploy.
 
 Các gói miễn phí có quota và rate limit; fallback tận dụng hạn mức của nhiều nhà cung cấp, không tạo ra API miễn phí vô hạn. Kết quả OCR vẫn cần người dùng kiểm tra trước khi lưu.
+
+
+## Preview deployment
+
+This commit triggers a Vercel Preview Deployment for the `preview/heritage-luxury` branch. The application source and runtime behavior are unchanged by this README-only update.
