@@ -1417,3 +1417,73 @@ body.order-form-visible{overflow:hidden}
   #page-orders .pagination{flex-wrap:wrap;justify-content:center}
   #page-orders .pagination .page-info{flex-basis:100%;text-align:center}
 }
+
+
+/* ---------- Orders: sắp xếp thanh công cụ theo thứ tự đọc của concept ---------- */
+#page-orders .orders-toolbar{
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:7px;
+  padding:8px;
+}
+#page-orders .orders-toolbar .grow{
+  order:1;
+  flex:1 1 250px;
+  min-width:180px;
+}
+#page-orders .orders-toolbar #vApp{
+  order:2;
+  flex:0 1 auto;
+  flex-wrap:nowrap;
+  gap:5px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  padding:1px 0 3px;
+}
+#page-orders .orders-toolbar #vApp .chip,
+#page-orders .orders-toolbar #vApp button{
+  flex:0 0 auto;
+  padding-inline:10px;
+}
+#page-orders .orders-toolbar .datenav{
+  order:3;
+  flex:0 0 auto;
+  gap:4px;
+}
+#page-orders .orders-toolbar .datenav input{
+  width:126px;
+  min-width:116px;
+  padding-inline:8px;
+}
+#page-orders .orders-toolbar .lab{
+  order:4;
+  flex:0 0 auto;
+  margin-left:2px;
+}
+#page-orders .orders-toolbar #orderSort{
+  order:5;
+  flex:0 0 142px;
+  width:142px;
+  min-width:0;
+}
+#page-orders .orders-toolbar :is(input,select,button):focus-visible{
+  outline:2px solid var(--gold-600);
+  outline-offset:2px;
+}
+@media(max-width:1180px){
+  #page-orders .orders-toolbar{flex-wrap:wrap}
+  #page-orders .orders-toolbar .grow{flex:1 1 220px}
+  #page-orders .orders-toolbar #vApp{flex:1 1 100%;order:3}
+  #page-orders .orders-toolbar .datenav{order:2}
+  #page-orders .orders-toolbar .lab{order:4}
+  #page-orders .orders-toolbar #orderSort{order:5;flex-basis:150px}
+}
+@media(max-width:620px){
+  #page-orders .orders-toolbar{gap:7px}
+  #page-orders .orders-toolbar .grow{flex-basis:100%}
+  #page-orders .orders-toolbar #vApp{order:3;flex-basis:100%}
+  #page-orders .orders-toolbar .datenav{order:2;width:100%}
+  #page-orders .orders-toolbar .datenav input{flex:1;width:auto}
+  #page-orders .orders-toolbar .lab{margin:0}
+  #page-orders .orders-toolbar #orderSort{flex:1}
+}
