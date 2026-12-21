@@ -2256,4 +2256,37 @@ select{background-color:#fffefa}
 }
 </style>
 
+
+<style id="nestchill-heritage-layout-fix">
+/* Layout correction: reserve a real column for the fixed desktop sidebar. */
+html,body{max-width:100%;overflow-x:hidden}
+@media(min-width:1181px){
+ body{padding-left:0!important}
+ .navdropdown{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:244px!important;min-width:244px!important;height:100vh!important;z-index:100!important}
+ .wrap{width:calc(100% - 300px)!important;max-width:1600px!important;margin-left:276px!important;margin-right:24px!important;padding-left:0!important;padding-right:0!important}
+ .top{width:100%;min-width:0}
+ .banner{width:100%;max-width:100%;height:clamp(108px,10vw,150px);object-fit:cover;object-position:center}
+ .titlebar,.stats,.layout,.page-panel{min-width:0;max-width:100%}
+ .layout{grid-template-columns:minmax(285px,340px) minmax(0,1fr)!important;gap:18px!important}
+ .form{min-width:0}
+ .tools{min-width:0;flex-wrap:wrap}
+ .tools input[type=search]{min-width:160px;flex:1}
+}
+@media(min-width:1181px) and (max-width:1380px){
+ .wrap{width:calc(100% - 278px)!important;margin-left:258px!important;margin-right:20px!important}
+ .navdropdown{width:230px!important;min-width:230px!important}
+ .layout{grid-template-columns:minmax(270px,310px) minmax(0,1fr)!important}
+}
+@media(max-width:1180px){
+ .navdropdown{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;width:auto!important;min-width:0!important;height:auto!important}
+ .wrap{width:calc(100% - 48px)!important;margin-left:24px!important;margin-right:24px!important}
+}
+@media(max-width:900px){
+ .wrap{width:calc(100% - 32px)!important;margin:0 16px!important}
+}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 24px)!important;margin:0 12px!important}
+}
+</style>
+
 </body></html>
