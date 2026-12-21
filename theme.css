@@ -1643,3 +1643,6 @@ body.order-form-visible{overflow:hidden}
 #page-orders .order-bulk-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 8px;font-size:11px;color:var(--muted)}
 @media(max-width:900px){#page-orders .orders-table{min-width:790px}#page-orders .orders-table th:nth-child(3){width:180px}}
 @media(max-width:620px){#page-orders .orders-table{min-width:760px}#page-orders .pagination{align-items:flex-start}#page-orders .page-controls{flex-wrap:wrap}}
+
+#page-orders .orders-content{grid-template-columns:minmax(0,1fr)}
+#page-orders .order-bulk-actions:has(#btnDeleteSelected:disabled){display:none}
