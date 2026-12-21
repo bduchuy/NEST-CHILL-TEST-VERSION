@@ -1694,6 +1694,22 @@ $('btnNewOrder').onclick=newOrder;
 $('btnCancelEdit').onclick=function(){editing=null;resetItem();renderForm()};
 $('fCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addOrSave()}});
 $('vDate').addEventListener('change',function(e){if(e.target.value){view.date=e.target.value;sel.clear();render();renderForm()}});
+document.addEventListener('click',function(e){
+  if(e.target.closest('.order-more-wrap'))return;
+  document.querySelectorAll('.order-more-menu').forEach(function(menu){
+    menu.hidden=true;
+    var trigger=menu.parentElement&&menu.parentElement.querySelector('[data-more-toggle]');
+    if(trigger)trigger.setAttribute('aria-expanded','false');
+  });
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  document.querySelectorAll('.order-more-menu').forEach(function(menu){
+    menu.hidden=true;
+    var trigger=menu.parentElement&&menu.parentElement.querySelector('[data-more-toggle]');
+    if(trigger)trigger.setAttribute('aria-expanded','false');
+  });
+});
 $('vSearch').addEventListener('input',function(e){view.q=e.target.value;currentOrderPage=1;render()});
 $('orderSort').addEventListener('change',function(){currentOrderPage=1;render()});
 $('vApp').addEventListener('change',function(e){view.app=e.target.value;currentOrderPage=1;render()});
