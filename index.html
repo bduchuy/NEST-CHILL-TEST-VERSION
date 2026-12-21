@@ -457,11 +457,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="todayTxt"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <label class="pill-field search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="topSearch" placeholder="Tìm kiếm mã đơn, món, ứng dụng..." aria-label="Tìm nhanh mã đơn hoặc món" autocomplete="off"></label>
       <div class="top-right">
-        <div class="data-tools" aria-label="Quản lý dữ liệu" hidden>
-          <button class="btn small" id="btnExportJson" type="button">↓ Xuất JSON</button>
-          <button class="btn small" id="btnImportJson" type="button">↑ Nhập JSON</button>
-          <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
-        </div>
+        
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="syncTxt">Đang kết nối…</span></span>
         <button class="bell" id="bellBtn" type="button" aria-label="Đơn chờ in tem" title="Đơn chờ in tem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em id="bellCount" hidden>0</em></button>
         <div class="avatar" aria-label="Tài khoản Duc Huy"><span>DH</span><b>Duc Huy</b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
@@ -524,7 +520,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
         <label class="toolbar-control"><select id="vApp" aria-label="Lọc theo ứng dụng"><option value="">Tất cả ứng dụng</option></select></label>
         <label class="toolbar-control"><select id="ordersStatusFilter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option></select></label>
         <label class="toolbar-date"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><input type="date" id="vDate" aria-label="Ngày xem"><span aria-hidden="true">⌄</span></label>
-        <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><label for="orderSort">Sắp xếp đơn hàng</label><select id="orderSort"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="advanced-date-actions"><button class="btn small" id="dPrev" type="button">Ngày trước</button><button class="btn small" id="dToday" type="button">Hôm nay</button><button class="btn small" id="dNext" type="button">Ngày sau</button></div></div></details>
+        <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><label for="orderSort">Sắp xếp đơn hàng</label><select id="orderSort"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="advanced-date-actions"><button class="btn small" id="dPrev" type="button">Ngày trước</button><button class="btn small" id="dToday" type="button">Hôm nay</button><button class="btn small" id="dNext" type="button">Ngày sau</button></div><div class="advanced-data-tools"><span>Quản lý dữ liệu</span><div class="data-tools" aria-label="Quản lý dữ liệu">
+          <button class="btn small" id="btnExportJson" type="button">↓ Xuất JSON</button>
+          <button class="btn small" id="btnImportJson" type="button">↑ Nhập JSON</button>
+          <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
+        </div></div></div></details>
         <span class="toolbar-spacer"></span>
         <button class="btn toolbar-action" id="btnRefreshOrders" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>Làm mới</button>
         <button class="btn toolbar-action" id="btnExportOrders" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>Xuất file</button>
