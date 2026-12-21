@@ -1048,7 +1048,7 @@ function renderStats(gs){
   var statusFilter=$('ordersStatusFilter');
   if(statusFilter)statusFilter.innerHTML=
     '<button type="button" class="schip" data-st="" aria-pressed="'+(!view.status)+'"><span>Tất cả</span><i>'+gs.length+'</i></button>'+
-    STATUS.map(function(s){return '<button type="button" class="schip s-'+s.c+'" data-st="'+s.k+'" aria-pressed="'+(view.status===s.k)+'"><span>'+s.lab+'</span><i>'+c[s.k]+'</i></button>').join('');
+    STATUS.map(function(s){return '<button type="button" class="schip s-'+s.c+'" data-st="'+s.k+'" aria-pressed="'+(view.status===s.k)+'"><span>'+s.lab+'</span><i>'+c[s.k]+'</i></button>'}).join('');
 }
 function renderOrdersOverview(gs){
   var total=gs.length,done=0,cups=0,revenue=0,waiting=0;
