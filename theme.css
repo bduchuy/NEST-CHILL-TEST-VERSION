@@ -540,3 +540,123 @@ body{background:
   .temgrid{grid-template-columns:1fr}
   .toolbar-caption strong{font-size:29px}
 }
+
+
+/* ==========================================================================
+   CONCEPT FINISH PASS — finer visual alignment across all four screens
+   Visual-only overrides. Existing markup, controls, and app workflows remain.
+   ========================================================================== */
+:root{
+  --side-w:118px;
+  --concept-card-shadow:0 3px 12px rgba(86,43,27,.055),0 12px 26px -20px rgba(79,15,25,.24);
+}
+.wrap{padding-left:24px;padding-right:24px}
+.navdropdown{padding:20px 8px 16px}
+.side-brand{padding-bottom:20px}
+.side-brand svg{width:66px;height:40px}
+.side-brand b{font-size:18px}
+.side-brand small{font-size:10px;letter-spacing:.01em}
+.navdropdown-panel button{min-height:43px;padding:8px 9px;gap:8px;font-size:11.5px}
+.navdropdown-panel .ico,.navdropdown-panel .ico svg{width:18px;height:18px}
+.navdropdown-panel button[aria-current="page"]{position:relative}
+.navdropdown-panel button[aria-current="page"]::before{content:"";position:absolute;left:-9px;top:8px;bottom:8px;width:3px;border-radius:0 4px 4px 0;background:#fff0cf}
+.side-foot{padding-top:104px}
+.top{min-height:194px;padding-top:14px}
+.hero{height:226px;opacity:.92}
+.topbar{gap:9px}
+.titlebar{padding:22px 0 15px}
+.toolbar-caption strong{letter-spacing:-.025em;text-shadow:0 1px rgba(255,250,244,.35)}
+.kpis{gap:11px}
+.kpi{min-height:78px;padding:12px 14px;border-radius:13px;box-shadow:var(--concept-card-shadow)}
+.kpi-ico{width:44px;height:44px}
+.kpi-label{font-size:11.5px;letter-spacing:.01em}
+.kpi-val{font-size:clamp(19px,1.55vw,24px)}
+.card{box-shadow:var(--concept-card-shadow);border-color:rgba(176,132,92,.24)}
+.card-head{margin-bottom:14px}
+.card-head h2,.card>h2,.section-title h2,.temhead h2,.menu-editor-heading h2{letter-spacing:-.01em}
+.btn{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+.btn:not(:disabled):active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(145deg,#922b35,#681321)}
+.btn.gold{background:linear-gradient(180deg,#fffdf8,#f8eddd)}
+.pill-field,.menu-toolbar,main .tools{box-shadow:0 2px 9px rgba(86,43,27,.045)}
+/* Orders: calmer table-like rhythm while preserving the editable order form. */
+.orders-head{gap:14px}
+.orders-head #stats{align-self:stretch}
+.layout{gap:16px}
+.form,.menu-editor{border-top:3px solid var(--gold-500)}
+.form h2{font-size:18px}
+main .tools{padding:10px 12px;gap:8px}
+.order{padding:13px 15px;border-left-width:3px}
+.order .head{gap:7px 11px}
+.order .foot{margin-top:8px}
+.order .foot>b{font-size:19px}
+.list{gap:9px}
+/* Menu: four consistent product tiles, with a photographic-style display well. */
+.menu-admin-grid{grid-template-columns:minmax(0,1fr) 286px;gap:15px}
+.menu-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.menu-admin-row{min-height:216px;padding:9px;border-radius:12px;box-shadow:var(--concept-card-shadow)}
+.menu-admin-row .mi-ico{
+  height:112px;min-height:112px;border:1px solid rgba(201,160,99,.18);
+  background:
+    radial-gradient(ellipse at 50% 78%,rgba(255,255,255,.85),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(198,147,94,.3),transparent 58%),
+    linear-gradient(145deg,#f1dfcb 0%,#fffaf2 52%,#e8d0b8 100%);
+}
+.menu-admin-row:nth-child(4n+2) .mi-ico{background:radial-gradient(ellipse at 50% 78%,rgba(255,255,255,.8),transparent 42%),linear-gradient(145deg,#e1e8d7,#fffaf2 55%,#c6d1b7)}
+.menu-admin-row:nth-child(4n+3) .mi-ico{background:radial-gradient(ellipse at 50% 78%,rgba(255,255,255,.8),transparent 42%),linear-gradient(145deg,#ead6c2,#fffaf2 55%,#d9bda4)}
+.menu-admin-row:nth-child(4n) .mi-ico{background:radial-gradient(ellipse at 50% 78%,rgba(255,255,255,.8),transparent 42%),linear-gradient(145deg,#e7e0d2,#fffaf2 55%,#d3c4ad)}
+.menu-admin-row .mi-ico svg{width:46px;height:46px;filter:drop-shadow(0 3px 3px rgba(82,44,25,.12))}
+.menu-admin-row .mi-body{min-height:66px}
+.menu-admin-row b{font-size:12.5px;min-height:34px}
+.menu-admin-row .mi-price{font-size:15.5px}
+.menu-admin-row small{font-size:10px}
+.menu-admin-row .actions{top:116px;right:12px}
+.menu-admin-row .actions .btn{width:30px;min-height:30px}
+/* Dashboard: align chart and best-seller panels with the reference proportions. */
+.dash-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.dash-card{padding:14px 16px;border-radius:14px;box-shadow:var(--concept-card-shadow)}
+.dash-card b{font-size:clamp(23px,2vw,30px)}
+.dash-grid{grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:14px}
+.dash-grid.two{grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr)}
+.rev-chart{min-height:245px}
+.promo{min-height:188px;padding:22px;border:1px solid rgba(236,211,161,.2)}
+/* Printing center: clearer workbench hierarchy and more legible label previews. */
+.temsec{padding:18px;border-radius:16px;background:linear-gradient(180deg,#fffaf3,#f8eddf)}
+.temhead{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.temhead h2{font-size:20px}
+.temhead p{margin-top:4px}
+.temhead .actions{gap:7px}
+.temgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:14px}
+.tembox{padding:10px;border-radius:11px;background:#fffaf4;box-shadow:0 3px 12px rgba(86,43,27,.06)}
+.tembox .cap{font-size:11.5px;letter-spacing:.01em}
+.temimg{background:#fff;box-shadow:0 3px 9px rgba(58,26,20,.12)}
+#reportsec{background:linear-gradient(180deg,#fffaf4,#f8efe5)}
+/* Responsive tuning: keep the navigation and card hierarchy stable. */
+@media(max-width:1400px){
+  .menu-admin-grid{grid-template-columns:minmax(0,1fr) 270px}
+  .menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1120px){
+  :root{--side-w:104px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .menu-admin-grid{grid-template-columns:minmax(0,1fr)}
+  .menu-editor{position:static}
+  .menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  :root{--side-w:0px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .top{min-height:0}
+  .hero{height:180px}
+  .menu-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-grid,.dash-grid.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .kpis,.dash-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-cards{gap:9px}
+  .menu-admin-row{min-height:190px}
+  .menu-admin-row .mi-ico{height:94px;min-height:94px}
+  .menu-admin-row .actions{top:98px}
+  .temgrid{grid-template-columns:minmax(0,1fr)}
+}
