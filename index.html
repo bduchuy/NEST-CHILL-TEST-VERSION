@@ -455,16 +455,16 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 </svg>
     <div class="topbar">
       <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="todayTxt"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <label class="pill-field search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="topSearch" placeholder="Tìm mã đơn, món..." aria-label="Tìm nhanh mã đơn hoặc món" autocomplete="off"></label>
+      <label class="pill-field search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="topSearch" placeholder="Tìm kiếm mã đơn, món, ứng dụng..." aria-label="Tìm nhanh mã đơn hoặc món" autocomplete="off"></label>
       <div class="top-right">
-        <div class="data-tools" aria-label="Quản lý dữ liệu">
+        <div class="data-tools" aria-label="Quản lý dữ liệu" hidden>
           <button class="btn small" id="btnExportJson" type="button">↓ Xuất JSON</button>
           <button class="btn small" id="btnImportJson" type="button">↑ Nhập JSON</button>
           <input id="jsonFileInput" type="file" accept=".json,application/json" hidden>
         </div>
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="syncTxt">Đang kết nối…</span></span>
         <button class="bell" id="bellBtn" type="button" aria-label="Đơn chờ in tem" title="Đơn chờ in tem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em id="bellCount" hidden>0</em></button>
-        <div class="avatar"><span>DH</span><b>Duc Huy</b></div>
+        <button class="avatar" id="profileButton" type="button" aria-label="Tài khoản Duc Huy"><span>DH</span><b>Duc Huy</b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
       </div>
     </div>
     <div class="titlebar">
@@ -478,10 +478,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     <div class="side-brand"><svg viewBox="0 0 120 70" aria-hidden="true"><use href="#bird"/></svg><b>NEST-CHILL</b><small>by Yến Sào Nha Trang</small></div>
     <button class="btn small primary navtoggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navDropdown">Menu <span class="navarrow" aria-hidden="true">▾</span></button>
     <div class="navdropdown-panel" id="navDropdown">
-      <button type="button" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span><b>Tổng quan</b></span></button>
-      <button type="button" data-page="orders" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span><b>Đơn hàng</b></span></button>
-      <button type="button" data-page="menu"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></span><span><b>Thực đơn</b></span></button>
-      <button type="button" data-scroll="temsec"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><span><b>Trung tâm in tem</b></span></button>
+      <button type="button" data-page="orders" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span><b>Đơn hàng</b></span></button>
+      <button type="button" data-page="menu"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Thực đơn</b></span></button>
+      <button type="button" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M10 19v-8M16 19V8M22 19V3"/></svg></span><span><b>Tổng quan</b></span></button>
+      <button type="button" data-scroll="temsec"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span><span><b>Trung tâm in tem</b></span></button>
       <button type="button" data-scroll="reportsec"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><span><b>Báo cáo</b></span></button>
     </div>
     <div class="side-foot"><svg class="waves" viewBox="0 0 236 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 94 C66 26 130 114 236 53" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.85"/><path d="M0 107 C66 39 130 127 236 66" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.76"/><path d="M0 120 C66 52 130 140 236 79" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.67"/><path d="M0 133 C66 65 130 153 236 92" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.58"/><path d="M0 146 C66 78 130 166 236 105" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.49"/><path d="M0 159 C66 91 130 179 236 118" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.4"/><path d="M0 172 C66 104 130 192 236 131" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.31"/></svg><p>Tinh hoa Tổ Yến<br>Cho cuộc sống an lành</p></div>
@@ -520,12 +520,14 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 
     <main>
       <div class="orders-toolbar" aria-label="Công cụ lọc và tìm kiếm đơn hàng">
-        <div class="tools">
-          <div class="datenav"><button class="btn small" id="dPrev" type="button" aria-label="Ngày trước">◀</button><input type="date" id="vDate" aria-label="Ngày xem"><button class="btn small" id="dNext" type="button" aria-label="Ngày sau">▶</button><button class="btn small" id="dToday" type="button">Hôm nay</button></div>
-          <div class="grow"><input type="search" id="vSearch" placeholder="Tìm mã đơn hoặc tên món" aria-label="Tìm đơn"></div>
-        </div>
-        <div class="tools"><label class="lab" for="orderSort">Sắp xếp</label><select id="orderSort" style="max-width:210px"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="chips" id="vApp" role="group" aria-label="Lọc theo Food App"></div></div>
-        <div class="status-filter" id="ordersStatusFilter" role="group" aria-label="Lọc theo trạng thái"></div>
+        <label class="toolbar-search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg><input type="search" id="vSearch" placeholder="Tìm kiếm đơn hàng..." aria-label="Tìm đơn"></label>
+        <label class="toolbar-control"><select id="vApp" aria-label="Lọc theo ứng dụng"><option value="">Tất cả ứng dụng</option></select></label>
+        <label class="toolbar-control"><select id="ordersStatusFilter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option></select></label>
+        <label class="toolbar-date"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><input type="date" id="vDate" aria-label="Ngày xem"><span aria-hidden="true">⌄</span></label>
+        <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><label for="orderSort">Sắp xếp đơn hàng</label><select id="orderSort"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select><div class="advanced-date-actions"><button class="btn small" id="dPrev" type="button">Ngày trước</button><button class="btn small" id="dToday" type="button">Hôm nay</button><button class="btn small" id="dNext" type="button">Ngày sau</button></div></div></details>
+        <span class="toolbar-spacer"></span>
+        <button class="btn toolbar-action" id="btnRefreshOrders" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>Làm mới</button>
+        <button class="btn toolbar-action" id="btnExportOrders" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>Xuất file</button>
       </div>
       <div class="orders-content"><div class="orders-primary">
       <div class="order-bulk-actions"><span id="deleteSelectionInfo">0 đơn được chọn</span><button class="btn small danger" id="btnDeleteSelected" type="button" disabled>Xóa đơn đã chọn</button></div>
@@ -1046,9 +1048,8 @@ function renderStats(gs){
   '</div>';
   $('stats').innerHTML=h;
   var statusFilter=$('ordersStatusFilter');
-  if(statusFilter)statusFilter.innerHTML=
-    '<button type="button" class="schip" data-st="" aria-pressed="'+(!view.status)+'"><span>Tất cả</span><i>'+gs.length+'</i></button>'+
-    STATUS.map(function(s){return '<button type="button" class="schip s-'+s.c+'" data-st="'+s.k+'" aria-pressed="'+(view.status===s.k)+'"><span>'+s.lab+'</span><i>'+c[s.k]+'</i></button>'}).join('');
+  if(statusFilter)statusFilter.innerHTML='<option value="">Tất cả trạng thái ('+gs.length+')</option>'+
+    STATUS.map(function(s){return '<option value="'+s.k+'"'+(view.status===s.k?' selected':'')+'>'+s.lab+' ('+c[s.k]+')</option>'}).join('');
 }
 function renderOrdersOverview(gs){
   var total=gs.length,done=0,cups=0,revenue=0,waiting=0;
@@ -1059,8 +1060,9 @@ function renderOrdersOverview(gs){
     cups+=g.status==='Hủy'?0:(g.qty||0);
   });
   var pct=total?Math.round(done/total*100):0;
+  var trend=lastDays(view.date,7).map(dayAgg);
   $('ordersOverview').innerHTML=
-    '<div class="overview-revenue"><span>Doanh thu</span><b>'+money(revenue)+'</b><small>'+total+' đơn trong ngày</small></div>'+
+    '<div class="overview-revenue"><span>Doanh thu</span><b>'+money(revenue)+'</b><small>'+total+' đơn trong ngày</small>'+spark(trend.map(function(a){return a.rev}),'burg')+'</div>'+
     '<div class="overview-metric"><div><span>Số đơn hoàn thành</span><b>'+done+'</b></div><strong>'+pct+'%</strong></div>'+
     '<div class="overview-track"><i style="width:'+pct+'%"></i></div>'+
     '<div class="overview-metric"><div><span>Số ly bán ra</span><b>'+cups+'</b></div><strong>'+cups+' ly</strong></div>'+
@@ -1098,13 +1100,13 @@ function renderList(gs){
     var statusText=g.status==='Mới'?'Chưa in':g.status==='Hủy'?'Đã hủy':g.status;
     return '<tr class="order order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
       '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
-      '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" style="--app-color:'+appColor(g.app)+'"><i></i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
+      '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" style="--app-color:'+appColor(g.app)+'"><i aria-hidden="true">'+(g.app==='GrabFood'?'G':g.app==='ShopeeFood'?'S':g.app==='beFood'?'b':'X')+'</i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
       '<td class="order-items">'+ls+'</td>'+
-      '<td class="col-qty"><span class="qty-badge"><span aria-hidden="true">🏆</span>'+ (g.qty||0)+'</span></td>'+
+      '<td class="col-qty"><span class="qty-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4M12 14v4m-4 2h8m-7-2h6"/></svg>'+ (g.qty||0)+'</span></td>'+
       '<td class="col-total"><b>'+money(g.total)+'</b></td>'+
-      '<td class="order-status-cell"><span class="pill '+sm.c+' status-pill"><span class="status-symbol" aria-hidden="true">'+(g.status==='Mới'?'▣':g.status==='Đã in'?'✓':g.status==='Đã giao'?'➤':'⊗')+'</span>'+statusText+'</span><div class="table-status-controls">'+STATUS.map(function(s){return '<button type="button" class="status-dot s-'+s.c+'" title="'+s.lab+'" aria-label="'+s.lab+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'></button>'}).join('')+'</div></td>'+
+      '<td class="order-status-cell"><span class="pill '+sm.c+' status-pill"><svg class="status-symbol" viewBox="0 0 24 24" aria-hidden="true">'+(g.status==='Mới'?'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>':g.status==='Đã in'?'<path d="m5 12 4 4L19 6"/>':g.status==='Đã giao'?'<path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/>':'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>')+'</svg>'+statusText+'</span><div class="table-status-controls">'+STATUS.map(function(s){return '<button type="button" class="status-dot s-'+s.c+'" title="'+s.lab+'" aria-label="'+s.lab+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'></button>'}).join('')+'</div></td>'+
       '<td class="order-time"><span>'+esc(g.time)+'</span><small>'+esc(vnDate(g.date))+'</small></td>'+
-      '<td class="col-actions"><div class="table-actions"><button type="button" class="icon-action" data-sel="1" title="Xem tem" aria-label="Xem tem"'+(!g.qty?' disabled':'')+'>◉</button><button type="button" class="icon-action print-action '+(g.status==='Mới'?'is-pending':'')+'" data-print-order title="In tem" aria-label="In tem"'+(!g.qty||g.status==='Hủy'?' disabled':'')+'>▣</button><div class="order-more-wrap"><button type="button" class="icon-action" data-more-toggle aria-expanded="false" title="Thao tác khác" aria-label="Thao tác khác">•••</button><div class="order-more-menu" hidden><button type="button" data-add="'+esc(g.code)+'"'+(g.status==='Hủy'?' disabled':'')+'>＋ Thêm món</button><button type="button" data-delete-order>⌫ Xóa đơn</button></div></div></div></td></tr>';
+      '<td class="col-actions"><div class="table-actions"><button type="button" class="icon-action" data-sel="1" title="Xem tem" aria-label="Xem tem"'+(!g.qty?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="icon-action print-action '+(g.status==='Mới'?'is-pending':'')+'" data-print-order title="In tem" aria-label="In tem"'+(!g.qty||g.status==='Hủy'?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></button><div class="order-more-wrap"><button type="button" class="icon-action" data-more-toggle aria-expanded="false" title="Thao tác khác" aria-label="Thao tác khác"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><div class="order-more-menu" hidden><button type="button" data-add="'+esc(g.code)+'"'+(g.status==='Hủy'?' disabled':'')+'>＋ Thêm món</button><button type="button" data-delete-order>⌫ Xóa đơn</button></div></div></div></td></tr>';
   }).join('')+'</tbody></table></div>';
   var pageButtons='',pageStart=Math.max(1,Math.min(currentOrderPage-2,totalPages-4)),pageEnd=Math.min(totalPages,pageStart+4);
   for(var p=pageStart;p<=pageEnd;p++)pageButtons+='<button type="button" class="page-number '+(p===currentOrderPage?'active':'')+'" data-order-page="'+p+'" aria-current="'+(p===currentOrderPage?'page':'false')+'">'+p+'</button>';
@@ -1144,7 +1146,7 @@ function render(){
   $('vDate').value=view.date;
   renderReportInfo();
   if(activePage==='dashboard')renderDashboard();
-  $('vApp').innerHTML='<button type="button" class="chip" data-vapp="" aria-pressed="'+(!view.app)+'">Tất cả app</button>'+APPS.map(function(a){return '<button type="button" class="chip" data-vapp="'+a.n+'" aria-pressed="'+(view.app===a.n)+'">'+a.n+'</button>'}).join('');
+  $('vApp').innerHTML='<option value="">Tất cả ứng dụng</option>'+APPS.map(function(a){return '<option value="'+esc(a.n)+'"'+(view.app===a.n?' selected':'')+'>'+esc(a.n)+'</option>'}).join('');
 }
 
 /* ---------- Form nhập ---------- */
@@ -1695,6 +1697,10 @@ $('dNext').onclick=function(){view.date=addDays(view.date,1);sel.clear();render(
 $('dToday').onclick=function(){view.date=todayStr();sel.clear();render();renderForm()};
 $('vSearch').addEventListener('input',function(e){view.q=e.target.value;currentOrderPage=1;render()});
 $('orderSort').addEventListener('change',function(){currentOrderPage=1;render()});
+$('vApp').addEventListener('change',function(e){view.app=e.target.value;currentOrderPage=1;render()});
+$('ordersStatusFilter').addEventListener('change',function(e){view.status=e.target.value;currentOrderPage=1;render()});
+$('btnRefreshOrders').addEventListener('click',function(){render();toast('Đã làm mới danh sách đơn hàng')});
+$('btnExportOrders').addEventListener('click',function(){$('btnReport').click()});
 $('btnSelNone').onclick=function(){sel.clear();render()};
 $('btnMarkPrinted').onclick=function(){
   var gs=groupsOf(view.date).filter(function(g){return sel.has(g.key)&&g.status==='Mới'&&!g.statusLocked});
