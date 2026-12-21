@@ -556,7 +556,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     <div class="temhead">
       <div><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Báo cáo</h2><p id="repInfo"></p></div>
       <div class="actions report-actions" style="margin:0">
-        <details class="data-backup"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>Sao lưu dữ liệu</summary><div class="data-backup-panel"><p>Xuất bản sao JSON hoặc nhập dữ liệu đã sao lưu trước đó.</p><div class="data-tools" aria-label="Quản lý dữ liệu"><button class="btn small" id="btnExportJson" type="button">Xuất JSON</button><button class="btn small" id="btnImportJson" type="button">Nhập JSON</button><input id="jsonFileInput" type="file" accept=".json,application/json" hidden></div></div></details>
+        <details class="data-backup"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>Sao lưu dữ liệu</summary><div class="data-backup-panel"><p>Xuất bản sao JSON hoặc nhập dữ liệu đã sao lưu trước đó.</p><div class="data-tools" aria-label="Quản lý dữ liệu"><button class="btn small" id="btnExportJson" type="button">Xuất JSON</button><button class="btn small" id="btnImportJson" type="button">Nhập JSON</button><input id="jsonFileInput" type="file" accept=".json,application/json" hidden></div><button class="btn small danger" id="btnClearSample" type="button" hidden>Xóa dữ liệu mẫu</button></div></details>
         <div class="seg" id="repKind" role="group" aria-label="Kỳ báo cáo"></div>
         <button class="btn primary" id="btnReport" type="button">Tải báo cáo (.xlsx)</button>
       </div>
@@ -1143,7 +1143,7 @@ function render(){
   $('deleteSelectionInfo').textContent=deleteSel.size+' đơn được chọn';
   $('btnDeleteSelected').disabled=!deleteSel.size;
   renderStats(gs);renderList(gs);renderOrdersOverview(gs);renderTems(gs);
-  if(ready&&lines.some(function(l){return l.sample}))$('list').insertAdjacentHTML('beforeend','<div class="hint" style="text-align:center;padding:6px"><button class="btn small danger" id="btnClearSample" type="button">Xóa tất cả đơn mẫu</button></div>');
+  if($('btnClearSample'))$('btnClearSample').hidden=!lines.some(function(l){return l.sample});
   lastTems=[];gs.filter(function(g){return sel.has(g.key)}).forEach(function(g){lastTems=lastTems.concat(temsOf(g))});
   $('vDate').value=view.date;$('vDateStart').textContent=vnDate(view.date);$('vDateEnd').textContent=vnDate(view.date);
   renderReportInfo();
