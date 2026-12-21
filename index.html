@@ -491,9 +491,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   <div class="orders-page-intro"><div><span class="orders-eyebrow">NEST-CHILL · ORDER MANAGEMENT</span><h1>Quản lý đơn hàng</h1><p>Theo dõi và quản lý đơn hàng từ các ứng dụng Food App một cách hiệu quả.</p></div></div>
   <div class="orders-head"><section id="stats" aria-label="Tổng quan trong ngày"></section><button class="btn primary" id="btnAddOrderTop" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Thêm đơn hàng</button></div>
 
+  <div class="order-form-backdrop" id="orderFormBackdrop" hidden></div>
   <div class="layout">
-    <aside class="card form" id="formCard" aria-label="Nhập món">
-      <h2><span id="formTitle">Nhập món</span><span class="form-head-actions"><button class="btn small" id="btnImportImage" type="button" title="Chọn ảnh, hoặc kéo thả / dán (Ctrl+V) ảnh vào trang">↑ Nhập ảnh đơn</button><button class="btn small ghost" id="btnNewOrder" type="button">Đơn mới</button></span></h2>
+    <aside class="card form" id="formCard" aria-label="Nhập món" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden>
+      <h2><span id="formTitle">Nhập món</span><span class="form-head-actions"><button class="btn small" id="btnImportImage" type="button" title="Chọn ảnh, hoặc kéo thả / dán (Ctrl+V) ảnh vào trang">↑ Nhập ảnh đơn</button><button class="btn small ghost" id="btnNewOrder" type="button">Đơn mới</button><button class="btn small ghost form-close" id="btnCloseForm" type="button" aria-label="Đóng cửa sổ nhập đơn" title="Đóng">×</button></span></h2>
       <input id="orderImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
       <p class="hint" style="margin:-4px 0 10px">Mẹo: kéo thả hoặc dán (Ctrl+V) ảnh đơn vào trang để nhập nhanh, tối đa 4 ảnh.</p>
       <div class="note" id="formNote" hidden></div>
@@ -1168,6 +1169,23 @@ function updateNote(){
   n.textContent=(f.app&&g.app!==f.app?'Mã này đã có ở '+g.app+', khác app bạn chọn. ':'')+'Món này sẽ thêm vào đơn #'+g.stt+' ('+g.app+', '+g.time+').';
 }
 function resetItem(){f.group='';f.item='';f.size='';f.ice='';f.sweet='';f.qty=0;f.note='';f.options={};}
+function openOrderForm(){
+  $('formCard').hidden=false;
+  $('orderFormBackdrop').hidden=false;
+  $('formCard').classList.add('is-open');
+  $('orderFormBackdrop').classList.add('is-open');
+  document.body.classList.add('order-form-visible');
+  $('formCard').setAttribute('aria-hidden','false');
+  setTimeout(function(){$('fCode').focus({preventScroll:true})},30);
+}
+function closeOrderForm(){
+  $('formCard').classList.remove('is-open');
+  $('orderFormBackdrop').classList.remove('is-open');
+  $('formCard').hidden=true;
+  $('orderFormBackdrop').hidden=true;
+  document.body.classList.remove('order-form-visible');
+  $('formCard').setAttribute('aria-hidden','true');
+}
 function newOrder(){editing=null;f={code:'',app:'',date:'',time:'',group:'',item:'',size:'',ice:'',sweet:'',qty:0,note:'',options:{}};$('fErr').textContent='';renderForm()}
 function addOrSave(){
   var miss=[];
@@ -1598,8 +1616,8 @@ document.addEventListener('click',function(e){
     }
     if(b.dataset.deleteOrder!==undefined){requestDeleteOrders(new Set([key]));return}
     if(b.dataset.sel){if(sel.has(key))sel.delete(key);else{sel.clear();sel.add(key)}render();if(sel.has(key))$('temsec').scrollIntoView({behavior:'smooth',block:'start'});return}
-    if(b.dataset.add&&g){f.code=g.code;f.app=g.app;f.time=g.time;f.date=g.date;editing=null;resetItem();renderForm();$('formCard').scrollIntoView({behavior:'smooth',block:'nearest'});$('fItem').focus();return}
-    if(b.dataset.edit){var l=lines.filter(function(x){return x.id===b.dataset.edit})[0];if(l){editing=l.id;f={code:l.code,app:l.app,date:l.date,time:l.time,group:(menuItem(l.item)||{}).g||l.group||'',item:l.item,size:l.size,ice:l.ice,sweet:l.sweet,qty:l.qty||1,note:l.note||'',options:Object.assign({},l.options||{})};renderForm();$('formCard').scrollIntoView({behavior:'smooth',block:'nearest'})}return}
+    if(b.dataset.add&&g){f.code=g.code;f.app=g.app;f.time=g.time;f.date=g.date;editing=null;resetItem();renderForm();openOrderForm();$('fItem').focus({preventScroll:true});return}
+    if(b.dataset.edit){var l=lines.filter(function(x){return x.id===b.dataset.edit})[0];if(l){editing=l.id;f={code:l.code,app:l.app,date:l.date,time:l.time,group:(menuItem(l.item)||{}).g||l.group||'',item:l.item,size:l.size,ice:l.ice,sweet:l.sweet,qty:l.qty||1,note:l.note||'',options:Object.assign({},l.options||{})};renderForm();openOrderForm()}return}
     if(b.dataset.del){
       if(b.dataset.armed){removeLine(b.dataset.del);toast('Đã xóa món');return}
       b.dataset.armed='1';b.textContent='Bấm lại để xóa';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='Xóa'}},3000);return;
@@ -2256,7 +2274,10 @@ setSync();renderForm();render();initData();
   function ordersBtn(){return document.querySelector('#navDropdown [data-page="orders"]')}
   function goOrders(){if(!ordersBtn().hasAttribute('aria-current'))ordersBtn().click()}
   $('todayPill').addEventListener('click',function(){goOrders();$('dToday').click()});
-  $('btnAddOrderTop').addEventListener('click',function(){$('btnNewOrder').click();$('formCard').scrollIntoView({behavior:'smooth',block:'start'});$('fCode').focus({preventScroll:true})});
+  $('btnAddOrderTop').addEventListener('click',function(){newOrder();openOrderForm()});
+$('btnCloseForm').addEventListener('click',closeOrderForm);
+$('orderFormBackdrop').addEventListener('click',closeOrderForm);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('formCard').classList.contains('is-open'))closeOrderForm()});
   /* Tìm nhanh trên thanh trên cùng dùng chung ô tìm của trang Đơn */
   $('topSearch').addEventListener('input',function(e){goOrders();var v=$('vSearch');v.value=e.target.value;v.dispatchEvent(new Event('input',{bubbles:true}))});
   $('vSearch').addEventListener('input',function(e){if($('topSearch').value!==e.target.value)$('topSearch').value=e.target.value});
