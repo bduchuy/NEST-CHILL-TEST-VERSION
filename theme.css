@@ -758,12 +758,6 @@ main .tools{padding:10px 12px;gap:8px}
 }
 
 
-/* ---------- 12. Hoàn thiện màn hình Đơn hàng theo concept ---------- */
-#page-orders{min-width:0}
-.orders-page-intro{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 0 18px;padding:0 4px}
-.orders-eyebrow{display:block;margin-bottom:5px;color:var(--gold-600);font-size:10px;font-weight:800;letter-spacing:.16em}
-.orders-page-intro h1{margin:0;color:var(--burgundy-800);font-family:var(--serif);font-size:clamp(28px,3vw,39px);line-height:1.12;letter-spacing:-.025em}
-.orders-page-intro p{margin:7px 0 0;color:var(--cocoa-soft);font-size:13.5px}
 #page-orders .orders-head{align-items:stretch;gap:14px;margin-bottom:14px}
 #page-orders .orders-head #stats{min-width:0}
 #page-orders .orders-head>.btn.primary{align-self:center;min-height:48px;padding:0 20px;border-radius:12px;box-shadow:0 7px 16px rgba(98,15,29,.15)}
