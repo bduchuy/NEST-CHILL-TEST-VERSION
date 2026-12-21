@@ -1342,3 +1342,78 @@ body.order-form-visible{overflow:hidden}
   #page-orders .orders-table td{padding:9px 7px}
   #page-orders .orders-table .table-actions button{width:30px;height:30px}
 }
+
+
+/* ---------- Orders: concept precision pass — unified toolbar and compact table ---------- */
+#page-orders .orders-toolbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  width:100%;
+  margin:0 0 12px;
+  padding:9px;
+  border:1px solid rgba(176,132,92,.25);
+  border-radius:13px;
+  background:rgba(255,251,245,.88);
+  box-shadow:0 3px 11px rgba(80,39,25,.045);
+}
+#page-orders .orders-toolbar>.tools{display:contents}
+#page-orders .orders-toolbar .datenav{order:1;flex:0 0 auto;padding:0}
+#page-orders .orders-toolbar .datenav input{width:132px;min-height:36px}
+#page-orders .orders-toolbar .grow{order:2;flex:1 1 210px;min-width:170px}
+#page-orders .orders-toolbar .grow input{width:100%;min-height:38px}
+#page-orders .orders-toolbar .lab{order:3;margin-left:5px;font-size:11px}
+#page-orders .orders-toolbar #orderSort{order:4;min-height:38px;max-width:170px!important}
+#page-orders .orders-toolbar #vApp{order:5;display:flex;flex:1 1 300px;gap:6px;min-width:0}
+#page-orders .orders-toolbar #vApp .chip,
+#page-orders .orders-toolbar #vApp button{min-height:34px}
+#page-orders .orders-primary{min-width:0}
+#page-orders .order-bulk-actions{margin:0 0 8px;padding:7px 10px}
+#page-orders .orders-content{grid-template-columns:minmax(0,1fr) 226px;gap:12px}
+#page-orders .orders-overview{position:static;gap:10px}
+#page-orders .overview-card{padding:15px 14px;border-radius:13px}
+#page-orders .overview-title{padding-bottom:10px}
+#page-orders .overview-title h2{font-size:16px}
+#page-orders .overview-revenue{padding:11px 0 13px}
+#page-orders .overview-revenue b{font-size:22px}
+#page-orders .overview-metric{margin-top:10px}
+#page-orders .overview-promo,
+#page-orders .orders-promo{min-height:158px;border-radius:13px}
+#page-orders .orders-table th{padding:10px 8px;font-size:10.5px}
+#page-orders .orders-table td{padding:10px 8px}
+#page-orders .orders-table .order-items{min-width:0;max-width:none}
+#page-orders .orders-table .table-item{padding:1px 0 3px}
+#page-orders .orders-table .table-item+.table-item{margin-top:2px;padding-top:4px}
+#page-orders .orders-table .table-item-main{font-size:11.5px;line-height:1.28}
+#page-orders .orders-table .table-item-sub{font-size:10px;line-height:1.25}
+#page-orders .orders-table .table-item-actions{gap:8px;margin-top:1px}
+#page-orders .orders-table .table-status-controls{gap:5px;margin-top:4px}
+#page-orders .orders-table .status-dot{width:8px;height:8px}
+#page-orders .orders-table .table-actions{gap:5px}
+#page-orders .orders-table .table-actions button{width:32px;height:32px}
+#page-orders .orders-table .qty-badge{min-width:32px;height:27px}
+#page-orders .orders-table .col-total>b{font-size:13px}
+#page-orders .orders-table .order-time{font-size:11px}
+#page-orders .pagination{justify-content:space-between;gap:8px;margin:10px 0 0;padding:0 5px}
+#page-orders .pagination .page-info{margin-right:auto}
+@media(max-width:1180px){
+  #page-orders .orders-content{grid-template-columns:minmax(0,1fr) 218px;gap:10px}
+  #page-orders .orders-toolbar #vApp{flex-basis:250px}
+}
+@media(max-width:900px){
+  #page-orders .orders-content{grid-template-columns:minmax(0,1fr)}
+  #page-orders .orders-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-orders .orders-toolbar #vApp{flex-basis:100%}
+}
+@media(max-width:620px){
+  #page-orders .orders-toolbar{align-items:stretch}
+  #page-orders .orders-toolbar .datenav{width:100%;justify-content:space-between}
+  #page-orders .orders-toolbar .grow{flex-basis:100%}
+  #page-orders .orders-toolbar .lab{margin-left:0}
+  #page-orders .orders-toolbar #orderSort{flex:1}
+  #page-orders .orders-toolbar #vApp{flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  #page-orders .orders-overview{grid-template-columns:minmax(0,1fr)}
+  #page-orders .pagination{flex-wrap:wrap;justify-content:center}
+  #page-orders .pagination .page-info{flex-basis:100%;text-align:center}
+}
