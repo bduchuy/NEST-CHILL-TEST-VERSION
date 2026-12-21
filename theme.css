@@ -1487,3 +1487,25 @@ body.order-form-visible{overflow:hidden}
   #page-orders .orders-toolbar .lab{margin:0}
   #page-orders .orders-toolbar #orderSort{flex:1}
 }
+
+
+/* ---------- Orders: bộ lọc trạng thái nằm trong thanh công cụ ---------- */
+#page-orders #stats .status-filter{display:none!important}
+#page-orders .orders-toolbar #ordersStatusFilter{
+  order:3;display:flex;align-items:center;flex:0 1 auto;flex-wrap:nowrap;
+  gap:5px;min-width:0;margin:0;padding:0;border:0;background:transparent;
+  overflow-x:auto;scrollbar-width:thin;
+}
+#page-orders .orders-toolbar #ordersStatusFilter .schip{
+  flex:0 0 auto;min-height:32px;padding:6px 10px;font-size:10.5px;
+}
+#page-orders .orders-toolbar #ordersStatusFilter .schip i{
+  min-width:17px;height:17px;line-height:17px;
+}
+@media(max-width:1180px){
+  #page-orders .orders-toolbar #ordersStatusFilter{order:4;flex:1 1 100%}
+}
+@media(max-width:620px){
+  #page-orders .orders-toolbar #ordersStatusFilter{flex:1 1 100%}
+  #page-orders .orders-toolbar #ordersStatusFilter .schip{padding-inline:8px}
+}
