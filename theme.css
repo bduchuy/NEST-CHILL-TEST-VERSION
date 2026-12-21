@@ -1271,3 +1271,74 @@ body.order-form-visible{overflow:hidden}
 @media(max-width:700px){
   #page-orders .orders-table{min-width:940px}
 }
+
+
+/* ---------- Orders: tinh chỉnh mật độ và độ rõ của bảng theo ảnh đối chiếu ---------- */
+#page-orders .orders-table th{
+  padding:11px 8px;
+}
+#page-orders .orders-table td{
+  padding:9px 8px;
+}
+#page-orders .orders-table tbody tr.order-row:nth-child(even) td{
+  background:rgba(250,243,233,.34);
+}
+#page-orders .orders-table tbody tr.order-row:hover td{
+  background:#fff8ed;
+}
+#page-orders .orders-table .table-item{
+  padding:2px 0 4px;
+}
+#page-orders .orders-table .table-item+.table-item{
+  margin-top:3px;
+  padding-top:6px;
+}
+#page-orders .orders-table .table-item-main{
+  line-height:1.3;
+}
+#page-orders .orders-table .table-item-sub{
+  line-height:1.32;
+}
+#page-orders .orders-table .table-item-actions{
+  gap:10px;
+  margin-top:2px;
+}
+#page-orders .orders-table .table-status-controls{
+  justify-content:flex-start;
+  gap:5px;
+  margin-top:5px;
+  padding-left:2px;
+}
+#page-orders .orders-table .status-dot{
+  width:7px;
+  height:7px;
+}
+#page-orders .orders-table .table-actions{
+  gap:5px;
+}
+#page-orders .orders-table .table-actions button{
+  width:31px;
+  height:31px;
+  border-color:rgba(139,91,65,.38);
+  background:#fffdf9;
+  font-size:15px;
+}
+#page-orders .orders-table .table-actions button:focus-visible,
+#page-orders .orders-table .table-item-actions button:focus-visible,
+#page-orders .orders-table .status-dot:focus-visible{
+  outline:2px solid var(--gold-600);
+  outline-offset:2px;
+}
+#page-orders .orders-table .order-time{
+  line-height:1.35;
+}
+#page-orders .orders-table .order-row.is-cancelled td{
+  color:#89796e;
+}
+#page-orders .orders-table .order-row.is-cancelled .table-actions button{
+  opacity:.55;
+}
+@media(max-width:700px){
+  #page-orders .orders-table td{padding:9px 7px}
+  #page-orders .orders-table .table-actions button{width:30px;height:30px}
+}
