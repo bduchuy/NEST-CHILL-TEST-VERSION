@@ -1651,6 +1651,15 @@ $('imageImportDialog').addEventListener('click',function(e){
 });
 $('imageImportDialog').addEventListener('cancel',function(){pendingImageImport=null});
 document.addEventListener('change',function(e){
+  if(e.target.matches('[data-delete-select-all]')){
+    document.querySelectorAll('#list .order').forEach(function(card){
+      if(e.target.checked)deleteSel.add(card.dataset.key);else deleteSel.delete(card.dataset.key);
+    });
+    render();return;
+  }
+  if(e.target.matches('#ordersPageSize')){
+    ordersPerPage=Number(e.target.value)||5;currentOrderPage=1;render();return;
+  }
   var input=e.target.closest('input[data-delete-select]');
   if(!input)return;
   var card=input.closest('.order');if(!card)return;
@@ -1667,7 +1676,6 @@ document.addEventListener('click',function(e){
   if(b.id==='prevOrderPage'){currentOrderPage=Math.max(1,currentOrderPage-1);render();return}
   if(b.id==='nextOrderPage'){currentOrderPage++;render();return}
   if(b.dataset.orderPage){currentOrderPage=+b.dataset.orderPage;render();return}
-  if(b.id==='ordersPageSize'){return}
   if(b.id==='btnClearSample'){var ids=lines.filter(function(l){return l.sample}).map(function(l){return l.id});sel.clear();Promise.all(ids.map(removeLine)).then(function(){toast('Đã xóa đơn mẫu')});return}
   if(b.id==='btnDeleteSelected'){requestDeleteOrders(new Set(deleteSel));return}
   if(b.dataset.app!==undefined&&b.closest('#fApp')){f.app=b.dataset.app;renderForm();return}
@@ -1692,7 +1700,20 @@ document.addEventListener('click',function(e){
       }
       return;
     }
+    if(b.dataset.moreToggle!==undefined){
+      var menu=b.parentElement.querySelector('.order-more-menu');
+      var open=menu&&menu.hidden;
+      document.querySelectorAll('.order-more-menu').forEach(function(m){m.hidden=true});
+      if(menu)menu.hidden=!open;
+      b.setAttribute('aria-expanded',String(!!open));return;
+    }
     if(b.dataset.deleteOrder!==undefined){requestDeleteOrders(new Set([key]));return}
+    if(b.dataset.printOrder!==undefined){
+      if(g.status==='Hủy'||!g.qty)return;
+      sel.clear();sel.add(key);render();
+      $('temsec').scrollIntoView({behavior:'smooth',block:'start'});
+      $('btnPrint').click();return;
+    }
     if(b.dataset.sel){if(sel.has(key))sel.delete(key);else{sel.clear();sel.add(key)}render();if(sel.has(key))$('temsec').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(b.dataset.add&&g){f.code=g.code;f.app=g.app;f.time=g.time;f.date=g.date;editing=null;resetItem();renderForm();openOrderForm();$('fItem').focus({preventScroll:true});return}
     if(b.dataset.edit){var l=lines.filter(function(x){return x.id===b.dataset.edit})[0];if(l){editing=l.id;f={code:l.code,app:l.app,date:l.date,time:l.time,group:(menuItem(l.item)||{}).g||l.group||'',item:l.item,size:l.size,ice:l.ice,sweet:l.sweet,qty:l.qty||1,note:l.note||'',options:Object.assign({},l.options||{})};renderForm();openOrderForm()}return}
