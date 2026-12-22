@@ -475,8 +475,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <div class="top-right">
         
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="syncTxt">Đang kết nối…</span></span>
-        <button class="bell" id="bellBtn" type="button" aria-label="Đơn chờ in tem" title="Đơn chờ in tem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em id="bellCount" hidden>0</em></button>
-        <div class="avatar" aria-label="Tài khoản Duc Huy"><span>DH</span><b>Duc Huy</b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
       </div>
     </div>
     <div class="titlebar">
@@ -1159,7 +1157,7 @@ function renderList(gs){
   }).join('')+'</tbody></table></div>';
   var pageButtons='',pageStart=Math.max(1,Math.min(currentOrderPage-2,totalPages-4)),pageEnd=Math.min(totalPages,pageStart+4);
   for(var p=pageStart;p<=pageEnd;p++)pageButtons+='<button type="button" class="page-number '+(p===currentOrderPage?'active':'')+'" data-order-page="'+p+'" aria-current="'+(p===currentOrderPage?'page':'false')+'">'+p+'</button>';
-  $('pagination').innerHTML='<span class="page-info">Hiển thị <b>'+pageItems.length+'</b> / '+shown.length+' đơn</span><div class="page-controls"><button type="button" class="page-arrow" id="prevOrderPage" '+(currentOrderPage===1?'disabled':'')+' aria-label="Trang trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'+pageButtons+'<button type="button" class="page-arrow" id="nextOrderPage" '+(currentOrderPage===totalPages?'disabled':'')+' aria-label="Trang sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><label class="page-size"><select id="ordersPageSize" aria-label="Số đơn mỗi trang"><option value="5" '+(ordersPerPage===5?'selected':'')+'>5 / trang</option><option value="10" '+(ordersPerPage===10?'selected':'')+'>10 / trang</option><option value="20" '+(ordersPerPage===20?'selected':'')+'>20 / trang</option></select></label></div>'+sampleBtnHtml();
+  $('pagination').innerHTML='<label class="page-size"><select id="ordersPageSize" aria-label="Số đơn mỗi trang"><option value="5" '+(ordersPerPage===5?'selected':'')+'>5 / trang</option><option value="10" '+(ordersPerPage===10?'selected':'')+'>10 / trang</option><option value="20" '+(ordersPerPage===20?'selected':'')+'>20 / trang</option></select></label><div class="page-controls"><button type="button" class="page-arrow" id="prevOrderPage" '+(currentOrderPage===1?'disabled':'')+' aria-label="Trang trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'+pageButtons+'<button type="button" class="page-arrow" id="nextOrderPage" '+(currentOrderPage===totalPages?'disabled':'')+' aria-label="Trang sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>'+sampleBtnHtml();
 }
 function renderTems(gs){
   var chosen=gs.filter(function(g){return sel.has(g.key)});
@@ -2491,9 +2489,6 @@ setSync();renderForm();render();initData();
   $('topSearch').addEventListener('input',function(e){goOrders();var v=$('vSearch');v.value=e.target.value;v.dispatchEvent(new Event('input',{bubbles:true}))});
   $('vSearch').addEventListener('input',function(e){if($('topSearch').value!==e.target.value)$('topSearch').value=e.target.value});
   /* Chuông: số đơn chờ in của ngày đang xem; bấm để lọc */
-  function bell(){var el=document.querySelector('#stats .kpi[data-st="Mới"] .kpi-val'),n=el?parseInt(el.textContent,10)||0:0,b=$('bellCount');b.textContent=n>99?'99+':n;b.hidden=!n}
-  new MutationObserver(bell).observe($('stats'),{childList:true,subtree:true});bell();
-  $('bellBtn').addEventListener('click',function(){goOrders();var k=document.querySelector('#stats .kpi[data-st="Mới"]');if(k&&k.getAttribute('aria-pressed')!=='true')k.click()});
   /* Trạng thái đồng bộ rút gọn */
   function sync(){var t=$('syncTxt').textContent.toLowerCase();$('sync').dataset.short=t.indexOf('cloud')>=0?'Online':t.indexOf('cục bộ')>=0?'Cục bộ':'Đang kết nối'}
   new MutationObserver(sync).observe($('syncTxt'),{childList:true,characterData:true,subtree:true});sync();
