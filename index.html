@@ -555,7 +555,18 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
           <svg class="toolbar-date-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
           <input type="date" id="vDate" aria-label="Chọn ngày xem đơn hàng">
         </label>
-        <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><div class="advanced-panel-heading">Sắp xếp đơn hàng</div><label for="orderSort">Thứ tự hiển thị</label><select id="orderSort"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select></div></details>
+        <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><div class="advanced-panel-heading"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Lọc nâng cao</div>
+<div class="adv-grid">
+<label class="adv-field">Số ly từ<input type="number" id="advCupsMin" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+<label class="adv-field">Số ly đến<input type="number" id="advCupsMax" min="0" step="1" inputmode="numeric" placeholder="Không giới hạn"></label>
+<label class="adv-field">Giá trị đơn từ<input type="number" id="advTotalMin" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+<label class="adv-field">Giá trị đơn đến<input type="number" id="advTotalMax" min="0" step="1000" inputmode="numeric" placeholder="Không giới hạn"></label>
+<label class="adv-field">Trạng thái<select id="advStatus"><option value="">Tất cả trạng thái</option></select></label>
+<label class="adv-field">Sắp xếp theo<select id="orderSort"><option value="newest">Ngày mới nhất</option><option value="oldest">Ngày cũ nhất</option><option value="priceAsc">Giá thấp đến cao</option><option value="priceDesc">Giá cao đến thấp</option></select></label>
+<label class="adv-field">Từ giờ<input type="time" id="advTimeFrom"></label>
+<label class="adv-field">Đến giờ<input type="time" id="advTimeTo"></label>
+<div class="adv-actions"><button type="button" class="adv-clear" id="advClear">Xóa lọc nâng cao</button></div>
+</div></div></details>
         <span class="toolbar-spacer"></span>
         <button class="btn toolbar-action" id="btnRefreshOrders" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>Làm mới</button>
         <button class="btn toolbar-action" id="btnExportOrders" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>Xuất file</button>
@@ -950,7 +961,7 @@ function initData(){
 }
 
 /* ---------- Trạng thái giao diện ---------- */
-var view={date:todayStr(),app:'',status:'',q:''};
+var view={date:todayStr(),app:'',status:'',q:'',cupsMin:'',cupsMax:'',totalMin:'',totalMax:'',timeFrom:'',timeTo:''};
 var currentOrderPage=1,ordersPerPage=5;
 var sel=new Set();
 var deleteSel=new Set();
@@ -1088,6 +1099,10 @@ function renderStats(gs){
     kpi({st:'Mới',pressed:view.status==='Mới',tone:'green',icon:'printer',label:'Chờ in tem',val:cur.wait,spark:spark(ag.map(function(a){return a.wait}),'green')})+
   '</div>';
   $('stats').innerHTML=h;
+  var advSt=$('advStatus');
+  if(advSt)advSt.innerHTML='<option value="">Tất cả trạng thái</option>'+STATUS.map(function(x){return '<option value="'+x.k+'"'+(view.status===x.k?' selected':'')+'>'+x.lab+'</option>'}).join('');
+  var advN=['cupsMin','cupsMax','totalMin','totalMax','timeFrom','timeTo'].filter(function(k){return view[k]!==''}).length;
+  var advSum=document.querySelector('.advanced-filter>summary');if(advSum)advSum.setAttribute('data-count',advN||'');
   var statusFilter=$('ordersStatusFilter');
   if(statusFilter)statusFilter.innerHTML='<option value="">Tất cả trạng thái</option>'+
     STATUS.map(function(s){return '<option value="'+s.k+'"'+(view.status===s.k?' selected':'')+'>'+s.lab+' ('+c[s.k]+')</option>'}).join('');
@@ -1118,6 +1133,12 @@ function renderList(gs){
   var shown=gs.filter(function(g){
     if(view.app&&g.app!==view.app)return false;
     if(view.status&&g.status!==view.status)return false;
+    if(view.cupsMin!==''&&(g.qty||0)<+view.cupsMin)return false;
+    if(view.cupsMax!==''&&(g.qty||0)>+view.cupsMax)return false;
+    if(view.totalMin!==''&&(g.total||0)<+view.totalMin)return false;
+    if(view.totalMax!==''&&(g.total||0)>+view.totalMax)return false;
+    if(view.timeFrom&&String(g.time||'')<view.timeFrom)return false;
+    if(view.timeTo&&String(g.time||'')>view.timeTo)return false;
     if(q&&g.code.toLowerCase().indexOf(q)<0&&!g.lines.some(function(l){return l.item.toLowerCase().indexOf(q)>=0}))return false;
     return true;
   }).sort(function(a,b){var mode=$('orderSort')?$('orderSort').value:'newest';if(mode==='oldest')return (a.date+' '+a.time).localeCompare(b.date+' '+b.time);if(mode==='priceAsc')return a.total-b.total;if(mode==='priceDesc')return b.total-a.total;return (b.date+' '+b.time).localeCompare(a.date+' '+a.time)});
@@ -1754,6 +1775,18 @@ document.addEventListener('keydown',function(e){
 });
 $('vSearch').addEventListener('input',function(e){view.q=e.target.value;currentOrderPage=1;render()});
 $('orderSort').addEventListener('change',function(){currentOrderPage=1;render()});
+
+(function(){
+  var map={advCupsMin:'cupsMin',advCupsMax:'cupsMax',advTotalMin:'totalMin',advTotalMax:'totalMax',advTimeFrom:'timeFrom',advTimeTo:'timeTo'};
+  Object.keys(map).forEach(function(id){var el=$(id);if(!el)return;el.addEventListener('input',function(){view[map[id]]=el.value;currentOrderPage=1;render()})});
+  if($('advStatus'))$('advStatus').addEventListener('change',function(e){view.status=e.target.value;currentOrderPage=1;render()});
+  if($('advClear'))$('advClear').addEventListener('click',function(){
+    Object.keys(map).forEach(function(id){$(id).value='';view[map[id]]=''});
+    view.status='';$('orderSort').value='newest';currentOrderPage=1;render();
+  });
+  document.addEventListener('click',function(e){var d=document.querySelector('.advanced-filter[open]');if(d&&!d.contains(e.target))d.removeAttribute('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('.advanced-filter[open]');if(d)d.removeAttribute('open')}});
+})();
 $('vApp').addEventListener('change',function(e){view.app=e.target.value;currentOrderPage=1;render()});
 $('ordersStatusFilter').addEventListener('change',function(e){view.status=e.target.value;currentOrderPage=1;render()});
 $('btnRefreshOrders').addEventListener('click',function(){render();toast('Đã làm mới danh sách đơn hàng')});

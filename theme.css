@@ -2653,3 +2653,70 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 .titlebar{padding-bottom:26px}
 #page-orders .pagination .page-size,#page-orders .pagination .page-size .seltrigger{height:27px;min-height:27px;font-size:11.5px!important;min-width:84px;border-radius:7px;padding:0 10px;background:#fff}
 #page-orders .pagination .page-size .seltrigger span{font-size:11.5px}
+
+/* ===== Vòng 3: căn cột, phân trang, cỡ chữ, bộ lọc nâng cao ===== */
+/* Căn thẳng hàng: tiêu đề và nội dung cùng căn trái, cùng padding */
+#page-orders .orders-table th.col-qty,#page-orders .orders-table td.col-qty,
+#page-orders .orders-table th.col-total,#page-orders .orders-table td.col-total,
+#page-orders .orders-table th:nth-child(6),#page-orders .orders-table td.order-status-cell,
+#page-orders .orders-table th:nth-child(7),#page-orders .orders-table td.order-time{text-align:left!important;padding-left:12px!important;padding-right:8px!important}
+#page-orders .orders-table td.col-qty .qty-badge,#page-orders .orders-table td.col-total>b,#page-orders .orders-table td.order-status-cell .status-pill{margin:0}
+#page-orders .orders-table td.col-qty,#page-orders .orders-table td.col-total{display:table-cell}
+
+/* Chữ to hơn một chút */
+#page-orders .orders-table thead th{font-size:12.5px}
+#page-orders .order-identity>b{font-size:15.5px}
+#page-orders .order-app{font-size:11px}
+#page-orders .order-app i{width:15px;height:15px;font-size:6.5px}
+#page-orders .order-items,#page-orders .table-item-main,#page-orders .table-item-main b,#page-orders .table-item-main span{font-size:12.5px}
+#page-orders .qty-badge{font-size:14px;height:28px;min-width:54px}
+#page-orders .col-total>b{font-size:16.5px}
+#page-orders .status-pill{font-size:12.5px;min-height:28px}
+#page-orders .order-time,#page-orders .order-time span{font-size:12.5px}
+#page-orders .table-actions .icon-action{width:31px;height:31px}
+#page-orders .kpi .kpi-label{font-size:12.5px}
+#page-orders .overview-title h2{font-size:13.5px}
+#page-orders .overview-revenue>span,#page-orders .overview-metric span{font-size:11.5px}
+#page-orders .overview-metric b{font-size:17px}
+#page-orders .orders-promo .promo-copy span{font-size:13px}
+#page-orders .navdropdown-panel button{font-size:13px}
+
+/* Phân trang: cụm số trang + số đơn/trang nằm giữa khung */
+#page-orders .pagination{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#page-orders .pagination .page-info{font-size:12.5px;justify-self:start}
+#page-orders .pagination .page-controls{margin:0!important;justify-self:center;gap:8px}
+#page-orders .pagination .page-number,#page-orders .pagination .page-arrow{width:30px;height:30px;min-width:30px;font-size:12.5px}
+#page-orders .pagination .page-arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page-orders .pagination .page-size select,#page-orders .pagination .page-size .seltrigger{height:30px;min-height:30px;font-size:12.5px!important}
+
+/* Bộ lọc nâng cao: bảng rộng cả thanh công cụ, lưới 6 cột */
+#page-orders .orders-toolbar{position:relative}
+#page-orders .advanced-filter{position:static}
+#page-orders .advanced-filter>summary{position:relative}
+#page-orders .advanced-filter>summary[data-count]:not([data-count=""])::before{content:attr(data-count);position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#6b1423;color:#fff;font-size:10px;font-weight:700;line-height:17px;text-align:center}
+#page-orders .advanced-panel{left:0;right:0;top:calc(100% + 8px);width:auto;padding:16px 18px 18px;border-radius:14px;background:linear-gradient(180deg,#fffdf9,#fcf4ea);border:1px solid rgba(176,132,92,.35);box-shadow:0 22px 48px -18px rgba(58,26,20,.35)}
+#page-orders .advanced-panel-heading{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(176,132,92,.22);font-family:var(--serif);font-size:16px;font-weight:700;color:#620f1d}
+#page-orders .advanced-panel-heading svg{width:16px;height:16px;color:#b9893f}
+#page-orders .adv-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 14px;align-items:end}
+#page-orders .adv-field{display:flex;flex-direction:column;gap:6px;margin:0;font-size:12px;font-weight:650;color:#5b493e;min-width:0}
+#page-orders .adv-field input,#page-orders .adv-field select{width:100%;height:38px;min-height:38px;padding:0 11px;border:1px solid #dac6ac;border-radius:9px;background:#fff;color:#3a2a24;font-size:12.5px;font-weight:500;box-sizing:border-box}
+#page-orders .adv-field input::placeholder{color:#a89485}
+#page-orders .adv-field input:focus,#page-orders .adv-field select:focus{outline:0;border-color:#b9893f;box-shadow:0 0 0 3px rgba(201,160,99,.22)}
+#page-orders .adv-actions{grid-column:5/-1;display:flex;justify-content:flex-end;align-items:center}
+#page-orders .adv-clear{height:38px;padding:0 16px;border:1px solid #d8bfa0;border-radius:9px;background:#fff7eb;color:#7a1626;font-size:12.5px;font-weight:650;cursor:pointer}
+#page-orders .adv-clear:hover{background:#f9ead7}
+@media(max-width:1100px){#page-orders .adv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#page-orders .adv-actions{grid-column:1/-1}}
+@media(max-width:640px){#page-orders .adv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#page-orders .adv-grid{align-items:start}
+#page-orders .adv-actions{align-self:end}
+#page-orders .adv-field select,#page-orders .advanced-panel .adv-field select{height:38px!important;min-height:38px!important;font-size:12.5px!important;padding:0 32px 0 11px;color:#3a2a24}
+@media(min-width:1101px){
+  #page-orders .toolbar-control.toolbar-app{flex:0 0 148px;width:148px}
+  #page-orders .toolbar-control.toolbar-status{flex:0 0 158px;width:158px}
+}
+#page-orders .adv-field .selwrap{width:100%}
+#page-orders .adv-field .seltrigger{height:38px;min-height:38px;padding:0 11px;border:1px solid #dac6ac;border-radius:9px;background:#fff;color:#3a2a24;font-size:12.5px;font-weight:500;box-sizing:border-box}
+#page-orders .adv-field .seltrigger span{font-size:12.5px}
+#page-orders .adv-field .seltrigger svg{width:14px;height:14px}
+#page-orders .orders-toolbar .toolbar-control .seltrigger{font-size:12px;padding:0 9px}
+#page-orders .orders-toolbar .toolbar-control .seltrigger span{font-size:12px}
