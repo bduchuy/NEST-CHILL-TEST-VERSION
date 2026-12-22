@@ -295,6 +295,61 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 .bar-value{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dash-footnote{margin-top:14px}
 
+/* ---------- Dashboard Tổng quan: KPI, giờ cao điểm, cơ cấu ứng dụng ---------- */
+.dashboard-page{padding-bottom:18px}
+.dash-overview-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 18px}
+.dash-overview-title{font-family:var(--serif);font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.02em}
+.dash-overview-sub{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.dash-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.dash-kpi{display:flex;align-items:center;gap:13px;min-width:0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.dash-kpi-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:var(--surface2);color:var(--muted)}
+.dash-kpi-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dash-kpi-label{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.dash-kpi-value{display:block;margin-top:2px;font-family:var(--serif);font-size:clamp(22px,2.5vw,29px);font-weight:600;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dash-kpi-note{display:block;margin-top:4px;color:var(--muted);font-size:11.5px}
+.dash-kpi.is-accent .dash-kpi-value{color:var(--brand)}
+.dash-charts{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,.9fr);gap:16px;margin-bottom:18px}
+.dash-panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.dash-panel h2{margin:0 0 14px;font-size:14px}
+.dash-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.dash-panel-head h2{margin:0}
+.dash-chart-note{margin:10px 0 0;color:var(--muted);font-size:11px}
+.dash-hour-chart{width:100%;overflow:hidden}
+.dash-hour-chart svg{display:block;width:100%;height:auto;min-height:190px;overflow:visible}
+.dash-hour-chart .gridline{stroke:var(--line);stroke-width:1}
+.dash-hour-chart .axis-label{fill:var(--muted);font:10px var(--font)}
+.dash-hour-chart .order-bar{fill:#c9b8ad}
+.dash-hour-chart .cup-bar{fill:#8f2230}
+.dash-hour-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:11.5px}
+.dash-hour-legend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px}
+.dash-app-mix{display:flex;align-items:center;gap:18px;min-height:190px}
+.dash-donut{position:relative;flex:0 0 154px;width:154px;height:154px;border-radius:50%;background:var(--surface2)}
+.dash-donut::after{content:"";position:absolute;inset:36px;border-radius:50%;background:var(--surface)}
+.dash-donut-center{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dash-donut-center b{font-family:var(--serif);font-size:21px}
+.dash-donut-center span{font-size:10px;color:var(--muted)}
+.dash-app-legend{display:flex;flex:1;flex-direction:column;gap:10px;min-width:0}
+.dash-app-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11.5px}
+.dash-app-dot{width:8px;height:8px;border-radius:50%}
+.dash-app-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-app-pct{font-weight:700;font-variant-numeric:tabular-nums}
+.dash-bottom{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(0,1.7fr);gap:16px;margin-bottom:18px}
+.dash-compare-list{display:grid;gap:12px}
+.dash-compare-item{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.dash-compare-label{display:block;color:var(--muted);font-size:11.5px}
+.dash-compare-value{display:block;margin-top:3px;font-family:var(--serif);font-size:23px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.dash-compare-foot{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:11px}
+.dash-top-list{display:flex;flex-direction:column;gap:0}
+.dash-top-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dash-top-row:last-child{border-bottom:0}
+.dash-top-name{font-size:12.5px;font-weight:600}
+.dash-top-group{margin-top:2px;color:var(--muted);font-size:10.5px}
+.dash-top-meta{margin-top:3px;color:var(--muted);font-size:10.5px}
+.dash-top-qty{padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--accent);font-size:11px;font-weight:700;white-space:nowrap}
+.dash-legacy{display:none!important}
+@media(max-width:900px){.dash-charts{grid-template-columns:minmax(0,1fr)}.dash-app-mix{min-height:160px}.dash-bottom{grid-template-columns:1fr 1.4fr}}
+@media(max-width:650px){.dash-overview-head{align-items:flex-start;flex-direction:column}.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dash-kpi{padding:12px;gap:9px;border-radius:14px}.dash-kpi-icon{flex-basis:34px;width:34px;height:34px}.dash-kpi-icon svg{width:18px;height:18px}.dash-kpi-value{font-size:22px}.dash-charts,.dash-bottom{grid-template-columns:minmax(0,1fr);gap:12px}.dash-panel{padding:14px}.dash-app-mix{justify-content:center;gap:14px}.dash-donut{flex-basis:136px;width:136px;height:136px}.dash-donut::after{inset:32px}.dash-hour-chart svg{min-height:165px}}
+
 /* ---------- Co giãn theo màn hình ---------- */
 @media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.form{position:static}.stat.money{grid-column:span 1}}
 @media (max-width:850px){.menu-admin-grid,.options-grid,.dashboard-grid{grid-template-columns:1fr}.dash-wide{grid-column:auto}.menu-editor{position:static}}
@@ -701,24 +756,23 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   </section>
 
   <section class="page-panel dashboard-page" id="page-dashboard" hidden>
-    <div class="dash-intro">
-      <div class="page-heading"><div class="dash-date"><label for="dashDate">Ngày thống kê</label><input id="dashDate" type="date"></div></div>
+    <div class="dash-overview-head">
+      <div><h1 class="dash-overview-title">Tổng quan kinh doanh</h1><p class="dash-overview-sub">Theo dõi hiệu quả đơn hàng, doanh thu và món bán chạy.</p></div>
+      <div class="dash-date"><label for="dashDate">Ngày thống kê</label><input id="dashDate" type="date"></div>
     </div>
-    <div class="kpis dash-cards" id="dashCards"></div>
-    <div class="dash-grid">
-      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Biểu đồ doanh thu</h2>
-        <div class="seg-tabs" id="revRange" role="group" aria-label="Khoảng thời gian"><button type="button" data-days="7" aria-pressed="true">7 ngày</button><button type="button" data-days="30" aria-pressed="false">30 ngày</button><button type="button" data-days="month" aria-pressed="false">Tháng này</button></div></div>
-        <div class="rev-chart" id="revChart"></div></div>
-      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Món bán chạy</h2></div><div id="dashApps" class="top-list"></div></div>
+    <div class="dash-kpis" id="dashCards" aria-live="polite"></div>
+    <div class="dash-charts">
+      <section class="dash-panel"><div class="dash-panel-head"><h2>Đơn và số ly theo giờ</h2></div><div id="dashHourly" class="dash-hour-chart"></div><div class="dash-hour-legend"><span><i style="background:#c9b8ad"></i>Số đơn</span><span><i style="background:#8f2230"></i>Số ly</span></div><p class="dash-chart-note">Không tính các đơn đã hủy. Giờ được lấy theo thời gian ghi nhận trên đơn.</p></section>
+      <section class="dash-panel"><div class="dash-panel-head"><h2>Doanh thu theo ứng dụng</h2></div><div id="dashAppsMix" class="dash-app-mix"></div><p class="dash-chart-note">Tỷ trọng tính trên doanh thu của các đơn chưa hủy.</p></section>
     </div>
-    <div class="dash-grid two">
-      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Đơn hàng gần đây</h2><button class="btn small" type="button" data-goto="orders">Xem tất cả →</button></div><div class="table-scroll" id="dashRecent"></div></div>
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div class="promo"><svg class="waves" viewBox="0 0 236 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C66 -12 130 45 236 6" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.85"/><path d="M0 44 C66 0 130 57 236 18" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.76"/><path d="M0 56 C66 12 130 69 236 30" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.67"/><path d="M0 68 C66 24 130 81 236 42" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.58"/><path d="M0 80 C66 36 130 93 236 54" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.49"/><path d="M0 92 C66 48 130 105 236 66" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.4"/></svg><b>NEST-CHILL</b><em>Tinh hoa Yến Sào Việt</em><p>Thưởng thức trọn vẹn hương vị thiên nhiên.</p><button class="btn small" type="button" data-goto="menu">Khám phá ngay →</button></div>
-        <div class="card"><div class="card-head"><h2>Đơn theo trạng thái</h2></div><div id="dashStatus" class="bar-list"></div></div>
-      </div>
+    <div class="dash-bottom">
+      <section class="dash-panel"><h2>So sánh doanh thu</h2><div id="dashCompare" class="dash-compare-list"></div></section>
+      <section class="dash-panel"><h2>Món bán chạy · Top 5</h2><div id="dashTopItems" class="dash-top-list"></div></section>
     </div>
-    <p class="hint dash-footnote">Doanh thu được tính từ các món thuộc đơn chưa hủy. Dữ liệu thống kê lấy từ đơn hàng đang lưu trong trang.</p>
+    <div class="dash-legacy" aria-hidden="true">
+      <div id="revRange"><button type="button" data-days="7"></button></div><div id="revChart"></div><div id="dashRecent"></div><div id="dashStatus"></div>
+    </div>
+    <p class="hint dash-footnote">Doanh thu được tính từ các món thuộc đơn chưa hủy. Dữ liệu thống kê lấy từ đơn hàng đang lưu trong trình duyệt.</p>
   </section>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -2565,24 +2619,55 @@ function renderRevChart(end){
   $('revChart')._data={days:days,ag:ag,W:W,H:H,L:L,T:T,ph:ph,step:step,top:top};
 }
 function renderDashboard(){
-  var date=$('dashDate').value||view.date,groups=groupsOf(date),active=groups.filter(function(g){return g.status!=='Hủy'});
-  var ag=lastDays(date,7).map(dayAgg),cur=ag[6],prev=ag[5],avg=active.length?Math.round(cur.rev/active.length):0;
-  var sold={};
-  active.forEach(function(g){g.lines.filter(function(l){return l.status!=='Hủy'}).forEach(function(l){sold[l.item]=(sold[l.item]||0)+(l.qty||1)})});
-  var names=Object.keys(sold);
+  var date=$('dashDate').value||view.date,groups=groupsOf(date);
+  var active=groups.filter(function(g){return g.status!=='Hủy'}),cancelled=groups.filter(function(g){return g.status==='Hủy'});
+  var success=groups.filter(function(g){return g.status==='Đã giao'}),cups=active.reduce(function(n,g){return n+g.qty},0);
+  var revenue=active.reduce(function(n,g){return n+g.total},0),avg=active.length?Math.round(revenue/active.length):0;
+  var previous=groupsOf(addDays(date,-1)).filter(function(g){return g.status!=='Hủy'});
+  var previousWeek=groupsOf(addDays(date,-7)).filter(function(g){return g.status!=='Hủy'});
+  var sumRevenue=function(a){return a.reduce(function(n,g){return n+g.total},0)};
+  var prevRevenue=sumRevenue(previous),weekRevenue=sumRevenue(previousWeek);
+  function pct(n,d){return d?((n-d)/d*100):null}
+  function compareText(n,d){var p=pct(n,d);return p===null?(n?'Chưa có dữ liệu kỳ trước':'Không có dữ liệu'):((p>0?'↑ ':p<0?'↓ ':'')+Math.abs(Math.round(p))+'% '+(p>0?'so với kỳ trước':p<0?'so với kỳ trước':'không đổi'))}
+  function kpiCard(icon,label,value,note,accent){
+    var icons={orders:'<path d="M5 4h14v17H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',success:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',cancel:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',cups:'<path d="M5 4h14l-2 16H7z"/><path d="M8 8h8"/>',average:'<path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="1"/><circle cx="17" cy="17" r="1"/>',revenue:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'};
+    return '<article class="dash-kpi '+(accent?'is-accent':'')+'"><span class="dash-kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg></span><span style="min-width:0"><span class="dash-kpi-label">'+label+'</span><b class="dash-kpi-value">'+value+'</b><small class="dash-kpi-note">'+note+'</small></span></article>';
+  }
   $('dashCards').innerHTML=
-    kpi({tone:'burg',icon:'bag',label:'Tổng đơn hàng',val:groups.length,sub:delta(cur.orders,prev.orders),spark:spark(ag.map(function(a){return a.orders}),'burg')})+
-    kpi({tone:'gold',icon:'cup',label:'Tổng số ly',val:cur.cups,sub:delta(cur.cups,prev.cups),spark:spark(ag.map(function(a){return a.cups}),'gold')})+
-    kpi({tone:'dark',icon:'coins',label:'Doanh thu',val:money(cur.rev),sub:delta(cur.rev,prev.rev)+(avg?' <em class="delta" style="color:var(--muted)">· TB '+money(avg)+'/đơn</em>':''),spark:spark(ag.map(function(a){return a.rev}),'dark')})+
-    kpi({tone:'green',icon:'star',label:'Món đã bán',val:names.length+'<small>/ '+MENU.length+' món</small>'});
+    kpiCard('orders','Tổng đơn',groups.length,active.length+' đơn chưa hủy')+
+    kpiCard('success','Đơn thành công',success.length,(groups.length?Math.round(success.length/groups.length*100):0)+'% tổng đơn')+
+    kpiCard('cancel','Đơn hủy',cancelled.length,(groups.length?Math.round(cancelled.length/groups.length*100):0)+'% tổng đơn',true)+
+    kpiCard('cups','Số ly',cups,(active.length?(cups/active.length).toFixed(1):'0')+' ly/đơn')+
+    kpiCard('average','Giá trị TB/đơn',money(avg),'Doanh thu / đơn chưa hủy')+
+    kpiCard('revenue','Doanh thu',money(revenue),'Từ '+active.length+' đơn chưa hủy',true);
+  /* Biểu đồ đơn và ly theo giờ */
+  var hours=[];for(var h=7;h<=23;h++)hours.push(String(h).padStart(2,'0'));
+  var hourData=hours.map(function(hour){var gs=active.filter(function(g){return (g.time||'').slice(0,2)===hour});return {hour:hour,orders:gs.length,cups:gs.reduce(function(n,g){return n+g.qty},0)}});
+  var maxHour=Math.max(1,...hourData.map(function(x){return Math.max(x.orders,x.cups)})),W=680,H=230,L=36,R=10,T=12,B=34,plotH=H-T-B,step=(W-L-R)/hours.length,bw=Math.min(10,step*.28);
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ số đơn và số ly theo giờ">';
+  for(var tick=0;tick<=4;tick++){var y=T+plotH-tick/4*plotH;svg+='<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text class="axis-label" x="'+(L-8)+'" y="'+(y+3)+'" text-anchor="end">'+Math.round(maxHour*tick/4)+'</text>'}
+  hourData.forEach(function(x,i){var cx=L+step*i+step/2,oh=x.orders/maxHour*plotH,ch=x.cups/maxHour*plotH;svg+='<rect class="order-bar" x="'+(cx-bw-1)+'" y="'+(T+plotH-oh)+'" width="'+bw+'" height="'+oh+'" rx="2"><title>'+x.hour+'h · '+x.orders+' đơn</title></rect><rect class="cup-bar" x="'+(cx+1)+'" y="'+(T+plotH-ch)+'" width="'+bw+'" height="'+ch+'" rx="2"><title>'+x.hour+'h · '+x.cups+' ly</title></rect>';if(i%2===0||i===hours.length-1)svg+='<text class="axis-label" x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+Number(x.hour)+'h</text>'});
+  svg+='</svg>';$('dashHourly').innerHTML=svg;
+  /* Cơ cấu doanh thu theo Food App */
+  var palette={'ShopeeFood':'#c13b1c','beFood':'#205eb5','Xanh SM':'#087f80','GrabFood':'#087a42','Khác':'#8b7568'};
+  var appTotals={};active.forEach(function(g){appTotals[g.app]=(appTotals[g.app]||0)+g.total});
+  var appRows=Object.keys(appTotals).map(function(name){return {name:name,value:appTotals[name],color:palette[name]||palette['Khác']}}).sort(function(a,b){return b.value-a.value});
+  var totalApp=appRows.reduce(function(n,x){return n+x.value},0),angle=0,stops=appRows.map(function(x){var a=angle;angle+=totalApp?x.value/totalApp*360:0;return x.color+' '+a+'deg '+angle+'deg'}).join(',');
+  $('dashAppsMix').innerHTML=appRows.length?'<div class="dash-donut" style="background:conic-gradient('+stops+')"><div class="dash-donut-center"><b>'+money(totalApp)+'</b><span>Tổng doanh thu</span></div></div><div class="dash-app-legend">'+appRows.map(function(x){return '<div class="dash-app-row"><i class="dash-app-dot" style="background:'+x.color+'"></i><span class="dash-app-name">'+esc(x.name)+'</span><b class="dash-app-pct">'+(totalApp?Math.round(x.value/totalApp*100):0)+'%</b></div>'}).join('')+'</div>':'<div class="empty-mini">Chưa có doanh thu theo ứng dụng.</div>';
+  /* So sánh hôm trước và cùng thứ tuần trước */
+  var dateParts=date.split('-'),yesterday=addDays(date,-1).split('-'),sameWeek=addDays(date,-7).split('-');
+  function shortDate(p){return p[2]+'/'+p[1]}
+  $('dashCompare').innerHTML=
+    '<div class="dash-compare-item"><span class="dash-compare-label">Hôm trước · '+shortDate(yesterday)+'</span><b class="dash-compare-value">'+money(prevRevenue)+'</b><div class="dash-compare-foot"><span>'+previous.length+' đơn chưa hủy</span><span>'+compareText(revenue,prevRevenue)+'</span></div></div>'+
+    '<div class="dash-compare-item"><span class="dash-compare-label">Cùng thứ tuần trước · '+shortDate(sameWeek)+'</span><b class="dash-compare-value">'+money(weekRevenue)+'</b><div class="dash-compare-foot"><span>'+previousWeek.length+' đơn chưa hủy</span><span>'+compareText(revenue,weekRevenue)+'</span></div></div>';
+  /* Top món theo số ly; doanh thu lấy theo giá từng dòng */
+  var sold={};active.forEach(function(g){g.lines.filter(function(l){return l.status!=='Hủy'}).forEach(function(l){var key=l.item;sold[key]=sold[key]||{qty:0,revenue:0,group:l.group||''};sold[key].qty+=(l.qty||1);sold[key].revenue+=priceOf(l)})});
+  var top=Object.keys(sold).map(function(name){return {name:name,qty:sold[name].qty,revenue:sold[name].revenue,group:sold[name].group}}).sort(function(a,b){return b.qty-a.qty||b.revenue-a.revenue}).slice(0,5);
+  $('dashTopItems').innerHTML=top.length?top.map(function(x){return '<div class="dash-top-row"><div><div class="dash-top-name">'+esc(x.name)+'</div><div class="dash-top-group">'+esc(x.group||'Chưa phân nhóm')+'</div><div class="dash-top-meta">'+money(x.revenue)+'</div></div><span class="dash-top-qty">'+x.qty+' ly</span></div>'}).join(''):'<div class="empty-mini">Chưa có món nào được bán trong ngày này.</div>';
+  /* Giữ nguyên dữ liệu cho các thành phần cũ đang được tham chiếu */
   renderRevChart(date);
-  var top=names.map(function(n){return {n:n,v:sold[n]}}).sort(function(a,b){return b.v-a.v}).slice(0,5),mx=top.length?top[0].v:1;
-  $('dashApps').innerHTML=top.length?top.map(function(x,i){return '<div class="top-row"><span class="rank">'+(i+1)+'</span><span class="top-ico">'+ico('cup')+'</span><div style="min-width:0"><div class="top-name">'+esc(x.n)+'</div><div class="top-bar"><i style="width:'+Math.max(4,x.v/mx*100)+'%"></i></div></div><span class="top-val">'+x.v+' ly</span></div>'}).join(''):'<div class="empty-mini">Chưa có món nào được bán trong ngày này.</div>';
   var recent=groups.slice().sort(function(a,b){return (b.time||'').localeCompare(a.time||'')}).slice(0,5);
-  $('dashRecent').innerHTML=recent.length?'<table class="data-table"><thead><tr><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th class="num">Số ly</th><th class="num">Tổng tiền</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'+recent.map(function(g){
-    var sm=statusMeta(g.status),first=g.lines[0],more=g.lines.length>1?' <small class="hint">+'+(g.lines.length-1)+' món</small>':'',p=date.split('-');
-    return '<tr><td><b>'+esc(g.code)+'</b></td><td><span class="app-name">'+appIcon(g.app)+esc(g.app)+'</span></td><td>'+esc(first.item)+more+'</td><td class="num">'+g.qty+'</td><td class="num">'+money(g.total)+'</td><td>'+esc(g.time)+' · '+p[2]+'/'+p[1]+'</td><td><span class="pill '+sm.c+'">'+sm.lab+'</span></td><td><button class="btn small" type="button" data-recent="'+esc(g.key)+'">'+(g.status==='Mới'?'In tem':'Xem')+'</button></td></tr>';
-  }).join('')+'</tbody></table>':'<div class="empty-mini">Chưa có đơn hàng trong ngày này.</div>';
+  $('dashRecent').innerHTML=recent.length?'<table class="data-table"><thead><tr><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th class="num">Số ly</th><th class="num">Tổng tiền</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'+recent.map(function(g){var sm=statusMeta(g.status),first=g.lines[0],more=g.lines.length>1?' <small class="hint">+'+(g.lines.length-1)+' món</small>':'',p=date.split('-');return '<tr><td><b>'+esc(g.code)+'</b></td><td><span class="app-name">'+appIcon(g.app)+esc(g.app)+'</span></td><td>'+esc(first.item)+more+'</td><td class="num">'+g.qty+'</td><td class="num">'+money(g.total)+'</td><td>'+esc(g.time)+' · '+p[2]+'/'+p[1]+'</td><td><span class="pill '+sm.c+'">'+sm.lab+'</span></td><td><button class="btn small" type="button" data-recent="'+esc(g.key)+'">'+(g.status==='Mới'?'In tem':'Xem')+'</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty-mini">Chưa có đơn hàng trong ngày này.</div>';
   barRows('dashStatus',STATUS.map(function(status){return {label:status.lab,value:groups.filter(function(g){return g.status===status.k}).length}}),function(value){return value+' đơn'});
   Array.prototype.forEach.call(document.querySelectorAll('#revRange [data-days]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.days===revRange))});
 }
