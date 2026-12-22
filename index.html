@@ -470,7 +470,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 <g fill="#6a4a3a"><use href="#swallow" transform="translate(1262 70) rotate(-10) scale(1.1)"/><use href="#swallow" transform="translate(1150 104) rotate(8) scale(.95)"/><use href="#swallow" transform="translate(1372 112) rotate(-18) scale(1.15)"/></g>
 </svg>
     <div class="topbar">
-      <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="todayTxt"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><span id="todayTxt"></span></button>
       <label class="pill-field search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="topSearch" placeholder="Tìm kiếm mã đơn, món, ứng dụng..." aria-label="Tìm nhanh mã đơn hoặc món" autocomplete="off"></label>
       <div class="top-right">
         
@@ -549,12 +549,12 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
         <label class="toolbar-search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg><input type="search" id="vSearch" placeholder="Tìm kiếm đơn hàng..." aria-label="Tìm đơn"></label>
         <label class="toolbar-control toolbar-app"><select id="vApp" aria-label="Lọc theo ứng dụng"><option value="">Tất cả ứng dụng</option></select></label>
         <label class="toolbar-control toolbar-status"><select id="ordersStatusFilter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option></select></label>
-        <label class="toolbar-date" title="Chọn ngày xem đơn hàng">
+        <div class="toolbar-date" id="vDateBox"><button type="button" class="date-trigger" id="vDateBtn" aria-haspopup="dialog" aria-expanded="false" title="Chọn ngày xem đơn hàng">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg>
           <span class="toolbar-date-value" id="vDateLabel"></span>
           <svg class="toolbar-date-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-          <input type="date" id="vDate" aria-label="Chọn ngày xem đơn hàng">
-        </label>
+          </button><input type="date" id="vDate" hidden><div class="date-pop" id="datePop" role="dialog" aria-label="Chọn ngày" hidden></div>
+        </div>
         <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><div class="advanced-panel-heading"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Lọc nâng cao</div>
 <div class="adv-grid">
 <label class="adv-field">Số ly từ<input type="number" id="advCupsMin" min="0" step="1" inputmode="numeric" placeholder="0"></label>
@@ -1149,7 +1149,7 @@ function renderList(gs){
       '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
       '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" data-app="'+esc(g.app)+'" style="--app-color:'+appColor(g.app)+'"><i aria-hidden="true">'+(g.app==='GrabFood'?'GA':g.app==='ShopeeFood'?'SF':g.app==='beFood'?'be':'XS')+'</i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
       '<td class="order-items">'+ls+'</td>'+
-      '<td class="col-qty"><span class="qty-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4M12 14v4m-4 2h8m-7-2h6"/></svg>'+ (g.qty||0)+'</span></td>'+
+      '<td class="col-qty"><span class="qty-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/></svg>'+ (g.qty||0)+'</span></td>'+
       '<td class="col-total"><b>'+money(g.total)+'</b></td>'+
       '<td class="order-status-cell"><span class="pill '+sm.c+' status-pill"><svg class="status-symbol" viewBox="0 0 24 24" aria-hidden="true">'+(g.status==='Mới'?'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>':g.status==='Đã in'?'<path d="m5 12 4 4L19 6"/>':g.status==='Đã giao'?'<path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/>':'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>')+'</svg>'+statusText+'</span><div class="table-status-controls">'+STATUS.map(function(s){return '<button type="button" class="status-dot s-'+s.c+'" title="'+s.lab+'" aria-label="'+s.lab+'" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status==='Hủy'||g.statusLocked?' disabled':'')+'></button>'}).join('')+'</div></td>'+
       '<td class="order-time"><span>'+esc(g.time)+' • '+esc(vnDate(g.date).slice(0,5))+'</span></td>'+
@@ -1834,6 +1834,37 @@ $('btnCloseForm').addEventListener('click',closeOrderForm);
 $('orderFormBackdrop').addEventListener('click',closeOrderForm);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('formCard').classList.contains('is-open'))closeOrderForm()});
 $('fCode').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addOrSave()}});
+/* ---------- Lịch chọn ngày của danh sách đơn ---------- */
+(function(){
+  var box=$('vDateBox'),btn=$('vDateBtn'),pop=$('datePop'),ym=null;
+  function p2(n){return (n<10?'0':'')+n}
+  function iso(y,m,d){return y+'-'+p2(m+1)+'-'+p2(d)}
+  function arrow(dir,label,path){return '<button type="button" class="dp-nav" data-dp-move="'+dir+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg></button>'}
+  function draw(){
+    var y=ym[0],m=ym[1],lead=(new Date(y,m,1).getDay()+6)%7,today=todayStr(),has={},cells='';
+    lines.forEach(function(x){has[x.date]=1});
+    for(var i=0;i<42;i++){
+      var d=new Date(y,m,1-lead+i),v=iso(d.getFullYear(),d.getMonth(),d.getDate());
+      cells+='<button type="button" class="dp-day'+(d.getMonth()!==m?' is-out':'')+(v===today?' is-today':'')+(v===view.date?' is-selected':'')+(has[v]?' has-orders':'')+'" data-dp-day="'+v+'"'+(v===view.date?' aria-current="date"':'')+'>'+d.getDate()+'</button>';
+    }
+    pop.innerHTML='<div class="dp-head">'+arrow(-1,'Tháng trước','m15 18-6-6 6-6')+'<b>Tháng '+(m+1)+', '+y+'</b>'+arrow(1,'Tháng sau','m9 18 6-6-6-6')+'</div>'+
+      '<div class="dp-grid dp-week">'+['T2','T3','T4','T5','T6','T7','CN'].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><div class="dp-grid">'+cells+'</div>'+
+      '<div class="dp-foot"><span><i></i>Ngày có đơn</span><button type="button" data-dp-day="'+today+'">Hôm nay</button></div>';
+  }
+  function close(){pop.hidden=true;btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(){
+    if(!pop.hidden){close();return}
+    var a=(view.date||todayStr()).split('-');ym=[+a[0],+a[1]-1];draw();pop.hidden=false;btn.setAttribute('aria-expanded','true');
+  });
+  pop.addEventListener('click',function(e){
+    e.stopPropagation();
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.dpMove){var d=new Date(ym[0],ym[1]+ +b.dataset.dpMove,1);ym=[d.getFullYear(),d.getMonth()];draw();return}
+    if(b.dataset.dpDay){$('vDate').value=b.dataset.dpDay;$('vDate').dispatchEvent(new Event('change',{bubbles:true}));close();btn.focus()}
+  });
+  document.addEventListener('click',function(e){if(!box.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){close();btn.focus()}});
+})();
 $('vDate').addEventListener('change',function(e){if(e.target.value){view.date=e.target.value;sel.clear();render();renderForm()}});
 document.addEventListener('click',function(e){
   if(e.target.closest('.order-more-wrap'))return;
@@ -2480,8 +2511,8 @@ setSync();renderForm();render();initData();
 (function(){
   var $=function(id){return document.getElementById(id)},pad=function(n){return (n<10?'0':'')+n};
   var DOW=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-  function today(){var d=new Date();$('todayTxt').textContent=DOW[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
-  today();setInterval(today,60000);
+  function today(){var d=new Date();$('todayTxt').textContent=DOW[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+  today();setInterval(today,1000);
   function ordersBtn(){return document.querySelector('#navDropdown [data-page="orders"]')}
   function goOrders(){if(!ordersBtn().hasAttribute('aria-current'))ordersBtn().click()}
   $('todayPill').addEventListener('click',function(){goOrders();$('dToday').click()});
