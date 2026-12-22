@@ -3325,3 +3325,24 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-dashboard .top-meta{margin:-3px 0 5px;font-size:11px;color:var(--muted)}
 @media(max-width:1050px){#page-dashboard .dash-grid.three{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#page-dashboard .dash-grid.three .card-head,#page-dashboard>.card .card-head{flex-direction:column}#page-dashboard>.card{padding:13px}}
+
+/* Thanh công cụ đơn hàng: ô tìm kiếm rộng gấp đôi, bộ lọc dồn sang phải */
+@media(min-width:1251px){
+  #page-orders .orders-toolbar .toolbar-search{flex:0 1 380px;width:380px}
+  #page-orders .orders-toolbar .toolbar-spacer{display:block;flex:1 1 0;min-width:0}
+}
+
+/* Nút sắp xếp ở tiêu đề cột */
+#page-orders .orders-table .th-sort{display:inline-flex;align-items:center;gap:5px;min-height:0;padding:4px 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
+#page-orders .orders-table .th-sort svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+#page-orders .orders-table .th-sort.is-on{color:#8a1c2c}
+#page-orders .orders-table .th-sort.is-on svg{opacity:1;stroke-width:2.6}
+
+/* Đơn hủy: làm mờ cả dòng (menu thao tác vẫn rõ) */
+#page-orders .orders-table tbody tr.order-row.is-cancelled td:not(.col-actions){opacity:.45}
+#page-orders .orders-table tbody tr.order-row.is-cancelled .table-actions>.icon-action,
+#page-orders .orders-table tbody tr.order-row.is-cancelled .table-actions .order-more-wrap>.icon-action{opacity:.45}
+
+/* Thực đơn: tiêu đề nhóm món gọn hơn */
+#page-menu .menu-admin-group>h3{font-size:21px;margin-bottom:10px}
+@media(max-width:700px){#page-menu .menu-admin-group>h3{font-size:19px}}
