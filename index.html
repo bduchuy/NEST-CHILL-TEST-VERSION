@@ -539,7 +539,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <div class="orders-content"><div class="orders-primary">
       <div class="order-bulk-actions"><span id="deleteSelectionInfo">0 đơn được chọn</span><button class="btn small danger" id="btnDeleteSelected" type="button" disabled>Xóa đơn đã chọn</button></div>
       <div class="list" id="list"></div><div class="pagination" id="pagination"></div>
-      </div><aside class="orders-overview" aria-label="Tổng quan hôm nay"><section class="card overview-card"><div class="overview-title"><span class="overview-chart-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16V3"/></svg></span><h2>Tổng quan hôm nay</h2></div><div id="ordersOverview"></div></section><section class="card orders-cancel" aria-label="Thống kê đơn hủy"><div class="cancel-head"><span class="cancel-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><h2>Số đơn hủy</h2><span class="cancel-pct" id="ordersCancelPct">0%</span></div><div class="cancel-body"><b id="ordersCancelCount">0</b><span class="cancel-delta" id="ordersCancelDelta"></span></div><div class="overview-track cancel-track" aria-hidden="true"><i id="ordersCancelBar" style="width:0%"></i></div><p class="cancel-note" id="ordersCancelNote">Chưa có đơn trong ngày.</p></section></aside></div>
+      </div></div>
     </main>
   </div>
 
@@ -690,15 +690,18 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Biểu đồ doanh thu</h2>
         <div class="seg-tabs" id="revRange" role="group" aria-label="Khoảng thời gian"><button type="button" data-days="7" aria-pressed="true">7 ngày</button><button type="button" data-days="30" aria-pressed="false">30 ngày</button><button type="button" data-days="month" aria-pressed="false">Tháng này</button></div></div>
         <div class="rev-chart" id="revChart"></div></div>
-      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Món bán chạy</h2></div><div id="dashApps" class="top-list"></div></div>
+      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Doanh thu theo ứng dụng</h2></div><div id="dashAppRev"></div></div>
     </div>
-    <div class="dash-grid two">
-      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Đơn hàng gần đây</h2><button class="btn small" type="button" data-goto="orders">Xem tất cả →</button></div><div class="table-scroll" id="dashRecent"></div></div>
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div class="promo"><svg class="waves" viewBox="0 0 236 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C66 -12 130 45 236 6" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.85"/><path d="M0 44 C66 0 130 57 236 18" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.76"/><path d="M0 56 C66 12 130 69 236 30" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.67"/><path d="M0 68 C66 24 130 81 236 42" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.58"/><path d="M0 80 C66 36 130 93 236 54" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.49"/><path d="M0 92 C66 48 130 105 236 66" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.4"/></svg><b>NEST-CHILL</b><em>Tinh hoa Yến Sào Việt</em><p>Thưởng thức trọn vẹn hương vị thiên nhiên.</p><button class="btn small" type="button" data-goto="menu">Khám phá ngay →</button></div>
-        <div class="card"><div class="card-head"><h2>Đơn theo trạng thái</h2></div><div id="dashStatus" class="bar-list"></div></div>
-      </div>
+    <div class="dash-grid">
+      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M7 20v-7M11 20V8M15 20v-10M19 20V5"/></svg>Đơn và số ly theo giờ</h2></div><div class="hour-chart" id="dashHours"></div></div>
+      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Đơn theo trạng thái</h2></div><div id="dashStatus" class="bar-list"></div></div>
     </div>
+    <div class="dash-grid three">
+      <div class="card compare" id="dashPrev"></div>
+      <div class="card compare" id="dashWeek"></div>
+      <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Món bán chạy</h2><small class="top-count" id="dashTopCount"></small></div><div id="dashApps" class="top-list"></div></div>
+    </div>
+    <div class="card"><div class="card-head"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Đơn hàng gần đây</h2><button class="btn small" type="button" data-goto="orders">Xem tất cả →</button></div><div class="table-scroll" id="dashRecent"></div></div>
     <p class="hint dash-footnote">Doanh thu được tính từ các món thuộc đơn chưa hủy. Dữ liệu thống kê lấy từ đơn hàng đang lưu trong trang.</p>
   </section>
 </div>
@@ -1083,6 +1086,8 @@ var IC={
   coins:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
   printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  cross:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/>',
+  trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
   chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -1115,7 +1120,7 @@ function renderStats(gs){
   var h='<div class="kpis">'+
     kpi({st:'',pressed:!view.status,tone:'burg',icon:'bag',label:'Tổng đơn',val:cur.orders,sub:delta(cur.orders,prev.orders),spark:spark(ag.map(function(a){return a.orders}),'burg')})+
     kpi({tone:'gold',icon:'cup',label:'Tổng số ly',val:cur.cups,sub:delta(cur.cups,prev.cups),spark:spark(ag.map(function(a){return a.cups}),'gold')})+
-    kpi({st:'Đã in',pressed:view.status==='Đã in',tone:'blue',icon:'check',label:'Đã in tem',val:cur.printed,sub:delta(cur.printed,prev.printed),spark:spark(ag.map(function(a){return a.printed}),'blue')})+
+    kpi({tone:'blue',icon:'coins',label:'Tổng doanh thu',val:money(cur.rev),sub:delta(cur.rev,prev.rev),spark:spark(ag.map(function(a){return a.rev}),'blue')})+
     kpi({st:'Mới',pressed:view.status==='Mới',tone:'green',icon:'printer',label:'Chờ in tem',val:cur.wait,spark:spark(ag.map(function(a){return a.wait}),'green')})+
   '</div>';
   $('stats').innerHTML=h;
@@ -1126,32 +1131,6 @@ function renderStats(gs){
   var statusFilter=$('ordersStatusFilter');
   if(statusFilter)statusFilter.innerHTML='<option value="">Tất cả trạng thái</option>'+
     STATUS.map(function(s){return '<option value="'+s.k+'"'+(view.status===s.k?' selected':'')+'>'+s.lab+' ('+c[s.k]+')</option>'}).join('');
-}
-function renderOrdersOverview(gs){
-  var total=gs.length,done=0,cups=0,revenue=0,waiting=0,cancelled=0;
-  gs.forEach(function(g){
-    if(g.status==='Đã giao')done++;
-    if(g.status==='Mới')waiting++;
-    if(g.status==='Hủy')cancelled++;
-    if(g.status!=='Hủy')revenue+=g.total||0;
-    cups+=g.status==='Hủy'?0:(g.qty||0);
-  });
-  var pct=total?Math.round(done/total*100):0;
-  var trend=lastDays(view.date,7).map(dayAgg);
-  var prevD=trend[5],curD=trend[6];
-  var doneOf=function(d){return groupsOf(d).filter(function(g){return g.status==='Đã giao'}).length};
-  var doneTrend=lastDays(view.date,7).map(doneOf);
-  $('ordersOverview').innerHTML=
-    '<div class="overview-stat overview-stat-revenue"><div class="overview-stat-head"><span>Doanh thu</span><b>'+money(revenue)+'</b></div>'+spark(trend.map(function(a){return a.rev}),'gold')+'<small>'+delta(curD.rev,prevD.rev)+'</small></div>'+
-    '<div class="overview-stat overview-stat-done"><div class="overview-stat-head"><span>Số đơn hoàn thành</span><b>'+done+'</b></div>'+spark(doneTrend,'burg')+'<small>'+(delta(done,doneOf(addDays(view.date,-1)))||pct+'%')+'</small></div>'+
-    '<div class="overview-stat overview-stat-cups"><div class="overview-stat-head"><span>Số ly bán ra</span><b>'+cups+'</b></div>'+spark(trend.map(function(a){return a.cups}),'gold')+'<small>'+(delta(curD.cups,prevD.cups)||cups+' ly')+'</small></div>';
-  var cancelPct=total?Math.round(cancelled/total*100):0;
-  var prevCancel=groupsOf(addDays(view.date,-1)).filter(function(g){return g.status==='Hủy'}).length;
-  $('ordersCancelCount').textContent=cancelled;
-  $('ordersCancelPct').textContent=cancelPct+'%';
-  $('ordersCancelBar').style.width=cancelPct+'%';
-  $('ordersCancelDelta').innerHTML=delta(cancelled,prevCancel);
-  $('ordersCancelNote').textContent=total?'Chiếm '+cancelPct+'% trong '+total+' đơn hôm nay.':'Chưa có đơn trong ngày.';
 }
 function sampleBtnHtml(){var has=lines.some(function(l){return l.sample});return '<div class="page-extra">'+(has?'<button type="button" class="sample-btn is-clear" id="btnClearSample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Xóa đơn mẫu</button>':'')+'<button type="button" class="sample-btn" id="btnAddSample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Thêm 5 đơn mẫu</button></div>'}
 function renderList(gs){
@@ -1233,7 +1212,7 @@ function render(){
   deleteSel.forEach(function(k){if(!gs.some(function(g){return g.key===k}))deleteSel.delete(k)});
   $('deleteSelectionInfo').textContent=deleteSel.size+' đơn được chọn';
   $('btnDeleteSelected').disabled=!deleteSel.size;
-  renderStats(gs);renderList(gs);renderOrdersOverview(gs);renderTems(gs);
+  renderStats(gs);renderList(gs);renderTems(gs);
   lastTems=[];gs.filter(function(g){return sel.has(g.key)}).forEach(function(g){lastTems=lastTems.concat(temsOf(g))});
   $('vDate').value=view.date;$('vDateLabel').textContent=vnDate(view.date);
   renderReportInfo();
@@ -2516,6 +2495,8 @@ function barRows(target,items,formatter){
   }).join(''):'<div class="empty-mini">Chưa có dữ liệu.</div>';
 }
 var revRange='7',dashRows=[];
+/* Vẽ biểu đồ theo bề rộng thật để chữ không bị thu nhỏ trên điện thoại */
+function chartWidth(id){return Math.max(280,Math.min(720,$(id).clientWidth||720))}
 function compactVnd(n){if(n>=1e6){var m=n/1e6;return (m>=10?Math.round(m):Math.round(m*10)/10)+'M'}if(n>=1e3)return Math.round(n/1e3)+'k';return String(n)}
 function niceMax(v){if(v<=0)return 1000;var p=Math.pow(10,Math.floor(Math.log(v)/Math.LN10)),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
 function revDays(end){
@@ -2524,7 +2505,7 @@ function revDays(end){
 }
 function smoothPath(pts){var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],cx=(a[0]+b[0])/2;d+=' C'+cx.toFixed(1)+' '+a[1].toFixed(1)+' '+cx.toFixed(1)+' '+b[1].toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)}return d}
 function renderRevChart(end){
-  var days=revDays(end),ag=days.map(dayAgg),W=720,H=300,L=48,R=14,T=14,B=34,pw=W-L-R,ph=H-T-B,n=days.length,step=pw/n,bw=Math.min(54,step*.6);
+  var days=revDays(end),ag=days.map(dayAgg),W=chartWidth('revChart'),H=300,L=48,R=14,T=14,B=34,pw=W-L-R,ph=H-T-B,n=days.length,step=pw/n,bw=Math.min(54,step*.6);
   var top=niceMax(Math.max.apply(null,ag.map(function(a){return a.rev}))),maxOrd=Math.max.apply(null,ag.map(function(a){return a.orders}).concat([1]));
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ doanh thu và số đơn">';
   for(var i=0;i<=4;i++){var y=T+ph-ph*i/4;s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+compactVnd(top*i/4)+'</text>'}
@@ -2542,20 +2523,87 @@ function renderRevChart(end){
   $('revChart').innerHTML='<div class="chart-legend"><span><i></i>Doanh thu</span><span><i></i>Số đơn</span></div>'+s+'<div class="chart-tip" id="chartTip" hidden></div>';
   $('revChart')._data={days:days,ag:ag,W:W,H:H,L:L,T:T,ph:ph,step:step,top:top};
 }
+/* Doanh thu, số đơn, số ly theo từng giờ (bỏ đơn hủy) */
+function byHour(groups){
+  var h={};
+  groups.forEach(function(g){
+    if(g.status==='Hủy')return;
+    var k=parseInt(g.time,10);if(isNaN(k))return;
+    var o=h[k]||(h[k]={orders:0,cups:0,rev:0});o.orders++;o.cups+=g.qty;o.rev+=g.total;
+  });
+  return h;
+}
+function hourRange(maps){
+  var lo=7,hi=22;
+  maps.forEach(function(m){Object.keys(m).forEach(function(k){lo=Math.min(lo,+k);hi=Math.max(hi,+k)})});
+  var out=[];for(var i=lo;i<=hi;i++)out.push(i);return out;
+}
+function renderHourChart(groups){
+  var h=byHour(groups),hours=hourRange([h]),W=chartWidth('dashHours'),H=240,L=32,R=8,T=10,B=28,pw=W-L-R,ph=H-T-B,step=pw/hours.length,bw=Math.min(13,step*.34);
+  var max=Math.max.apply(null,Object.keys(h).map(function(k){return Math.max(h[k].orders,h[k].cups)}).concat([4]));
+  var top=Math.ceil(max/4)*4,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Số đơn và số ly theo giờ">';
+  for(var i=0;i<=4;i++){var y=T+ph-ph*i/4;s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+(top*i/4)+'</text>'}
+  hours.forEach(function(hr,i){
+    var cx=L+step*i+step/2,o=h[hr];
+    if(i%(W<500?3:2)===0)s+='<text class="ax" x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+hr+'h</text>';
+    if(!o)return;
+    [['b-ord',o.orders,cx-bw-1],['b-cup',o.cups,cx+1]].forEach(function(b){
+      var bh=b[1]/top*ph;s+='<rect class="'+b[0]+'" x="'+b[2].toFixed(1)+'" y="'+(T+ph-bh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3"><title>'+hr+'h: '+o.orders+' đơn, '+o.cups+' ly</title></rect>';
+    });
+  });
+  $('dashHours').innerHTML=s+'</svg><div class="key"><span><i class="k-ord"></i>Số đơn</span><span><i class="k-cup"></i>Số ly</span></div>';
+}
+function renderAppRevenue(active){
+  var by={},total=0;
+  active.forEach(function(g){by[g.app]=(by[g.app]||0)+g.total;total+=g.total});
+  var items=Object.keys(by).map(function(n){return {n:n,v:by[n]}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v});
+  if(!total){$('dashAppRev').innerHTML='<div class="empty-mini">Chưa có doanh thu trong ngày này.</div>';return}
+  var at=0,arcs=items.map(function(x){
+    var p=x.v/total*100,c='<circle r="15.915" cx="21" cy="21" fill="none" stroke="'+appColor(x.n)+'" stroke-width="7" stroke-dasharray="'+p.toFixed(2)+' '+(100-p).toFixed(2)+'" stroke-dashoffset="'+(25-at).toFixed(2)+'"><title>'+esc(x.n)+': '+money(x.v)+'</title></circle>';
+    at+=p;return c;
+  }).join('');
+  $('dashAppRev').innerHTML='<div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="Tỷ trọng doanh thu theo ứng dụng">'+arcs+'</svg><div><small>Tổng</small><b>'+money(total)+'</b></div></div><ul class="donut-key">'+
+    items.map(function(x){return '<li><i style="background:'+appColor(x.n)+'"></i><span>'+esc(x.n)+'</span><em>'+money(x.v)+'</em><b>'+Math.round(x.v/total*100)+'%</b></li>'}).join('')+'</ul>';
+}
+/* Thẻ so sánh: doanh thu một ngày trước đó và đường doanh thu theo giờ */
+function renderCompare(target,title,day,curRev){
+  var gs=groupsOf(day),h=byHour(gs),hours=hourRange([h]),rev=gs.reduce(function(s,g){return s+g.total},0);
+  var max=Math.max.apply(null,hours.map(function(k){return h[k]?h[k].rev:0}).concat([1]));
+  var pts=hours.map(function(k,i){return [i*300/(hours.length-1),86-((h[k]?h[k].rev:0)/max)*76]});
+  var d=smoothPath(pts),note='Không có doanh thu để so sánh';
+  if(rev){var pc=Math.round((curRev-rev)/rev*100);note='Ngày đang xem <em class="delta '+(pc<0?'dn':'up')+'">'+(pc<0?'↓ ':'↑ +')+pc+'%</em>'}
+  var p=day.split('-');
+  $(target).innerHTML='<div class="card-head"><h2>'+title+' · '+p[2]+'/'+p[1]+'</h2></div><b class="compare-val">'+money(rev)+'</b><span class="compare-note">'+note+'</span>'+
+    '<svg class="area" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path class="a-fill" d="'+d+'L300 90L0 90Z"/><path class="a-line" d="'+d+'"/></svg>'+
+    '<div class="area-axis"><span>'+hours[0]+'h</span><span>Theo giờ</span><span>'+hours[hours.length-1]+'h</span></div>';
+}
 function renderDashboard(){
   var date=$('dashDate').value||view.date,groups=groupsOf(date),active=groups.filter(function(g){return g.status!=='Hủy'});
   var ag=lastDays(date,7).map(dayAgg),cur=ag[6],prev=ag[5],avg=active.length?Math.round(cur.rev/active.length):0;
+  var done=groups.filter(function(g){return g.status==='Đã giao'}).length,off=groups.length-active.length;
+  var share=function(n){return (groups.length?Math.round(n/groups.length*100):0)+'% tổng đơn'};
+  var sub=function(t){return '<em class="delta" style="color:var(--muted)">'+t+'</em>'};
   var sold={};
-  active.forEach(function(g){g.lines.filter(function(l){return l.status!=='Hủy'}).forEach(function(l){sold[l.item]=(sold[l.item]||0)+(l.qty||1)})});
+  active.forEach(function(g){g.lines.filter(function(l){return l.status!=='Hủy'}).forEach(function(l){
+    var o=sold[l.item]||(sold[l.item]={qty:0,rev:0});o.qty+=l.qty||1;o.rev+=priceOf(l);
+  })});
   var names=Object.keys(sold);
   $('dashCards').innerHTML=
-    kpi({tone:'burg',icon:'bag',label:'Tổng đơn hàng',val:groups.length,sub:delta(cur.orders,prev.orders),spark:spark(ag.map(function(a){return a.orders}),'burg')})+
-    kpi({tone:'gold',icon:'cup',label:'Tổng số ly',val:cur.cups,sub:delta(cur.cups,prev.cups),spark:spark(ag.map(function(a){return a.cups}),'gold')})+
-    kpi({tone:'dark',icon:'coins',label:'Doanh thu',val:money(cur.rev),sub:delta(cur.rev,prev.rev)+(avg?' <em class="delta" style="color:var(--muted)">· TB '+money(avg)+'/đơn</em>':''),spark:spark(ag.map(function(a){return a.rev}),'dark')})+
-    kpi({tone:'green',icon:'star',label:'Món đã bán',val:names.length+'<small>/ '+MENU.length+' món</small>'});
+    kpi({tone:'dark',icon:'coins',label:'Doanh thu',val:money(cur.rev),sub:delta(cur.rev,prev.rev),spark:spark(ag.map(function(a){return a.rev}),'dark')})+
+    kpi({tone:'burg',icon:'bag',label:'Tổng đơn hàng',val:groups.length,sub:delta(cur.orders,prev.orders)||sub(active.length+' đơn chưa hủy'),spark:spark(ag.map(function(a){return a.orders}),'burg')})+
+    kpi({tone:'green',icon:'check',label:'Đơn thành công',val:done,sub:sub(share(done))})+
+    kpi({tone:'burg',icon:'cross',label:'Đơn hủy',val:off,sub:sub(share(off))})+
+    kpi({tone:'gold',icon:'trend',label:'Giá trị TB/đơn',val:money(avg),sub:sub(active.length+' đơn chưa hủy')})+
+    kpi({tone:'gold',icon:'cup',label:'Tổng số ly',val:cur.cups,sub:delta(cur.cups,prev.cups)||sub((active.length?(cur.cups/active.length).toFixed(1):'0')+' ly/đơn'),spark:spark(ag.map(function(a){return a.cups}),'gold')})+
+    kpi({tone:'green',icon:'star',label:'Món đã bán',val:names.length+'<small>/ '+MENU.length+' món</small>'})+
+    kpi({tone:'blue',icon:'printer',label:'Đã in tem',val:cur.printed+'<small>đơn</small>',sub:sub(cur.wait+' đơn chờ in')});
+  renderAppRevenue(active);renderHourChart(groups);
+  renderCompare('dashPrev','Hôm trước',addDays(date,-1),cur.rev);
+  renderCompare('dashWeek','Cùng thứ tuần trước',addDays(date,-7),cur.rev);
   renderRevChart(date);
-  var top=names.map(function(n){return {n:n,v:sold[n]}}).sort(function(a,b){return b.v-a.v}).slice(0,5),mx=top.length?top[0].v:1;
-  $('dashApps').innerHTML=top.length?top.map(function(x,i){return '<div class="top-row"><span class="rank">'+(i+1)+'</span><span class="top-ico">'+ico('cup')+'</span><div style="min-width:0"><div class="top-name">'+esc(x.n)+'</div><div class="top-bar"><i style="width:'+Math.max(4,x.v/mx*100)+'%"></i></div></div><span class="top-val">'+x.v+' ly</span></div>'}).join(''):'<div class="empty-mini">Chưa có món nào được bán trong ngày này.</div>';
+  var top=names.map(function(n){return {n:n,v:sold[n].qty,rev:sold[n].rev}}).sort(function(a,b){return b.v-a.v||b.rev-a.rev}).slice(0,5),mx=top.length?top[0].v:1;
+  $('dashTopCount').textContent=top.length?'Top '+top.length+'/'+names.length:'';
+  $('dashApps').innerHTML=top.length?top.map(function(x,i){var grp=(menuItem(x.n)||{}).g;return '<div class="top-row"><span class="rank">'+(i+1)+'</span><div style="min-width:0"><div class="top-name">'+esc(x.n)+'</div><div class="top-meta">'+(grp?esc(grp)+' · ':'')+money(x.rev)+'</div><div class="top-bar"><i style="width:'+Math.max(4,x.v/mx*100)+'%"></i></div></div><span class="top-val">'+x.v+' ly</span></div>'}).join(''):'<div class="empty-mini">Chưa có món nào được bán trong ngày này.</div>';
   var recent=groups.slice().sort(function(a,b){return (b.time||'').localeCompare(a.time||'')}).slice(0,5);
   $('dashRecent').innerHTML=recent.length?'<table class="data-table"><thead><tr><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th class="num">Số ly</th><th class="num">Tổng tiền</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'+recent.map(function(g){
     var sm=statusMeta(g.status),first=g.lines[0],more=g.lines.length>1?' <small class="hint">+'+(g.lines.length-1)+' món</small>':'',p=date.split('-');
