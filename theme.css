@@ -2539,20 +2539,6 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 
 /* Toolbar */
 #page-orders .orders-toolbar{min-height:50px;padding:8px 9px;gap:8px;border-radius:12px;background:rgba(255,252,247,.92)}
-#page-orders .toolbar-search,#page-orders .toolbar-control,#page-orders .toolbar-date,#page-orders .advanced-filter summary,#page-orders .toolbar-action{height:32px;min-height:32px;border-radius:8px}
-#page-orders .toolbar-control select,#page-orders .toolbar-search input{height:30px;min-height:30px;font-size:11px;color:#4a352c;line-height:30px}
-#page-orders .toolbar-control{flex:0 0 clamp(112px,9.6vw,130px);width:auto}
-#page-orders .toolbar-control:nth-of-type(3){flex-basis:clamp(112px,9.6vw,130px);width:auto}
-#page-orders .toolbar-control select{padding:0 24px 0 10px;text-overflow:ellipsis;white-space:nowrap;background-position:right 9px center}
-#page-orders .toolbar-search{flex:0 0 clamp(150px,14.2vw,190px);width:auto}
-#page-orders .toolbar-date{position:relative;flex:0 0 clamp(170px,15.4vw,208px);width:auto;gap:8px;font-size:11px}
-#page-orders .toolbar-date-start{flex:none;color:#35251e;font-size:11px;white-space:nowrap}
-#page-orders .toolbar-date input#vDate{position:absolute;left:28px;top:0;width:86px;height:100%;opacity:0;cursor:pointer;z-index:2}
-#page-orders .toolbar-date-end{font-size:11px}
-#page-orders .toolbar-date-chevron{font-size:12px;margin-left:auto}
-#page-orders .advanced-filter{flex:0 0 clamp(104px,8.8vw,118px);width:auto}
-#page-orders .advanced-filter summary{font-size:11px;white-space:nowrap}
-#page-orders .toolbar-action{flex:0 0 clamp(80px,6.9vw,92px);width:auto;font-size:11.5px;font-weight:500}
 
 /* Bảng = một card duy nhất (bảng + phân trang) */
 #page-orders .orders-content{grid-template-columns:minmax(0,1fr) clamp(200px,16.8vw,226px);gap:10px}
@@ -2659,10 +2645,6 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 .hero{height:236px;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 98%);mask-image:linear-gradient(180deg,#000 45%,transparent 98%)}
 .navdropdown-panel button{font-size:12.5px;gap:11px;padding:8px 12px;white-space:nowrap}
 .side-foot .side-scene{height:clamp(150px,24vh,190px)}
-#page-orders .orders-toolbar select,#page-orders .orders-toolbar .toolbar-control select{font-size:11px!important;line-height:30px;padding-right:22px!important}
-#page-orders .orders-toolbar .seltrigger{height:32px;min-height:32px;padding:0 10px;font-size:11px;border-radius:8px;gap:6px;white-space:nowrap}
-#page-orders .orders-toolbar .seltrigger span{font-size:11px;overflow:hidden;text-overflow:ellipsis}
-#page-orders .orders-toolbar .seltrigger svg{width:13px;height:13px}
 #page-orders .orders-toolbar .selwrap{flex:0 0 clamp(112px,9.6vw,130px)}
 .side-foot .side-scene{height:clamp(170px,26vh,200px)}
 .top{min-height:0}
