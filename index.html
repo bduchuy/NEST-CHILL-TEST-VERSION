@@ -2676,7 +2676,8 @@ function renderPrintCenter(){
     pcStat('burg','<path d="M13 3h22v11H13z M7 16h34a4 4 0 0 1 4 4v14a3 3 0 0 1-3 3h-4v-9H10v9H6a3 3 0 0 1-3-3V20a4 4 0 0 1 4-4z M13 31h22v14H13z"/>',isToday?'Tem đã in hôm nay':'Tem đã in ngày '+vnDate(view.date).slice(0,5),printed,'tem')+
     pcStat('burg','<path d="M13 9h16l9 9v24H13z M29 9v9h9" class="line"/><path d="M8 36V4h18M19 26h13M19 33h13" class="line"/>','Khổ giấy',size.w+' × '+size.h+' mm','');
 
-  var pages=Math.max(1,Math.ceil(gs.length/PC_PER_PAGE));pcPage=Math.min(pcPage,pages);\n  var sortControl=$('pcSort');if(sortControl)sortControl.value=pcSort;
+  var pages=Math.max(1,Math.ceil(gs.length/PC_PER_PAGE));pcPage=Math.min(pcPage,pages);
+  var sortControl=$('pcSort');if(sortControl)sortControl.value=pcSort;
   var rows=gs.slice((pcPage-1)*PC_PER_PAGE,pcPage*PC_PER_PAGE);
   $('pcRows').innerHTML=rows.length?rows.map(function(g){
     var live=g.lines.filter(function(l){return l.status!=='Hủy'}),list=live.length?live:g.lines;
