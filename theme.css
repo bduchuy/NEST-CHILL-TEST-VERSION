@@ -2956,3 +2956,38 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-orders .date-pop{padding:12px}
 #page-orders .dp-day{height:32px}
 #page-orders .dp-head{margin-bottom:8px}
+
+/* Đồng hồ: bề rộng cố định để ô tìm kiếm không xê dịch; dùng font Patriot nếu có */
+@font-face{font-family:"NC Patriot";src:local("Patriot"),local("Patriot Regular"),local("Patriot-Regular")}
+#todayPill{flex:0 0 auto;width:268px;box-sizing:border-box;overflow:hidden}
+#todayPill #todayTxt{font-family:"NC Patriot",var(--font);font-variant-numeric:tabular-nums}
+@media(max-width:700px){#todayPill{width:230px;font-size:12px}}
+/* Sidebar: Cài đặt và mục con */
+.nav-group{position:relative;display:flex;flex-direction:column;gap:4px}
+.nav-caret{width:14px;height:14px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2;transition:transform .18s}
+#navSettings[aria-expanded=true] .nav-caret{transform:rotate(180deg)}
+.nav-sub{display:flex;flex-direction:column;gap:4px;padding-left:18px}
+.nav-sub[hidden]{display:none}
+@media(min-width:701px) and (max-width:1100px){.nav-caret{display:none}.nav-sub{padding-left:0}}
+@media(max-width:700px){.nav-group{flex:1}.nav-caret{display:none}.nav-sub{position:absolute;right:0;bottom:calc(100% + 8px);min-width:130px;padding:5px;border-radius:10px;background:#6b1423}}
+/* Trang Xuất báo cáo */
+#page-export .ex-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border-radius:14px}
+#page-export .ex-kinds{display:flex;padding:3px;gap:3px;border:1px solid #e0ccb4;border-radius:10px;background:#fff}
+#page-export .ex-kinds button{height:32px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:#5a4338;font-size:13px;font-weight:650;cursor:pointer}
+#page-export .ex-kinds button[aria-pressed=true]{background:#6b1423;color:#fff}
+#page-export .ex-field{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:650}
+#page-export .ex-field input{height:38px;width:auto}
+#page-export [hidden]{display:none!important}
+#page-export .ex-range{display:flex;flex-wrap:wrap;gap:12px}
+#page-export .ex-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+#page-export .ex-actions .btn{min-height:38px;font-size:13px}
+#page-export .ex-desk{margin-top:14px;padding:24px 16px;border-radius:14px;background:#e9e2da;overflow:auto}
+#page-export .ex-paper{box-sizing:border-box;width:100%;max-width:960px;min-width:620px;min-height:1100px;margin:0 auto;padding:36px 28px;background:#fff;box-shadow:0 8px 30px rgba(50,30,20,.18)}
+#page-export .ex-table{width:100%;border-collapse:collapse;font-size:12.5px;color:#222}
+#page-export .ex-table th{min-width:28px;height:24px;border:1px solid #cfcfcf;background:#f3f3f3;color:#666;font-size:11px;font-weight:600;text-align:center}
+#page-export .ex-table td{height:24px;padding:3px 7px;border:1px solid #dcdcdc}
+#page-export .ex-table td.num{text-align:center}
+#page-export .x-title td{font-size:19px;font-weight:800;color:#6b1423}
+#page-export .x-sub td{color:#666;font-style:italic}
+#page-export .x-sec td{font-weight:800;color:#6b1423;font-size:14px}
+#page-export .x-head td:not(.blank){background:#f1e3d3;font-weight:700}

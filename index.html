@@ -493,6 +493,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <button type="button" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M10 19v-8M16 19V8M22 19V3"/></svg></span><span><b>Tổng quan</b></span></button>
       
       <button type="button" data-scroll="reportsec"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><span><b>Báo cáo</b></span></button>
+      <div class="nav-group"><button type="button" id="navSettings" aria-expanded="false" aria-controls="navSettingsSub"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></span><span><b>Cài đặt</b></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-sub" id="navSettingsSub" hidden><button type="button" data-page="export"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><b>Xuất báo cáo</b></span></button></div></div>
     </div>
     <div class="side-foot"><svg class="waves" viewBox="0 0 236 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 94 C66 26 130 114 236 53" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.85"/><path d="M0 107 C66 39 130 127 236 66" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.76"/><path d="M0 120 C66 52 130 140 236 79" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.67"/><path d="M0 133 C66 65 130 153 236 92" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.58"/><path d="M0 146 C66 78 130 166 236 105" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.49"/><path d="M0 159 C66 91 130 179 236 118" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.4"/><path d="M0 172 C66 104 130 192 236 131" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.31"/></svg><p>Tinh hoa Tổ Yến<br>Cho cuộc sống an lành</p>
 <svg class="side-scene" viewBox="0 0 236 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -622,6 +623,22 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 
   </section>
 </div>
+
+  <section class="page-panel" id="page-export" hidden>
+    <div class="ex-bar card">
+      <div class="ex-kinds" id="exKinds" role="group" aria-label="Kỳ báo cáo"></div>
+      <label class="ex-field" id="exDateWrap">Ngày<input type="date" id="exDate"></label>
+      <div class="ex-range" id="exRange" hidden><label class="ex-field">Từ<input type="date" id="exFrom"></label><label class="ex-field">Đến<input type="date" id="exTo"></label></div>
+      <div class="ex-actions">
+        <button type="button" class="btn primary" data-ex="print">In</button>
+        <button type="button" class="btn" data-ex="xlsx">Excel (.xlsx)</button>
+        <button type="button" class="btn" data-ex="pdf">PDF</button>
+        <button type="button" class="btn" data-ex="doc">Word (.doc)</button>
+        <button type="button" class="btn" data-ex="csv">CSV</button>
+      </div>
+    </div>
+    <div class="ex-desk"><div class="ex-paper" id="exPaper"></div></div>
+  </section>
 
   <section class="page-panel" id="page-menu" hidden>
     <div class="kpis" id="menuKpis"></div>
@@ -1984,6 +2001,7 @@ function renderReportInfo(){
   $('repKind').innerHTML='<button type="button" class="rep-trigger" data-rep-toggle="1" aria-haspopup="listbox" aria-expanded="'+repMenuOpen+'"><svg class="rt-cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg><span>'+curK.lab+'</span><svg class="rt-chev" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 13.5 3.5-3.5 3.5 3.5"/></svg></button>'+
     '<div class="rep-menu" role="listbox"'+(repMenuOpen?'':' hidden')+'>'+KINDS.map(function(k){var on=repKind===k.k;return '<button type="button" role="option" class="on-rep'+(on?' is-on':'')+'" data-rep="'+k.k+'" aria-selected="'+on+'" aria-pressed="'+on+'">'+k.lab+(on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>':'')+'</button>'}).join('')+'</div>';
   $('btnReport').disabled=!c.rows.length;
+  if(activePage==='export')renderExport();
 }
 function buildReport(per){
   var c=collect(per),rows=c.rows,orders=c.orders;
@@ -2170,9 +2188,81 @@ $('btnReport').onclick=function(){
   $(p[0]).addEventListener('change',function(e){range[p[1]]=e.target.value;renderReportInfo()});
 });
 
+/* ---------- Trang Xuất báo cáo: xem trước dạng bảng tính, in và xuất file ---------- */
+var exKind='day';
+var EXST={'Mới':'Chưa in','Đã in':'Đã in','Đã giao':'Đã giao','Hủy':'Đã hủy'};
+function exPeriod(){return periodOf(exKind,exKind==='custom'?view.date:($('exDate').value||view.date))}
+/* Mỗi dòng: {t:loại dòng, c:[ô]} — dùng chung cho xem trước, in, Word và CSV */
+function exRows(per){
+  var c=collect(per),live=c.rows.filter(function(r){return r.status!=='Hủy'}),act=c.orders.filter(function(g){return g.status!=='Hủy'});
+  var cups=live.reduce(function(s,r){return s+r.qty},0),out=[];
+  function add(t,cells){out.push({t:t,c:cells||[]})}
+  function count(st){return c.orders.filter(function(g){return g.status===st}).length}
+  function sum(key){var m={};live.forEach(function(r){m[r[key]]=(m[r[key]]||0)+r.qty});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+  add('title',['BÁO CÁO ĐƠN HÀNG NEST-CHILL']);add('sub',[per.label]);add('gap');
+  add('sec',['Tổng quan']);add('head',['Đơn không hủy','Tổng số ly','Chưa in','Đã in','Đã giao','Đã hủy']);
+  add('row',[act.length,cups,count('Mới'),count('Đã in'),count('Đã giao'),count('Hủy')]);add('gap');
+  add('sec',['Theo Food App']);add('head',['Food App','Số đơn','Số ly']);
+  sum('app').forEach(function(x){add('row',[x[0],act.filter(function(g){return g.app===x[0]}).length,x[1]])});add('gap');
+  add('sec',['Theo món']);add('head',['Tên món','Số ly']);sum('item').forEach(function(x){add('row',x)});add('gap');
+  add('sec',['Chi tiết đơn']);add('head',['Ngày','Giờ','Mã đơn','Food App','Tên món','Size','SL','Trạng thái']);
+  c.rows.forEach(function(r){add('row',[vnDate(r.date),r.time,r.code,r.app,r.item,r.size,r.qty,EXST[r.status]||r.status])});
+  if(!c.rows.length)add('sub',['Không có đơn trong kỳ này']);
+  return out;
+}
+function exTable(rows,sheet){
+  var N=8,n=0;
+  var html=rows.map(function(row){
+    n++;var wide=row.t==='title'||row.t==='sub'||row.t==='sec';
+    var cells=wide?'<td colspan="'+N+'">'+esc(row.c[0])+'</td>':
+      Array.apply(null,Array(N)).map(function(_,i){var v=row.c[i];return '<td'+(v===undefined?' class="blank"':typeof v==='number'?' class="num"':'')+'>'+(v===undefined?'':esc(String(v)))+'</td>'}).join('');
+    return '<tr class="x-'+row.t+'">'+(sheet?'<th>'+n+'</th>':'')+cells+'</tr>';
+  }).join('');
+  var head=sheet?'<thead><tr><th></th>'+'ABCDEFGH'.split('').map(function(l){return '<th>'+l+'</th>'}).join('')+'</tr></thead>':'';
+  return '<table class="ex-table">'+head+'<tbody>'+html+'</tbody></table>';
+}
+function exDocument(per){
+  return '<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo Nest Chill</title><style>@page{size:A4;margin:12mm}body{font-family:Arial,sans-serif;color:#222;margin:0}table{width:100%;border-collapse:collapse;font-size:10pt}td{padding:4px 6px;border:1px solid #bbb}td.blank{border:0}.num{text-align:center}.x-title td{border:0;font-size:16pt;font-weight:bold;color:#6b1423}.x-sub td,.x-gap td{border:0;height:14px}.x-sec td{border:0;font-weight:bold;color:#6b1423;font-size:12pt}.x-head td:not(.blank){background:#f1e3d3;font-weight:bold}tr{page-break-inside:avoid}</style></head><body>'+exTable(exRows(per))+'</body></html>';
+}
+function renderExport(){
+  var per=exPeriod(),custom=exKind==='custom';
+  $('exKinds').innerHTML=KINDS.map(function(k){return '<button type="button" data-exkind="'+k.k+'" aria-pressed="'+(k.k===exKind)+'">'+k.lab+'</button>'}).join('');
+  $('exDateWrap').hidden=custom;$('exRange').hidden=!custom;
+  $('exFrom').value=range.from;$('exTo').value=range.to;
+  var bad=custom?rangeError():'';
+  $('exPaper').innerHTML=bad?'<p class="ex-error">'+esc(bad)+'</p>':exTable(exRows(per),true);
+  Array.prototype.forEach.call(document.querySelectorAll('#page-export [data-ex]'),function(b){b.disabled=!!bad});
+}
+function exPrint(per){
+  var old=$('exFrame');if(old)old.remove();
+  var f=document.createElement('iframe');f.id='exFrame';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  f.onload=function(){f.contentWindow.focus();f.contentWindow.print()};
+  f.srcdoc=exDocument(per);document.body.appendChild(f);
+}
+function exExport(type){
+  var per=exPeriod(),base=fileNameOf(per).replace(/\.xlsx$/,'');
+  if(type==='print'){exPrint(per);return}
+  if(type==='pdf'){toast('Trong cửa sổ in, chọn máy in “Lưu dưới dạng PDF”');exPrint(per);return}
+  if(type==='doc'){saveFile(base+'.doc','\ufeff'+exDocument(per),'application/msword');return}
+  if(type==='csv'){
+    var csv=exRows(per).map(function(row){return row.c.map(function(v){var t=String(v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+    saveFile(base+'.csv','\ufeff'+csv,'text/csv;charset=utf-8');return;
+  }
+  if(typeof ExcelJS==='undefined'){toast('Chưa tải được thư viện xuất Excel, kiểm tra kết nối mạng');return}
+  buildReport(per).xlsx.writeBuffer().then(function(buf){return saveFile(base+'.xlsx',buf,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}).catch(function(){toast('Chưa tạo được file báo cáo')});
+}
+$('page-export').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.exkind){exKind=b.dataset.exkind;renderExport()}
+  else if(b.dataset.ex)exExport(b.dataset.ex);
+});
+$('exDate').addEventListener('change',renderExport);
+[['exFrom','from','rFrom'],['exTo','to','rTo']].forEach(function(p){$(p[0]).addEventListener('change',function(e){range[p[1]]=e.target.value;$(p[2]).value=e.target.value;renderReportInfo()})});
+$('navSettings').addEventListener('click',function(){var sub=$('navSettingsSub');sub.hidden=!sub.hidden;this.setAttribute('aria-expanded',String(!sub.hidden))});
+
 /* ---------- Điều hướng trang, quản lý menu và dashboard ---------- */
 var activePage='orders',editingMenuName=null;
-var PAGE_ORDER=['orders','menu','dashboard'];
+var PAGE_ORDER=['orders','menu','dashboard','export'];
 function playPageEnter(page,prev){
   if(page===prev||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
   var dir=PAGE_ORDER.indexOf(page)>PAGE_ORDER.indexOf(prev)?'enter-fwd':'enter-back';
@@ -2188,20 +2278,22 @@ function playPageEnter(page,prev){
 function showPage(page){
   var prevPage=activePage;
   activePage=page;
-  ['orders','menu','dashboard'].forEach(function(k){$('page-'+k).hidden=k!==page});
+  ['orders','menu','dashboard','export'].forEach(function(k){$('page-'+k).hidden=k!==page});
   playPageEnter(page,prevPage);
   var caption={
     orders:['Quản lý đơn hàng','Theo dõi và quản lý đơn hàng từ các ứng dụng Food App một cách hiệu quả.'],
     menu:['Thực đơn','Quản lý danh sách món và tùy chọn đi kèm.'],
-    dashboard:['Tổng quan','Theo dõi hoạt động kinh doanh của bạn theo thời gian thực.']
+    dashboard:['Tổng quan','Theo dõi hoạt động kinh doanh của bạn theo thời gian thực.'],
+    export:['Xuất báo cáo','Xem trước trang báo cáo, in hoặc xuất ra file.']
   }[page];
   $('toolbarCaptionTitle').textContent=caption[0];
   $('toolbarCaptionDescription').textContent=caption[1];
   $('toolbarCaptionDescription').hidden=!caption[1];
-  if($('currentPageLabel'))$('currentPageLabel').textContent=page==='orders'?'Đơn':page==='menu'?'Menu':'Dashboard';
+  if($('currentPageLabel'))$('currentPageLabel').textContent=page==='orders'?'Đơn':page==='menu'?'Menu':page==='export'?'Báo cáo':'Dashboard';
   Array.prototype.forEach.call(document.querySelectorAll('#navDropdown [data-page]'),function(b){if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   setNav(false);
   if(page==='menu')renderMenuAdmin();
+  if(page==='export'){$('exDate').value=view.date;renderExport()}
   if(page==='dashboard'){$('dashDate').value=view.date;renderDashboard()}
 }
 function setNav(open){$('navDropdown').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open))}
