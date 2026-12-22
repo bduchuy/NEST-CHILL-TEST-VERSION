@@ -2929,33 +2929,33 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-orders .orders-table thead th:nth-child(7),#page-orders .orders-table tbody td.order-time{text-align:center!important;padding-left:8px!important;padding-right:8px!important}
 /* Lịch chọn ngày */
 #page-orders .toolbar-date{position:relative;cursor:default}
-:is(#page-orders,#page-dashboard) .date-trigger{display:flex;align-items:center;gap:8px;width:100%;height:100%;min-height:32px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
-:is(#page-orders,#page-dashboard) .date-trigger>.i{width:15px;height:15px;flex:none;color:#7a1626}
-:is(#page-orders,#page-dashboard) .date-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:300;box-sizing:border-box;width:304px;padding:14px;border:1px solid #e6d6c6;border-radius:16px;background:#fffdf9;box-shadow:0 22px 48px -14px rgba(58,26,20,.34);cursor:default}
-:is(#page-orders,#page-dashboard) .date-pop[hidden]{display:none}
-:is(#page-orders,#page-dashboard) .dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-:is(#page-orders,#page-dashboard) .dp-head b{font-family:var(--serif);font-size:17px;color:#6b1423}
-:is(#page-orders,#page-dashboard) .dp-nav{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #e6d6c6;border-radius:9px;background:#fff;color:#6b1423;cursor:pointer}
-:is(#page-orders,#page-dashboard) .date-pop .dp-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:is(#page-orders,#page-dashboard) .dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-:is(#page-orders,#page-dashboard) .dp-week{margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid #f0e4d8}
-:is(#page-orders,#page-dashboard) .dp-week span{text-align:center;font-size:11px;font-weight:700;color:#a0805f}
-:is(#page-orders,#page-dashboard) .dp-day{position:relative;height:36px;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:#3a2a24;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
-:is(#page-orders,#page-dashboard) .dp-day:hover{background:#f6ebe0}
-:is(#page-orders,#page-dashboard) .dp-day.is-out{color:#bcaa9b;font-weight:500}
-:is(#page-orders,#page-dashboard) .dp-day.is-today{border-color:#c9a063}
-:is(#page-orders,#page-dashboard) .dp-day.is-selected{background:#6b1423;border-color:#6b1423;color:#fff}
-:is(#page-orders,#page-dashboard) .dp-day.has-orders:after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c08a3e}
-:is(#page-orders,#page-dashboard) .dp-day.is-selected.has-orders:after{background:#f2d9a6}
-:is(#page-orders,#page-dashboard) .dp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid #f0e4d8;font-size:12px;color:#7a6253}
-:is(#page-orders,#page-dashboard) .dp-foot i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#c08a3e;vertical-align:middle}
-:is(#page-orders,#page-dashboard) .dp-foot button{height:30px;padding:0 14px;border:1px solid #d8bfa0;border-radius:8px;background:#fff7eb;color:#7a1626;font-size:12.5px;font-weight:700;cursor:pointer}
+:is(#page-orders,#page-dashboard,.order-edit) .date-trigger{display:flex;align-items:center;gap:8px;width:100%;height:100%;min-height:32px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+:is(#page-orders,#page-dashboard,.order-edit) .date-trigger>.i{width:15px;height:15px;flex:none;color:#7a1626}
+:is(#page-orders,#page-dashboard,.order-edit) .date-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:300;box-sizing:border-box;width:304px;padding:14px;border:1px solid #e6d6c6;border-radius:16px;background:#fffdf9;box-shadow:0 22px 48px -14px rgba(58,26,20,.34);cursor:default}
+:is(#page-orders,#page-dashboard,.order-edit) .date-pop[hidden]{display:none}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-head b{font-family:var(--serif);font-size:17px;color:#6b1423}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-nav{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #e6d6c6;border-radius:9px;background:#fff;color:#6b1423;cursor:pointer}
+:is(#page-orders,#page-dashboard,.order-edit) .date-pop .dp-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-week{margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid #f0e4d8}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-week span{text-align:center;font-size:11px;font-weight:700;color:#a0805f}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day{position:relative;height:36px;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:#3a2a24;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day:hover{background:#f6ebe0}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day.is-out{color:#bcaa9b;font-weight:500}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day.is-today{border-color:#c9a063}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day.is-selected{background:#6b1423;border-color:#6b1423;color:#fff}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day.has-orders:after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c08a3e}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day.is-selected.has-orders:after{background:#f2d9a6}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid #f0e4d8;font-size:12px;color:#7a6253}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-foot i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#c08a3e;vertical-align:middle}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-foot button{height:30px;padding:0 14px;border:1px solid #d8bfa0;border-radius:8px;background:#fff7eb;color:#7a1626;font-size:12.5px;font-weight:700;cursor:pointer}
 #page-orders .orders-toolbar .toolbar-date{overflow:visible}
 /* Lịch nổi trên bảng đơn, gọn để vừa màn hình thấp */
 #page-orders .orders-toolbar:has(.date-pop:not([hidden])){position:relative;z-index:300}
-:is(#page-orders,#page-dashboard) .date-pop{padding:12px}
-:is(#page-orders,#page-dashboard) .dp-day{height:32px}
-:is(#page-orders,#page-dashboard) .dp-head{margin-bottom:8px}
+:is(#page-orders,#page-dashboard,.order-edit) .date-pop{padding:12px}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-day{height:32px}
+:is(#page-orders,#page-dashboard,.order-edit) .dp-head{margin-bottom:8px}
 
 /* Đồng hồ: bề rộng cố định để ô tìm kiếm không xê dịch; dùng font Patriot nếu có */
 @font-face{font-family:"NC Patriot";src:local("Patriot"),local("Patriot Regular"),local("Patriot-Regular")}
@@ -3393,3 +3393,19 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
   #page-orders #stats .kpis .kpi-ico svg{width:17px;height:17px}
   #page-orders #stats .kpis .kpi .kpi-val{font-size:18px}
 }
+
+/* Khung Sửa đơn: ô ngày và giờ dùng chung kiểu lịch với trang Đơn hàng */
+#orderEditDialog .oe-field{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0}
+#orderEditDialog .oe-lab{font-size:12px;font-weight:650;color:#6a5348}
+#orderEditDialog .oe-field .date-trigger{flex:none;height:38px;padding:0 10px;border:1px solid #dccbb8;border-radius:9px;background:#fffdf9;font-size:13.5px;font-weight:600;color:#30231d;font-variant-numeric:tabular-nums}
+#orderEditDialog .date-trigger>.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#orderEditDialog .date-trigger .toolbar-date-value{flex:1;min-width:0;white-space:nowrap}
+#orderEditDialog .toolbar-date-chevron{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+#orderEditDialog .date-pop.time-pop{left:auto;right:0;width:220px}
+#orderEditDialog .tp-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+#orderEditDialog .tp-cols span{display:block;padding-bottom:6px;border-bottom:1px solid #f0e4d8;font-size:11px;font-weight:700;color:#a0805f}
+#orderEditDialog .tp-list{position:relative;display:flex;flex-direction:column;gap:3px;height:192px;margin-top:4px;overflow-y:auto}
+#orderEditDialog .tp-item{flex:none;height:32px;padding:0;border:0;border-radius:10px;background:transparent;color:#3a2a24;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+#orderEditDialog .tp-item:hover{background:#f6ebe0}
+#orderEditDialog .tp-item.is-selected{background:#6b1423;color:#fff}
+#orderEditDialog .oe-body:has(.date-pop:not([hidden])){min-height:min(410px,60dvh)}
