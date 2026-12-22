@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset=utf8><title>Nest Chill · Quản lý đơn Food Apps</title><meta name="theme-color" content="#7a1626"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="favicon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="vi"><head><meta charset=utf8><title>Nest Chill · Quản lý đơn Food Apps</title><meta name="theme-color" content="#7a1626"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="favicon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.pc-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.pc-list-head h3{margin:0}.pc-sort-wrap{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--muted)}.pc-sort-wrap svg{width:17px;height:17px;flex:none}.pc-sort-wrap select{border:0;background:transparent;color:var(--ink);font:600 12.5px var(--font);padding:7px 18px 7px 0;max-width:130px;outline-offset:2px}.pc-sort-wrap:focus-within{border-color:var(--accent)}@media(max-width:520px){.pc-list-head{align-items:flex-start}.pc-sort-wrap{min-height:34px}.pc-sort-wrap select{max-width:112px}}</style>
 
 </head><body>
 <meta name="claude:search" content="Công cụ nhập đơn từ GrabFood, ShopeeFood, beFood, Xanh SM cho quán nước yến, cà phê, matcha, trà. Nhập món, chọn size, xem tem 50x30mm, tải file in tem, theo dõi trạng thái đơn và doanh thu trong ngày. Có bộ lọc trạng thái đơn và xuất báo cáo Excel theo ngày, tuần, tháng.">
@@ -624,7 +624,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
         </section>
 
         <section class="pc-card pc-orders" aria-labelledby="pcListTitle">
-          <h3 id="pcListTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1" stroke="currentColor" stroke-width="3" fill="none"/></svg>Danh sách đơn</h3>
+          <div class="pc-list-head"><h3 id="pcListTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1" stroke="currentColor" stroke-width="3" fill="none"/></svg>Danh sách đơn</h3><label class="pc-sort-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">Sắp xếp đơn</span><select id="pcSort" aria-label="Sắp xếp danh sách đơn"><option value="newest">Mới nhất</option><option value="oldest">Cũ nhất</option><option value="unprinted">Chưa in</option><option value="printed">Đã in</option></select></label></div>
           <div class="pc-table-wrap"><table class="pc-table">
             <thead><tr><th><input type="checkbox" id="pcAll" aria-label="Chọn tất cả đơn trên trang"></th><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th>Số lượng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
             <tbody id="pcRows"></tbody>
@@ -2612,9 +2612,19 @@ $('dashDate').addEventListener('change',renderDashboard);
 })();
 
 /* ---------- Trung tâm in tem ---------- */
-var pcSel=new Set(),pcPage=1,pcFocus='',PC_PER_PAGE=5;
+var pcSel=new Set(),pcPage=1,pcFocus='',pcSort='newest',PC_PER_PAGE=5;
 function pcOrders(){
-  return groupsOf(view.date).sort(function(a,b){return String(b.time||'').localeCompare(String(a.time||''))||b.stt-a.stt});
+  var list=groupsOf(view.date).slice();
+  list.sort(function(a,b){
+    var time=String(a.time||'').localeCompare(String(b.time||''))||a.stt-b.stt;
+    if(pcSort==='oldest')return time;
+    if(pcSort==='unprinted'||pcSort==='printed'){
+      var ap=a.status==='Đã in'||a.status==='Đã giao',bp=b.status==='Đã in'||b.status==='Đã giao';
+      if(ap!==bp)return pcSort==='printed'?(ap?-1:1):(ap?1:-1);
+    }
+    return -time;
+  });
+  return list;
 }
 /* Tem của các đơn đã chọn: mỗi ly in "perCup" tem, cả bộ lặp lại "copies" lần */
 function pcTems(list){
@@ -2666,7 +2676,7 @@ function renderPrintCenter(){
     pcStat('burg','<path d="M13 3h22v11H13z M7 16h34a4 4 0 0 1 4 4v14a3 3 0 0 1-3 3h-4v-9H10v9H6a3 3 0 0 1-3-3V20a4 4 0 0 1 4-4z M13 31h22v14H13z"/>',isToday?'Tem đã in hôm nay':'Tem đã in ngày '+vnDate(view.date).slice(0,5),printed,'tem')+
     pcStat('burg','<path d="M13 9h16l9 9v24H13z M29 9v9h9" class="line"/><path d="M8 36V4h18M19 26h13M19 33h13" class="line"/>','Khổ giấy',size.w+' × '+size.h+' mm','');
 
-  var pages=Math.max(1,Math.ceil(gs.length/PC_PER_PAGE));pcPage=Math.min(pcPage,pages);
+  var pages=Math.max(1,Math.ceil(gs.length/PC_PER_PAGE));pcPage=Math.min(pcPage,pages);\n  var sortControl=$('pcSort');if(sortControl)sortControl.value=pcSort;
   var rows=gs.slice((pcPage-1)*PC_PER_PAGE,pcPage*PC_PER_PAGE);
   $('pcRows').innerHTML=rows.length?rows.map(function(g){
     var live=g.lines.filter(function(l){return l.status!=='Hủy'}),list=live.length?live:g.lines;
@@ -2727,6 +2737,7 @@ $('page-print').addEventListener('click',function(e){
 });
 $('page-print').addEventListener('change',function(e){
   var t=e.target;
+  if(t.id==='pcSort'){pcSort=t.value;pcPage=1;pcSel.clear();pcFocus='';renderPrintCenter();return}
   if(t.id==='pcAll'){
     Array.prototype.forEach.call($('pcRows').querySelectorAll('[data-pc-check]:not(:disabled)'),function(c){var k=c.closest('tr').dataset.key;if(t.checked)pcSel.add(k);else pcSel.delete(k)});
   }else if(t.dataset.pcCheck!==undefined){
