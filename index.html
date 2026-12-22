@@ -1162,7 +1162,7 @@ function renderOrdersOverview(gs){
   var trend=lastDays(view.date,7).map(dayAgg);
   var prevD=trend[5],curD=trend[6];
   var doneOf=function(d){return groupsOf(d).filter(function(g){return g.status==='Đã giao'}).length};
-  var doneTrend=trend.map(function(a){return doneOf(a.date)});
+  var doneTrend=lastDays(view.date,7).map(doneOf);
   $('ordersOverview').innerHTML=
     '<div class="overview-stat overview-stat-revenue"><div class="overview-stat-head"><span>Doanh thu</span><b>'+money(revenue)+'</b></div>'+spark(trend.map(function(a){return a.rev}),'gold')+'<small>'+delta(curD.rev,prevD.rev)+'</small></div>'+
     '<div class="overview-stat overview-stat-done"><div class="overview-stat-head"><span>Số đơn hoàn thành</span><b>'+done+'</b></div>'+spark(doneTrend,'burg')+'<small>'+(delta(done,doneOf(addDays(view.date,-1)))||pct+'%')+'</small></div>'+
