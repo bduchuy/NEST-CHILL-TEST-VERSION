@@ -2837,3 +2837,62 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 .order-edit .err{margin:0;order:-1;width:100%}
 .order-edit .err:empty{display:none}
 @media(max-width:620px){.order-edit .oe-info,.order-edit .oe-line{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Màn hình máy tính: phóng to danh sách đơn, cao bằng cột "Tổng quan hôm nay" */
+@media(min-width:1101px){
+  body:has(#page-orders:not([hidden])){padding-bottom:0}
+  .wrap:has(#page-orders:not([hidden])){padding-bottom:14px}
+  #page-orders .orders-content{align-items:stretch;min-height:580px}
+  #page-orders .orders-primary{display:flex;flex-direction:column}
+  #page-orders .orders-primary .list{flex:1 0 auto}
+  #page-orders .orders-table thead th{height:46px;font-size:14.5px}
+  #page-orders .orders-table tbody td{height:92px}
+  #page-orders .orders-table .order-identity b,#page-orders .orders-table .order-identity strong{font-size:16px}
+  #page-orders .orders-table .order-app{font-size:14px}
+  #page-orders .orders-table .order-items,#page-orders .orders-table .table-item-main,#page-orders .orders-table .table-item-main b,#page-orders .orders-table .table-item-main span{font-size:15.5px}
+  #page-orders .orders-table .table-item-sub{font-size:13px;max-width:420px}
+  #page-orders .qty-badge{font-size:16.5px;height:34px;min-width:64px}
+  #page-orders .col-total>b{font-size:19px}
+  #page-orders .orders-table .status-pill{font-size:14px;min-height:34px;padding-inline:13px}
+  #page-orders .order-time,#page-orders .order-time span{font-size:14.5px}
+  #page-orders .table-actions .icon-action{width:38px;height:38px}
+  #page-orders .table-actions .icon-action svg{width:18px;height:18px}
+  #page-orders .pagination{min-height:64px}
+  #page-orders .pagination .page-info{font-size:14.5px}
+  #page-orders .pagination .page-number,#page-orders .pagination .page-arrow{width:36px;height:36px;min-width:36px;font-size:14px}
+  #page-orders .pagination .page-size select,#page-orders .pagination .page-size .seltrigger{height:36px;min-height:36px;font-size:14px!important}
+  #page-orders .sample-btn{height:36px;font-size:13.5px}
+
+  #page-orders .orders-overview{align-self:stretch}
+  #page-orders .overview-card{flex:1;display:flex;flex-direction:column}
+  #page-orders .overview-card>div:last-child{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+  #page-orders .overview-title h2{font-size:15.5px}
+  #page-orders .overview-revenue>span,#page-orders .overview-metric span{font-size:13.5px}
+  #page-orders .overview-revenue b{font-size:24px}
+  #page-orders .overview-metric b{font-size:21px}
+  #page-orders .orders-promo{flex:none;height:140px;min-height:140px}
+  #page-orders .orders-promo .promo-copy{top:50px}
+  #page-orders .orders-promo .promo-copy span{font-size:14.5px}
+}
+/* Màn hình hẹp hơn một chút: chữ vừa phải để bảng không bị tràn */
+@media(min-width:1101px) and (max-width:1450px){
+  #page-orders .orders-table thead th{font-size:13px}
+  #page-orders .orders-table .order-items,#page-orders .orders-table .table-item-main,#page-orders .orders-table .table-item-main b,#page-orders .orders-table .table-item-main span{font-size:13.5px}
+  #page-orders .orders-table .order-identity b,#page-orders .orders-table .order-identity strong{font-size:14px}
+  #page-orders .orders-table .order-app{font-size:12.5px}
+  #page-orders .col-total>b{font-size:16.5px}
+  #page-orders .orders-table .status-pill{font-size:12.5px;padding-inline:9px}
+  #page-orders .order-time,#page-orders .order-time span{font-size:13px}
+  #page-orders .table-actions .icon-action{width:33px;height:33px}
+  #page-orders .pagination .page-info{font-size:13px}
+  #page-orders .sample-btn{font-size:12.5px}
+}
+@media(min-width:1451px){
+  #page-orders .orders-table tbody .col-total b{font-size:18px!important}
+  #page-orders .orders-table tbody .status-pill{font-size:14px!important}
+  #page-orders .orders-table tbody .qty-badge{font-size:16.5px!important}
+}
+@media(min-width:1101px) and (max-width:1450px){
+  #page-orders .orders-table tbody .col-total b{font-size:15.5px!important}
+  #page-orders .orders-table tbody .status-pill{font-size:12.5px!important}
+}
