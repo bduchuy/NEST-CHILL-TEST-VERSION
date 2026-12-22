@@ -615,7 +615,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <section class="pc-card pc-preview" id="pcPreview" aria-labelledby="pcPrevTitle">
         <div class="pc-preview-head">
           <h3 id="pcPrevTitle"><svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M12 5c6 0 10 5 11 7-1 2-5 7-11 7S2 14 1 12c1-2 5-7 11-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.200a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z"/></svg>Xem trước tem</h3>
+        </div>
+        <div class="pc-preview-tools">
           <select id="pcOrderPick" aria-label="Chọn đơn để xem trước tem"></select>
+          <button type="button" class="pc-now" id="pcPrintNow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>In ngay</button>
         </div>
         <div class="pc-sheet">
           <div class="pc-labels" id="pcLabels"></div>
@@ -2706,6 +2709,7 @@ function pcRenderPreview(gs){
   $('pcOrderPick').innerHTML=focus?pickable.map(function(g){
     return '<option value="'+esc(g.key)+'"'+(g===focus?' selected':'')+'>'+(pickable.length>1?esc(g.code)+': ':'')+'1 đơn = '+pcTems([g]).length+' tem</option>';
   }).join(''):'<option value="">Chưa có tem</option>';
+  $('pcPrintNow').disabled=!tems.length;
   var size=paperSize(),box=$('pcLabels');
   box.style.setProperty('--ratio',size.w+'/'+size.h);
   box.innerHTML=shown.length?shown.map(pcLabelHTML).join('')+(tems.length>shown.length?'<p class="pc-more">Còn '+(tems.length-shown.length)+' tem nữa</p>':''):'<p class="pc-more">Chọn một đơn để xem trước tem.</p>';
@@ -2823,8 +2827,8 @@ function openOrderDetail(g){
 }
 $('odClose').addEventListener('click',function(){$('orderDetailDialog').close()});
 $('orderDetailDialog').addEventListener('click',function(e){if(e.target===this)this.close()});
-function pcPrintSelected(){
-  var chosen=pcOrders().filter(function(g){return pcSel.has(g.key)});
+function pcPrintSelected(only){
+  var chosen=pcOrders().filter(function(g){return only?g.key===only:pcSel.has(g.key)});
   var tems=pcTems(chosen);
   if(!tems.length){toast('Chưa chọn đơn nào để in');return}
   var waiting=chosen.filter(function(g){return g.status==='Mới'&&!g.statusLocked});
@@ -2840,6 +2844,7 @@ $('page-print').addEventListener('click',function(e){
   var b=e.target.closest('button');
   if(!b)return;
   if(b.id==='pcPrint'){pcPrintSelected();return}
+  if(b.id==='pcPrintNow'){if(pcFocus)pcPrintSelected(pcFocus);return}
   if(b.id==='pcPreviewBtn'){
     var first=pcOrders().filter(function(g){return pcSel.has(g.key)})[0];
     if(first){pcFocus=first.key;renderPrintCenter()}
