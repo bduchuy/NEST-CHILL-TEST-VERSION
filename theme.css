@@ -3347,18 +3347,18 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-menu .menu-admin-group>h3{font-size:21px;margin-bottom:10px}
 @media(max-width:700px){#page-menu .menu-admin-group>h3{font-size:19px}}
 
-/* ========== Banner mỏng (80px = 1/4 trước đây) ========== */
+/* ========== Banner 240px (3/4 ảnh cũ): chữ "Nest Chill" ở giữa phía trên, các ô nằm hàng dưới ========== */
 @media(min-width:821px){
-  .top{flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px;min-height:80px;height:80px;box-sizing:border-box;margin-bottom:14px;padding:0 20px;border-radius:14px}
+  .top{flex-direction:row-reverse;align-items:flex-end;justify-content:space-between;gap:16px;min-height:240px;height:240px;box-sizing:border-box;margin-bottom:16px;padding:0 20px 18px;border-radius:18px}
   .top>.topbar{flex:0 1 auto;justify-content:flex-end;min-width:0}
-  .top>.titlebar{flex:1 1 0;min-width:0;align-items:center}
+  .top>.titlebar{flex:1 1 0;min-width:0;align-items:flex-end}
   .top .toolbar-caption{min-width:0;margin:0}
-  .top .toolbar-caption strong{display:block;font-size:24px;line-height:1.2;white-space:nowrap}
-  .top .toolbar-caption-description{display:block;margin:2px 0 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .toolbar-caption strong{display:block;font-size:30px;line-height:1.2}
+  .top .toolbar-caption-description{display:block;margin:3px 0 0;font-size:12.5px}
   .top .pill-field.search{flex:0 1 320px;min-width:150px}
-  .hero-banner img{object-position:50% 46%}
-  .hero-banner-blur{display:none}
-  .hero-banner::after{background:linear-gradient(90deg,rgba(252,246,237,.97) 0,rgba(252,246,237,.9) 30%,rgba(252,246,237,.35) 55%,rgba(252,246,237,.2) 100%)}
+  .hero-banner img{object-position:50% 8%}
+  .hero-banner img.hero-banner-blur{display:none}
+  .hero-banner::after{background:linear-gradient(0deg,rgba(252,246,237,.96) 0,rgba(252,246,237,.82) 62px,rgba(252,246,237,0) 112px)}
 }
 @media(min-width:821px) and (max-width:1300px){.top .toolbar-caption-description,.top .sync{display:none}}
 /* ========== Chi tiết đơn ========== */
@@ -3379,3 +3379,7 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 .bk-option svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bk-option b{font-size:15px}
 .bk-option small{color:#6a5145;font-size:12px}
+/* Cửa sổ hẹp: ngày xuống dòng dưới giờ để cột Thời gian không đè lên nút thao tác */
+@media(min-width:821px) and (max-width:1380px){
+  #page-orders .orders-table td.order-time span{display:inline-block;max-width:11ch;white-space:normal;line-height:1.45}
+}

@@ -213,3 +213,11 @@
 #page-orders .orders-table .status-pill .status-caret{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .status-swatch{width:9px;height:9px;flex:none;border-radius:50%;background:var(--new)}
 .status-swatch.s-printed{background:var(--printed)}.status-swatch.s-done{background:var(--done)}.status-swatch.s-cancel{background:var(--cancel)}
+
+/* Hàng chọn đơn và nút In ngay, ngay dưới tiêu đề "Xem trước tem" */
+.pc-preview-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding:0 7px 0 17px}
+#page-print .pc-preview-tools .selwrap{min-width:144px}
+#page-print .pc-preview-tools .seltrigger{height:36px;min-height:36px;font-size:13px}
+.pc-now{display:flex;align-items:center;gap:8px;height:36px;margin-left:auto;padding:0 16px;border:1px solid #6b1423;border-radius:8px;background:#6b1423;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.pc-now:disabled{opacity:.5;cursor:not-allowed}
+.pc-now svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
