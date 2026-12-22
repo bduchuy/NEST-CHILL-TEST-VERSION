@@ -712,6 +712,17 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <div class="card menu-editor">
         <div class="menu-editor-heading"><h2 id="menuEditorTitle">Thêm món mới</h2><button class="btn primary" id="menuNew" type="button">＋ Thêm món mới</button></div>
         <div class="field"><label for="mName">Tên món</label><input id="mName" type="text" placeholder="Ví dụ: Matcha latte"></div>
+        <div class="field" role="group" aria-labelledby="menuPhotoLabel">
+          <span class="lab" id="menuPhotoLabel">Ảnh sản phẩm</span>
+          <div class="menu-photo">
+            <div class="menu-photo-preview" id="menuPhotoPreview" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
+            <div class="menu-photo-side">
+              <div class="menu-photo-btns"><button class="btn small" id="menuPhotoPick" type="button">Chọn ảnh</button><button class="btn small danger" id="menuPhotoClear" type="button" hidden>Xóa ảnh</button></div>
+              <p class="menu-photo-hint">Ảnh vuông 1254×1254. Ảnh được tự cắt vuông và nén lại khi lưu cùng món.</p>
+            </div>
+          </div>
+          <input id="menuPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        </div>
         <div class="field"><label for="mGroup">Nhóm món</label><input id="mGroup" type="text" list="menuGroups" placeholder="Ví dụ: Matcha"><datalist id="menuGroups"></datalist></div>
         <div class="field"><label for="mPrices">Size và giá (mỗi dòng một size, định dạng: size=giá)</label><textarea id="mPrices" rows="4" placeholder="500 ml=69000&#10;700 ml=88000"></textarea><span class="hint">Ví dụ: 500 ml=69000. Giá nhập bằng số, không cần dấu chấm.</span></div>
         <div class="actions"><button class="btn primary" id="menuSave" type="button">Lưu món</button><button class="btn danger" id="menuDelete" type="button" hidden>Xóa món</button><button class="btn" id="menuReset" type="button">Làm mới</button></div>
@@ -1142,7 +1153,7 @@ var IC={
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14h6"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
   sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
-  pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  pencil:'<path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   clockh:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
 };
@@ -2401,9 +2412,53 @@ document.addEventListener('pointerdown',function(e){
   var rm=function(){if(s.parentNode)s.parentNode.removeChild(s)};
   s.addEventListener('animationend',rm);setTimeout(rm,800);
 },{passive:true});
+var MENU_PHOTO_MAX=640,MENU_PHOTO_QUALITY=.8,menuPhotoPlaceholder=$('menuPhotoPreview').innerHTML;
+var pendingMenuPhoto='';
+function menuPhotoSrc(item){
+  var src=item&&typeof item.img==='string'?item.img:'';
+  return /^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(src)?src:'';
+}
+function setMenuPhotoPreview(src){
+  $('menuPhotoPreview').innerHTML=src?'<img src="'+esc(src)+'" alt="">':menuPhotoPlaceholder;
+  $('menuPhotoPreview').classList.toggle('has-img',!!src);
+  $('menuPhotoClear').hidden=!src;
+  $('menuPhotoPick').textContent=src?'Đổi ảnh':'Chọn ảnh';
+}
+function resizedMenuPhoto(file){
+  return new Promise(function(resolve,reject){
+    if(!file||IMG_TYPES.indexOf(file.type)<0){reject('type');return}
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+      if(!w||!h){reject('read');return}
+      var side=Math.min(w,h),out=Math.min(MENU_PHOTO_MAX,side);
+      var canvas=document.createElement('canvas');canvas.width=out;canvas.height=out;
+      var ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,out,out);
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      ctx.drawImage(img,Math.round((w-side)/2),Math.round((h-side)/2),side,side,0,0,out,out);
+      resolve(canvas.toDataURL('image/jpeg',MENU_PHOTO_QUALITY));
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject('read')};
+    img.src=url;
+  });
+}
+function applyMenuPhotoFile(file){
+  var pick=$('menuPhotoPick');
+  if(pick.disabled)return;
+  pick.disabled=true;pick.textContent='Đang xử lý…';
+  resizedMenuPhoto(file).then(function(dataUrl){
+    pendingMenuPhoto=dataUrl;pick.disabled=false;setMenuPhotoPreview(dataUrl);
+  },function(err){
+    pick.disabled=false;setMenuPhotoPreview(pendingMenuPhoto);
+    toast(err==='type'?'Chỉ hỗ trợ ảnh JPG, PNG, WebP hoặc GIF':'Không đọc được ảnh. Vui lòng chọn ảnh khác.');
+  });
+}
 function resetMenuEditor(){
   editingMenuName=null;$('menuEditorTitle').textContent='Thêm món mới';$('mName').value='';
   $('mGroup').value=GROUPS[0]||'';$('mPrices').value='500 ml=0';$('menuDelete').hidden=true;$('menuSave').textContent='Lưu món';
+  pendingMenuPhoto='';setMenuPhotoPreview('');
 }
 var menuFilter={q:'',g:''};
 var foldText=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')};
@@ -2427,8 +2482,15 @@ function renderMenuAdmin(){
     var items=MENU.filter(function(item){return item.g===group&&(!q||foldText(menuDisplayName(item)).indexOf(q)>=0)});
     if(!items.length)return '';
     return '<section class="menu-admin-group"><h3><span>'+esc(group)+'</span><small>'+items.length+' món</small></h3><div class="menu-cards">'+items.map(function(item){
-      var sizes=Object.keys(item.p),min=Math.min.apply(null,sizes.map(function(s){return item.p[s]})),prices=sizes.map(function(size){return size+': '+money(item.p[size])}).join(' · ');
-      return '<div class="menu-admin-row"><span class="mi-ico">'+ico('cup')+'</span><div class="mi-body"><b>'+esc(menuDisplayName(item))+'</b><span class="mi-price">'+(sizes.length>1?'Từ ':'')+money(min)+'</span><small>'+esc(prices)+'</small></div><div class="actions"><button class="btn small" type="button" data-menu-edit="'+esc(item.n)+'" aria-label="Sửa món '+esc(item.n)+'" title="Sửa">'+ico('pencil')+'</button></div></div>';
+      var sizes=Object.keys(item.p),min=Math.min.apply(null,sizes.map(function(s){return item.p[s]})),photo=menuPhotoSrc(item);
+      var sizesHtml=sizes.length>1
+        ?'<div class="mi-sizes">'+sizes.map(function(size){return '<span class="mi-size"><span>'+esc(size)+'</span><em>'+money(item.p[size])+'</em></span>'}).join('')+'</div>'
+        :'<span class="mi-size-pill">'+esc(sizes[0]||'')+'</span>';
+      return '<article class="menu-admin-row">'+
+        '<div class="mi-ico'+(photo?' has-img':'')+'">'+(photo?'<img src="'+esc(photo)+'" alt="">':'<span class="mi-noimg">'+ico('cup')+'<i>Chưa có ảnh</i></span>')+'</div>'+
+        '<div class="mi-body"><b>'+esc(menuDisplayName(item))+'</b><span class="mi-price">'+(sizes.length>1?'Từ ':'')+money(min)+'</span>'+sizesHtml+'</div>'+
+        '<div class="actions"><button class="btn small" type="button" data-menu-edit="'+esc(item.n)+'" aria-label="Sửa món '+esc(item.n)+'" title="Sửa món">'+ico('pencil')+'</button></div>'+
+      '</article>';
     }).join('')+'</div></section>';
   }).join('')||'<div class="empty-mini">'+(MENU.length?'Không có món nào khớp bộ lọc.':'Chưa có món nào. Hãy thêm món mới hoặc nhập từ ảnh menu.')+'</div>';
   $('optionsAdmin').innerHTML=[{name:'Đá',values:ICE,kind:'ice'},{name:'Độ ngọt',values:SWEET,kind:'sweet'},{name:'Ghi chú nhanh',values:NOTES,kind:'notes'}].concat(EXTRA_OPTIONS.map(function(o,i){return {name:o.name,values:o.values,kind:'extra',index:i}})).map(function(o){return '<div class="options-admin-card"><div class="category-head"><b>'+esc(o.name)+'</b>'+(o.kind==='extra'?'<button class="btn small danger" type="button" data-remove-option="'+o.index+'">Xóa nhóm</button>':'')+'</div><div class="field"><textarea rows="4" data-option-kind="'+o.kind+'" data-option-index="'+(o.index==null?'':o.index)+'">'+esc(o.values.join('\n'))+'</textarea></div></div>'}).join('');
@@ -2439,6 +2501,7 @@ function editMenuItem(name){
   var item=menuItem(name);if(!item)return;
   editingMenuName=name;$('menuEditorTitle').textContent='Chỉnh sửa món';$('mName').value=item.n;$('mGroup').value=item.g;
   $('mPrices').value=Object.keys(item.p).map(function(size){return size+'='+item.p[size]}).join('\n');
+  pendingMenuPhoto=menuPhotoSrc(item);setMenuPhotoPreview(pendingMenuPhoto);
   $('menuDelete').hidden=false;$('menuSave').textContent='Lưu thay đổi';$('mName').focus();
 }
 function snapshotMenuPrices(name){
@@ -2450,16 +2513,30 @@ function snapshotMenuPrices(name){
   });
 }
 $('menuNew').onclick=resetMenuEditor;$('menuReset').onclick=resetMenuEditor;
+$('menuPhotoPick').onclick=function(){$('menuPhotoInput').click()};
+$('menuPhotoInput').addEventListener('change',function(e){
+  var file=e.target.files&&e.target.files[0];e.target.value='';
+  if(file)applyMenuPhotoFile(file);
+});
+$('menuPhotoClear').onclick=function(){pendingMenuPhoto='';setMenuPhotoPreview('')};
 $('menuSave').onclick=function(){
-  var name=$('mName').value.trim(),group=$('mGroup').value.trim(),parsedPrices=parsePriceText($('mPrices').value),prices=parsedPrices.prices,bad=parsedPrices.bad;
+  var name=$('mName').value.trim(),group=$('mGroup').value.trim(),parsedPrices=parsePriceText($('mPrices').value),prices=parsedPrices.prices,bad=parsedPrices.bad,photo=menuPhotoSrc({img:pendingMenuPhoto});
   if(!name||!group||!Object.keys(prices).length||bad){toast('Vui lòng nhập tên, nhóm và giá size hợp lệ theo dạng size=giá');return}
   if(MENU.some(function(item){return item.n===name&&item.n!==editingMenuName})){toast('Tên món đã tồn tại');return}
   if(editingMenuName){
     if(f.item===editingMenuName){f.item=name;f.group=group}
     snapshotMenuPrices(editingMenuName);
     var index=MENU.findIndex(function(item){return item.n===editingMenuName});
-    if(index>=0)MENU[index]={g:group,n:name,label:MENU[index].label||'',p:prices};
-  }else MENU.push({g:group,n:name,p:prices});
+    if(index>=0){
+      var nextItem={g:group,n:name,label:MENU[index].label||'',p:prices};
+      if(photo)nextItem.img=photo;
+      MENU[index]=nextItem;
+    }
+  }else{
+    var newItem={g:group,n:name,p:prices};
+    if(photo)newItem.img=photo;
+    MENU.push(newItem);
+  }
   if(GROUPS.indexOf(group)<0)GROUPS.push(group);
   if(!saveMenuConfig())return;
   resetMenuEditor();renderMenuAdmin();renderForm();render();toast('Đã lưu menu');

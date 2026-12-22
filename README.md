@@ -29,6 +29,10 @@ Trên trang **Menu**, bấm **Nhập ảnh menu** ở đầu mục Danh sách m�
 
 Menu vẫn lưu trên trình duyệt (`localStorage`) như khi sửa tay. Chụp rõ chữ giá; menu rất dài nên chia thành nhiều ảnh.
 
+### Ảnh sản phẩm
+
+Ở trang **Thực đơn**, khi thêm hoặc sửa món, bấm **Chọn ảnh** trong mục *Ảnh sản phẩm* để tải ảnh sản phẩm vuông (ví dụ 1254×1254). Ảnh được tự cắt vuông ở giữa, thu nhỏ còn tối đa 640×640 (JPEG) rồi lưu cùng món trong `localStorage` và hiển thị trên thẻ món. Bấm **Xóa ảnh** để gỡ ảnh khỏi món.
+
 `POST /api/parse-menu` nhận `{ images: [dataUrl, ...], menu: [{n, label}], groups: [...] }` (hai trường sau tùy chọn) và trả `{ ok, confidence, items: [{g, n, p, match}], extraOptions, warnings }`; `match` là tên món đã có trong menu nếu trùng, rỗng nếu là món mới. Mã lỗi tương tự bảng bên dưới, thêm `422 not_a_menu` (ảnh không phải menu) và `502 output_truncated` (menu quá dài, hãy chia ảnh).
 
 ### Gọi API đọc đơn

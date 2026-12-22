@@ -129,10 +129,9 @@ body.is-print-center{background:#faefe4;padding-bottom:0}
 
 /* Icon Food App (dùng ở Trung tâm in tem, danh sách đơn, Tổng quan) */
 .app-ico{display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:26px;height:26px;overflow:hidden;border:1px solid rgba(58,26,20,.14);border-radius:7px;background:#fff;color:#6b5a50;font-weight:700}
-.app-ico img{display:block;width:100%;height:100%}
-.app-ico.grabfood,.app-ico.shopeefood{padding:2px}
-.app-ico.befood{background:#fed100}
-.app-ico.xanhsm{background:#2dcbd1}
+.app-ico img{display:block;width:100%;height:100%;object-fit:cover}
+.app-ico.befood{background:#fdc200}
+.app-ico.xanhsm{background:#02b9bc}
 .app-name{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 
 /* Màn hình hẹp hơn */
