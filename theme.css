@@ -2991,3 +2991,6 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-export .x-sub td{color:#666;font-style:italic}
 #page-export .x-sec td{font-weight:800;color:#6b1423;font-size:14px}
 #page-export .x-head td:not(.blank){background:#f1e3d3;font-weight:700}
+
+/* Điện thoại: ẩn phần trang trí cuối sidebar, nếu không nó che nội dung (quy tắc .side-foot phía trên ghi đè lệnh ẩn) */
+@media(max-width:820px){.navdropdown .side-foot{display:none}}
