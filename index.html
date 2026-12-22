@@ -611,6 +611,12 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
         </section>
       </div>
 
+      <section class="pc-card pc-detail" id="pcDetail" aria-labelledby="pcDetailTitle">
+        <h3 id="pcDetailTitle"><svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M12 5c6 0 10 5 11 7-1 2-5 7-11 7S2 14 1 12c1-2 5-7 11-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.200a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z"/></svg>Chi tiết đơn</h3>
+        <div class="pc-order" id="pcOrder"></div>
+      </section>
+    </div>
+
       <section class="pc-card pc-preview" id="pcPreview" aria-labelledby="pcPrevTitle">
         <div class="pc-sel-head">
           <div><h3 id="pcPrevTitle">Tem đã chọn</h3><p id="pcSelInfo" aria-live="polite"></p></div>
@@ -628,12 +634,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
           <div><b>Hàng chờ in</b><p id="pcQueue"></p></div>
           <button type="button" id="pcSelAll">Chọn tất cả đơn chưa in</button>
         </div>
-        <div class="pc-order" id="pcOrder" hidden></div>
         <div class="pc-labels" id="pcLabels" hidden></div>
         <details class="pc-history" id="pcHistory"><summary>Lịch sử in tem</summary><ul id="pcLog"></ul></details>
         <p class="pc-note">Lưu ý: lịch sử ghi nhận thời điểm ứng dụng gọi hộp thoại in; trình duyệt không xác nhận máy in vật lý đã in thành công.</p>
       </section>
-    </div>
   </section>
 
   <section class="page-panel" id="page-export" hidden>
@@ -2734,7 +2738,7 @@ function pcRenderPreview(){
   var all=groupsOf(view.date),chosen=pcChosen();
   var focus=all.filter(function(g){return g.key===pcFocus})[0]||chosen[0];
   pcFocus=focus?focus.key:'';
-  $('pcOrder').hidden=!focus;$('pcOrder').innerHTML=focus?pcOrderHTML(focus):'';
+  $('pcOrder').innerHTML=focus?pcOrderHTML(focus):'<p class="pc-order-empty">Bấm vào một đơn trong Danh sách đơn để xem chi tiết.</p>';
 
   pcShown=[];
   chosen.forEach(function(g){
@@ -2888,7 +2892,8 @@ function pcShowRow(key){
   var g=groupsOf(view.date).filter(function(x){return x.key===key})[0];
   if(!g)return;
   pcSel.clear();if(g.qty)pcSel.add(key);pcFocus=key;renderPrintCenter();
-  $('pcPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+  /* màn hẹp: khung chi tiết nằm dưới bảng nên cuộn tới */
+  if($('pcDetail').getBoundingClientRect().top>innerHeight-120)$('pcDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 $('page-print').addEventListener('click',function(e){
   var b=e.target.closest('button');
