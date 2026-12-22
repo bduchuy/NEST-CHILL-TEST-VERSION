@@ -2786,3 +2786,54 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-orders .orders-table td.col-actions:has(.order-more-menu:not([hidden])){position:relative;z-index:80}
 #page-orders .order-more-wrap:has(.order-more-menu:not([hidden])){position:relative;z-index:90}
 #page-orders .order-more-menu{z-index:95;overflow:visible}
+
+/* ---------- Nút đầu trang ---------- */
+#page-orders .orders-head{align-items:stretch}
+#page-orders .orders-head-actions{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+#page-orders .orders-head-actions .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:650;white-space:nowrap}
+#page-orders .orders-head-actions .btn svg{width:17px;height:17px}
+#page-orders #btnAddOrderTop{background:#6b1423;border:1px solid #6b1423;color:#fff}
+#page-orders #btnImportImageTop{background:#fffaf3;border:1px solid #b89466;color:#6b1423}
+@media(max-width:900px){#page-orders .orders-head-actions{grid-template-rows:none;grid-template-columns:1fr 1fr}#page-orders .orders-head-actions .btn{min-height:44px}}
+#page-orders .pagination .page-extra{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- Menu thao tác khác ---------- */
+#page-orders .orders-table tbody tr .order-more-menu{position:fixed;right:auto;bottom:auto;z-index:200;width:232px;min-width:0;padding:6px;border:1px solid #e6d6c6;border-radius:14px;background:#fff;box-shadow:0 18px 44px -12px rgba(58,26,20,.32)}
+#page-orders .order-more-menu button{display:flex;justify-content:flex-start;gap:11px;width:100%;height:40px;min-height:40px;margin:0;padding:0 11px;border:0;border-radius:9px;background:transparent;box-shadow:none;font-size:13.5px}
+#page-orders .order-more-menu button svg{width:17px;height:17px;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none}
+#page-orders .order-more-menu button:hover:not(:disabled),#page-orders .order-more-menu button:focus-visible{background:#f6ebe0}
+#page-orders .order-more-menu button.is-danger{margin-top:9px;position:relative;overflow:visible}
+#page-orders .order-more-menu button.is-danger::before{content:"";position:absolute;left:6px;right:6px;top:-5px;border-top:1px solid #efe3d7}
+#page-orders .order-more-menu button.is-danger:hover{background:#fdeceb}
+
+/* ---------- Cửa sổ nhập đơn / sửa món ---------- */
+#page-orders #formCard.is-open{display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:18px}
+#page-orders #formCard.is-open h2{position:static;flex:none;margin:0;padding:14px 20px}
+#page-orders #formCard h2 small{display:block;margin-top:2px;font-family:var(--font);font-size:12.5px;font-weight:500;color:#7a6253}
+#page-orders #formCard .form-body{flex:1;min-height:0;overflow:auto;padding:16px 20px 4px}
+#page-orders #formCard.is-open .actions{position:static;flex:none;margin:0;padding:12px 20px}
+#page-orders #formCard.is-editing .order-field,#page-orders #formCard.is-editing .form-body>.hint,#page-orders #formCard [hidden]{display:none!important}
+
+/* ---------- Sửa toàn bộ đơn ---------- */
+.order-edit{width:min(780px,calc(100vw - 24px));max-width:none;max-height:min(90dvh,900px);padding:0;margin:auto;overflow:hidden;border:1px solid #d9c4a8;border-radius:18px;background:#fffdf9;color:#2b1a14;box-shadow:0 28px 90px rgba(30,10,12,.3)}
+.order-edit[open]{display:flex;flex-direction:column}
+.order-edit::backdrop{background:rgba(43,18,20,.5)}
+.order-edit header,.order-edit footer{display:flex;align-items:center;gap:10px;flex:none;padding:14px 20px}
+.order-edit header{justify-content:space-between;border-bottom:1px solid #eadfd2}
+.order-edit h2{margin:0;font-size:19px;color:#6b1423}
+.order-edit .oe-x{width:34px;height:34px;border:1px solid #e2d3c3;border-radius:9px;background:transparent;font-size:20px;cursor:pointer}
+.order-edit .oe-body{flex:1;min-height:0;overflow:auto;padding:16px 20px}
+.order-edit label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:650;color:#6a5348}
+.order-edit input,.order-edit select{width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #dccbb8;border-radius:9px;background:#fff;font:inherit;font-size:13.5px;font-weight:500;color:#2b1a14}
+.order-edit .oe-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.order-edit .oe-line{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0;margin:0 0 12px;padding:12px;border:1px solid #e6d6c6;border-radius:12px;background:#fbf5ed}
+.order-edit legend{padding:0 6px;font-size:13px;font-weight:700;color:#6b1423}
+.order-edit .oe-item{grid-column:span 2}
+.order-edit .oe-note{grid-column:1/-1}
+.order-edit .oe-remove{position:absolute;top:-19px;right:10px;padding:2px 8px;border:1px solid #e3b8b3;border-radius:7px;background:#fdf1ef;color:#b3261e;font-size:11.5px;cursor:pointer}
+.order-edit .oe-add{width:100%;height:40px;border:1px dashed #b89466;border-radius:10px;background:transparent;color:#6b1423;font-weight:650;cursor:pointer}
+.order-edit footer{flex-wrap:wrap;justify-content:flex-end;border-top:1px solid #eadfd2}
+.order-edit .oe-total{margin:0 auto 0 0;font-weight:700}
+.order-edit .err{margin:0;order:-1;width:100%}
+.order-edit .err:empty{display:none}
+@media(max-width:620px){.order-edit .oe-info,.order-edit .oe-line{grid-template-columns:repeat(2,minmax(0,1fr))}}
