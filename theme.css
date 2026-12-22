@@ -3151,3 +3151,54 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
   }
   .navdropdown-panel{margin:0}
 }
+
+/* ==========================================================================
+   BANNER CHUNG — ảnh bìa Nest Chill (assets/banner-nestchill.webp) ở đầu mọi màn hình.
+   Banner nằm trong luồng (không định vị tuyệt đối) nên topbar và tiêu đề trang
+   luôn nằm dưới ảnh, không đè lên chữ "Nest Chill".
+   ========================================================================== */
+.top{
+  min-height:0;margin:0;overflow:visible;
+  padding:max(12px,env(safe-area-inset-top,0px)) 0 0;
+}
+.hero-banner{
+  margin:0 0 14px;border-radius:18px;overflow:hidden;
+  background:#f5e8d6;box-shadow:0 14px 30px -22px rgba(74,35,20,.5);
+}
+.hero-banner img{
+  display:block;width:100%;height:clamp(156px,21vw,280px);
+  object-fit:cover;object-position:50% 0;
+}
+@media(max-width:560px){
+  .hero-banner{border-radius:14px;margin-bottom:12px}
+  .hero-banner img{height:clamp(132px,34vw,190px)}
+}
+
+/* ==========================================================================
+   THỐNG KÊ ĐƠN HỦY — thay cho thẻ quảng cáo "Chất lượng / Từ thiên nhiên"
+   trong cột tổng quan bên phải bảng đơn.
+   ========================================================================== */
+#page-orders .orders-cancel{
+  display:flex;flex-direction:column;gap:7px;min-width:0;
+  padding:13px 14px 12px;border:1px solid rgba(176,132,92,.28);border-radius:12px;
+  background:radial-gradient(120px 90px at 92% 0%,rgba(222,185,120,.24),transparent 70%),linear-gradient(160deg,#fffdf9,#fbf1e6);
+  box-shadow:0 5px 18px rgba(80,39,25,.055);color:var(--burgundy-800);
+}
+#page-orders .orders-cancel .cancel-head{display:flex;align-items:center;gap:7px;min-width:0}
+#page-orders .orders-cancel .cancel-ico{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:#f8e2db;color:#a1302f}
+#page-orders .orders-cancel .cancel-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+#page-orders .orders-cancel h2{margin:0;font-family:var(--font);font-size:12.5px;font-weight:600;line-height:1.2;color:#4e3a30;letter-spacing:0}
+#page-orders .orders-cancel .cancel-pct{margin-left:auto;flex:none;padding:1px 7px;border:1px solid rgba(176,132,92,.28);border-radius:99px;background:#f9e4dd;color:#8f2230;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+#page-orders .orders-cancel .cancel-body{display:flex;align-items:baseline;gap:8px}
+#page-orders .orders-cancel .cancel-body b{font-size:27px;font-weight:700;line-height:1;letter-spacing:-.01em;color:#8f2230;font-variant-numeric:tabular-nums}
+#page-orders .orders-cancel .cancel-delta{font-size:10.5px;font-weight:600;font-style:normal}
+#page-orders .orders-cancel .cancel-delta em{font-style:normal;font-weight:600}
+#page-orders .orders-cancel .cancel-delta .up{color:#b3261e}
+#page-orders .orders-cancel .cancel-delta .dn{color:#1f7a43}
+#page-orders .orders-cancel .cancel-track{margin:0}
+#page-orders .orders-cancel .cancel-track i{background:linear-gradient(90deg,#c2554d,#8f2230)}
+#page-orders .orders-cancel .cancel-note{margin:0;font-size:11px;line-height:1.4;color:#6a5145}
+/* Khi cột tổng quan bị thu về 200–226px (bảng còn 2 cột), xếp dọc 2 thẻ cho đủ bề ngang */
+@media(min-width:821px) and (max-width:1120px){
+  #page-orders .orders-overview{display:flex;flex-direction:column}
+}
