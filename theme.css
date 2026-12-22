@@ -2720,3 +2720,69 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-orders .adv-field .seltrigger svg{width:14px;height:14px}
 #page-orders .orders-toolbar .toolbar-control .seltrigger{font-size:12px;padding:0 9px}
 #page-orders .orders-toolbar .toolbar-control .seltrigger span{font-size:12px}
+
+/* ===== Vòng 4: menu thao tác, báo cáo Excel, nút đơn mẫu, thẻ Đã in tem ===== */
+.kpi-ico.blue{background:linear-gradient(145deg,#4a8fd6,#1c5fa8)}
+.spark.blue .sp-line{stroke:#1c5fa8}
+#page-orders .spark.blue .sp-fill{fill:#1c5fa8}
+
+/* Menu 3 chấm */
+#page-orders .order-more-menu{min-width:208px;padding:8px;border:1px solid #eadfd2;border-radius:12px;background:#fffefb;box-shadow:0 16px 38px -14px rgba(58,26,20,.38)}
+#page-orders .order-more-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:#3d3029;white-space:nowrap}
+#page-orders .order-more-menu button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-orders .order-more-menu button:hover{background:#f8eee5}
+#page-orders .order-more-menu button.is-danger{color:#c0242c}
+#page-orders .order-more-menu button.is-danger:hover{background:#fdeceb}
+#page-orders .order-more-menu button:disabled{opacity:.4;cursor:not-allowed}
+/* hàng cuối mở menu lên trên để không bị cắt */
+#page-orders .orders-table tbody tr:nth-last-child(-n+2) .order-more-menu{top:auto;bottom:calc(100% + 5px)}
+
+/* Ẩn Trung tâm in tem */
+#temsec{display:none!important}
+
+/* Báo cáo Excel */
+#reportsec{margin-top:18px;padding:20px 26px;border-radius:16px;background:linear-gradient(90deg,rgba(255,252,247,.96),rgba(252,244,236,.92))}
+#reportsec .report-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#reportsec .report-head h2{margin:0 0 3px;font-family:var(--font);font-size:17px;font-weight:700;color:#2b1a14;letter-spacing:0}
+#reportsec .report-head h2 svg{display:none}
+#reportsec #repInfo{margin:0;font-size:13px;color:#5a4338}
+#reportsec .report-actions{display:flex;align-items:center;gap:12px}
+#reportsec .rep-help{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:#5a4338;cursor:pointer}
+#reportsec .rep-help:hover,#reportsec .rep-help[aria-expanded=true]{background:rgba(176,132,92,.16)}
+#reportsec .rep-help svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#reportsec .rep-select{position:relative}
+#reportsec .rep-trigger{display:flex;align-items:center;gap:12px;min-width:116px;height:42px;padding:0 12px;border:1px solid #cdbba6;border-radius:8px;background:#fffdf9;color:#2b1a14;font-size:14px;font-weight:500;cursor:pointer}
+#reportsec .rep-trigger[aria-expanded=true]{border-color:#2b1a14;box-shadow:0 0 0 1px #2b1a14 inset}
+#reportsec .rep-trigger span{flex:1;text-align:center}
+#reportsec .rep-trigger svg{width:18px;height:18px;flex:none;fill:none;stroke:#7a1626;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#reportsec .rep-trigger .rt-chev{stroke:#7a1626}
+#reportsec .rep-trigger[aria-expanded=false] .rt-chev{transform:rotate(180deg)}
+#reportsec .rep-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:40;width:112px;padding:5px;border:1px solid #d8c8b6;border-radius:9px;background:#fffefb;box-shadow:0 14px 30px -12px rgba(58,26,20,.35)}
+#reportsec .rep-menu[hidden]{display:none}
+#reportsec .rep-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;height:36px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#3d3029;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+#reportsec .rep-menu button:hover{background:#f8eee5}
+#reportsec .rep-menu button.is-on{background:#f1ddd6;color:#2b1a14;font-weight:700}
+#reportsec .rep-menu button svg{width:17px;height:17px;fill:none;stroke:#7a1626;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#reportsec .rep-download{height:42px;padding:0 22px;border:0;border-radius:10px;background:#9b0f2e;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 8px 18px -10px rgba(120,10,35,.7)}
+#reportsec .rep-download:disabled{opacity:.5}
+#reportsec .rep-foot{display:flex;justify-content:flex-end;margin-top:10px}
+#reportsec .rep-foot:empty{display:none}
+#reportsec #repHint{margin:12px 0 0;font-size:12.5px;line-height:1.55;color:#6a5348}
+#reportsec #repRange{margin-top:14px}
+
+/* Nút đơn mẫu ở rìa phải phân trang */
+#page-orders .pagination .page-extra{justify-self:end;display:flex}
+#page-orders .sample-btn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px dashed #b89466;border-radius:8px;background:#fff7eb;color:#7a1626;font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer}
+#page-orders .sample-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page-orders .sample-btn:hover{background:#f9ead7}
+#page-orders .sample-btn.is-clear{border-style:solid;border-color:#e3b8b3;background:#fdf1ef;color:#b3261e}
+@media(max-width:700px){#reportsec .report-actions{width:100%;flex-wrap:wrap}}
+#page-orders .orders-primary{overflow:visible}
+#page-orders .orders-table thead th:first-child{border-top-left-radius:11px}
+#page-orders .orders-table thead th:last-child{border-top-right-radius:11px}
+#page-orders .order-more-menu{width:auto;min-width:216px}
+#page-orders .orders-table tbody tr:nth-child(-n+3) .order-more-menu{top:calc(100% + 6px);bottom:auto}
+#page-orders .orders-table tbody tr:nth-last-child(-n+1) .order-more-menu{top:auto;bottom:calc(100% + 6px)}
+#page-orders .orders-table td.col-actions:has(.order-more-menu:not([hidden])){position:relative;z-index:80}
+#page-orders .order-more-wrap:has(.order-more-menu:not([hidden])){position:relative;z-index:90}
+#page-orders .order-more-menu{z-index:95;overflow:visible}
