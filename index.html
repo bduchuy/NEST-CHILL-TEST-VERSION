@@ -1162,14 +1162,11 @@ function renderOrdersOverview(gs){
   var trend=lastDays(view.date,7).map(dayAgg);
   var prevD=trend[5],curD=trend[6];
   var doneOf=function(d){return groupsOf(d).filter(function(g){return g.status==='Đã giao'}).length};
-  var maxCups=Math.max.apply(null,trend.map(function(a){return a.cups}).concat([1]));
+  var doneTrend=trend.map(function(a){return doneOf(a.date)});
   $('ordersOverview').innerHTML=
-    '<div class="overview-revenue"><span>Doanh thu</span><div class="ov-line"><b>'+money(revenue)+'</b>'+delta(curD.rev,prevD.rev)+'</div>'+spark(trend.map(function(a){return a.rev}),'gold')+'</div>'+
-    '<div class="overview-metric"><div><span>Số đơn hoàn thành</span><b>'+done+'</b></div>'+(delta(done,doneOf(addDays(view.date,-1)))||'<strong>'+pct+'%</strong>')+'</div>'+
-    '<div class="overview-track"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="overview-metric"><div><span>Số ly bán ra</span><b>'+cups+'</b></div>'+(delta(curD.cups,prevD.cups)||'<strong>'+cups+' ly</strong>')+'</div>'+
-    '<div class="overview-track gold"><i style="width:'+Math.round(cups/maxCups*100)+'%"></i></div>'+
-    '<div class="overview-wait"><span>Đơn đang chờ xử lý</span><b>'+waiting+'</b></div>';
+    '<div class="overview-stat overview-stat-revenue"><div class="overview-stat-head"><span>Doanh thu</span><b>'+money(revenue)+'</b></div>'+spark(trend.map(function(a){return a.rev}),'gold')+'<small>'+delta(curD.rev,prevD.rev)+'</small></div>'+
+    '<div class="overview-stat overview-stat-done"><div class="overview-stat-head"><span>Số đơn hoàn thành</span><b>'+done+'</b></div>'+spark(doneTrend,'burg')+'<small>'+(delta(done,doneOf(addDays(view.date,-1)))||pct+'%')+'</small></div>'+
+    '<div class="overview-stat overview-stat-cups"><div class="overview-stat-head"><span>Số ly bán ra</span><b>'+cups+'</b></div>'+spark(trend.map(function(a){return a.cups}),'gold')+'<small>'+(delta(curD.cups,prevD.cups)||cups+' ly')+'</small></div>';
   var cancelPct=total?Math.round(cancelled/total*100):0;
   var prevCancel=groupsOf(addDays(view.date,-1)).filter(function(g){return g.status==='Hủy'}).length;
   $('ordersCancelCount').textContent=cancelled;
