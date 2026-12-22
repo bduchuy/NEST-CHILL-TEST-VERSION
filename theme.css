@@ -3414,3 +3414,6 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 .dt-layer .tp-item{flex:none;height:32px;padding:0;border:0;border-radius:10px;background:transparent;color:#3a2a24;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
 .dt-layer .tp-item:hover{background:#f6ebe0}
 .dt-layer .tp-item.is-selected{background:#6b1423;color:#fff}
+
+/* Điện thoại/màn hình hẹp: bảng đơn cuộn ngang thay vì bị cắt mất cột */
+@media(max-width:900px){#page-orders .orders-table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}}

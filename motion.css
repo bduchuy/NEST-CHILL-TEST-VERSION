@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Chuyển động toàn trang. Nạp sau cùng. Chỉ chạy trên màn hình và khi máy không bật giảm chuyển động.
+   Dùng animation-fill-mode: backwards để không giữ lại transform (tránh lệch menu, lịch nổi).
+   ========================================================================== */
+@media screen and (prefers-reduced-motion:no-preference){
+  :root{--m-out:cubic-bezier(.22,.9,.3,1);--m-spring:cubic-bezier(.34,1.5,.6,1)}
+  @keyframes mUp{from{opacity:0;transform:translateY(18px)}}
+  @keyframes mFade{from{opacity:0}}
+  @keyframes mPop{from{opacity:0;transform:scale(.86)}}
+  @keyframes mLeft{from{opacity:0;transform:translateX(-16px)}}
+  @keyframes mRight{from{opacity:0;transform:translateX(22px)}}
+  @keyframes mGrowY{from{transform:scaleY(0)}}
+  @keyframes mGrowX{from{transform:scaleX(0)}}
+  @keyframes mDraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+  @keyframes mDonut{from{stroke-dasharray:0 100}}
+  @keyframes mUnroll{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-40px -40px -40px -40px)}}
+  @keyframes mPrintOut{from{opacity:0;transform:translateY(-22px);clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes mPulse{0%{box-shadow:0 0 0 0 rgba(176,28,52,.42)}70%,100%{box-shadow:0 0 0 8px rgba(176,28,52,0)}}
+  @keyframes mBlink{50%{opacity:.35;transform:scale(.7)}}
+  @keyframes mShine{from{transform:translateX(-130%) skewX(-20deg)}to{transform:translateX(330%) skewX(-20deg)}}
+  @keyframes mWiggle{30%{transform:rotate(-12deg) scale(1.14)}65%{transform:rotate(8deg) scale(1.08)}}
+  @keyframes mBanner{from{opacity:0;transform:scale(1.07)}}
+  @keyframes mTimer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+  /* ---- Chuyển trang cho đủ 5 trang ---- */
+  #page-print.enter-fwd,#page-export.enter-fwd{animation:pageInFwd .34s var(--m-out) backwards}
+  #page-print.enter-back,#page-export.enter-back{animation:pageInBack .34s var(--m-out) backwards}
+  .motion .hero-banner-photo{animation:mBanner 1.1s var(--m-out) backwards}
+
+  /* ---- Thẻ thống kê và các khối: hiện lần lượt ---- */
+  .m-enter :is(.kpis>.kpi,.pc-stats>.pc-stat){animation:mUp .5s var(--m-out) backwards}
+  .m-enter :is(.kpis>.kpi,.pc-stats>.pc-stat):nth-child(2){animation-delay:.06s}
+  .m-enter :is(.kpis>.kpi,.pc-stats>.pc-stat):nth-child(3){animation-delay:.12s}
+  .m-enter :is(.kpis>.kpi,.pc-stats>.pc-stat):nth-child(4){animation-delay:.18s}
+  .m-enter :is(.kpis>.kpi):nth-child(n+5){animation-delay:.24s}
+  .m-enter :is(.kpi-ico,.pc-stat-ico){animation:mPop .55s var(--m-spring) .2s backwards}
+  .m-enter :is(.orders-head-actions,.orders-toolbar,.menu-toolbar,.dash-intro,.ex-bar){animation:mUp .45s var(--m-out) .08s backwards}
+  .m-enter :is(.orders-content,.menu-admin-grid>.card,.dash-grid>.card,.pc-main>.pc-card,.ex-desk):not(.m-reveal){animation:mUp .55s var(--m-out) .14s backwards}
+  .m-enter :is(.dash-grid>.card:nth-child(2),.menu-admin-grid>.card:nth-child(2),.pc-main>.pc-card:nth-child(2)){animation-delay:.22s}
+  .m-enter .pc-detail{animation:mRight .5s var(--m-out) .18s backwards}
+
+  /* ---- Dòng trong bảng, thẻ món, danh sách ---- */
+  :is(.m-enter,.m-rows) :is(.orders-table,.pc-table,.data-table) tbody tr{animation:mLeft .4s var(--m-out) backwards}
+  :is(.m-enter,.m-rows) .menu-cards>*{animation:mUp .45s var(--m-out) backwards}
+  :is(.m-enter,.m-rows) :is(.top-row,.donut-key li,.bar-row){animation:mLeft .45s var(--m-out) backwards}
+  :is(.m-enter,.m-rows) :is(.orders-table,.pc-table,.data-table) tbody tr:nth-child(2),:is(.m-enter,.m-rows) :is(.menu-cards>*,.top-row,.donut-key li,.bar-row):nth-child(2){animation-delay:.05s}
+  :is(.m-enter,.m-rows) :is(.orders-table,.pc-table,.data-table) tbody tr:nth-child(3),:is(.m-enter,.m-rows) :is(.menu-cards>*,.top-row,.donut-key li,.bar-row):nth-child(3){animation-delay:.1s}
+  :is(.m-enter,.m-rows) :is(.orders-table,.pc-table,.data-table) tbody tr:nth-child(4),:is(.m-enter,.m-rows) :is(.menu-cards>*,.top-row,.bar-row):nth-child(4){animation-delay:.15s}
+  :is(.m-enter,.m-rows) :is(.orders-table,.pc-table,.data-table) tbody tr:nth-child(5),:is(.m-enter,.m-rows) :is(.menu-cards>*,.top-row):nth-child(5){animation-delay:.2s}
+  :is(.m-enter,.m-rows) :is(.orders-table,.pc-table,.data-table) tbody tr:nth-child(n+6),:is(.m-enter,.m-rows) .menu-cards>*:nth-child(n+6){animation-delay:.25s}
+  :is(.m-enter,.m-rows) .menu-admin-group>h3{animation:mLeft .5s var(--m-out) backwards}
+  .m-rows .ex-paper,.m-enter .ex-paper{animation:mUp .5s var(--m-out) .1s backwards}
+
+  /* ---- In tem: chi tiết trượt vào, tem "chạy ra khỏi máy in" ---- */
+  .m-rows .pc-order>*{animation:mRight .38s var(--m-out) backwards}
+  .m-rows .pc-labels>*,.m-enter .pc-labels>*{animation:mPrintOut .55s var(--m-out) backwards}
+  .m-rows .pc-labels>*:nth-child(2){animation-delay:.1s}
+  .m-rows .pc-labels>*:nth-child(3){animation-delay:.2s}
+  .m-rows .pc-labels>*:nth-child(n+4){animation-delay:.3s}
+
+  /* ---- Biểu đồ: cột mọc lên, đường tự vẽ, vòng tròn quét ---- */
+  :is(.m-enter,.m-rows,.m-shown) svg :is(rect.bar,rect.b-ord,rect.b-cup){transform-box:fill-box;transform-origin:50% 100%;animation:mGrowY .8s var(--m-out) .2s backwards}
+  :is(.m-enter,.m-rows,.m-shown) path:is(.line,.sp-line,.a-line){animation:mDraw 1.2s var(--m-out) .2s backwards}
+  :is(.m-enter,.m-rows,.m-shown) :is(circle.dot,path.sp-fill,path.a-fill){animation:mFade .6s ease .9s backwards}
+  :is(.m-enter,.m-shown) .donut circle{animation:mDonut 1.1s var(--m-out) .2s backwards}
+  :is(.m-enter,.m-shown) .bar-track>*,:is(.m-enter,.m-shown) .top-bar>i{transform-origin:0 50%;animation:mGrowX .9s var(--m-out) .25s backwards}
+
+  /* ---- Hiện dần khi cuộn tới ---- */
+  .m-reveal{opacity:0}
+  .m-reveal.m-shown{opacity:1;animation:mUp .6s var(--m-out) backwards}
+
+  /* ---- Menu, lịch, hộp chọn bung ra (không dùng transform vì vị trí được đo bằng code) ---- */
+  .order-more-menu:not([hidden]),.date-pop:not([hidden]),.rep-select .rep-menu:not([hidden]),.advanced-filter[open] .advanced-panel,.pc-history[open]>ul{animation:mUnroll .24s var(--m-out) backwards}
+  .dt-layer .tp-item,.dp-day{transition:background-color .15s,color .15s,border-color .15s,scale .15s var(--m-spring)}
+  .dp-day:active,.tp-item:active{scale:.88}
+
+  /* ---- Nút: nhấc nhẹ khi rê, ánh sáng lướt qua nút chính, lún khi bấm ---- */
+  :is(.btn,.pc-btn,.pc-now,.pc-tool,.icon-action,.mi-edit,.rep-trigger,.dt-trigger,.date-trigger){transition:transform .18s var(--m-out),box-shadow .18s var(--m-out),background-color .18s,border-color .18s,color .18s,filter .18s}
+  :is(.btn.primary,.pc-btn.primary,.pc-now){position:relative;overflow:hidden}
+  :is(.btn.primary,.pc-btn.primary,.pc-now)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,231,188,.42),transparent);transform:translateX(-130%) skewX(-20deg);pointer-events:none}
+  :is(.icon-action,.mi-edit,.pc-btn,.pc-now,.pc-tool):not(:disabled):active{transform:scale(.93)}
+
+  /* ---- Lựa chọn, ô nhập, dòng bảng ---- */
+  :is(.orders-table,.pc-table,.data-table) tbody td{transition:background-color .2s}
+  input:not([type=checkbox]):not([type=radio]),textarea,.seltrigger{transition:border-color .2s,box-shadow .2s,background-color .2s}
+  input[type=checkbox]:checked{animation:mPop .3s var(--m-spring)}
+  :is(.chip,.seg-tabs button,.ex-kinds button){transition:background-color .2s,color .2s,border-color .2s,transform .18s var(--m-out),box-shadow .2s}
+  :is(.chip[aria-pressed="true"],.seg-tabs button[aria-pressed="true"]){animation:mPop .3s var(--m-spring)}
+
+  /* ---- Thanh điều hướng ---- */
+  .navdropdown-panel button{transition:background-color .22s,color .22s,transform .2s var(--m-out),box-shadow .22s}
+  .navdropdown-panel button .ico{display:inline-grid;place-items:center}
+  .navdropdown-panel button[aria-current="page"] .ico{animation:mWiggle .6s var(--m-spring)}
+
+  /* ---- Nhắc việc còn chờ: nút in đơn chưa in phát nhịp ---- */
+  .icon-action.print-action.is-pending:not(:disabled){animation:mPulse 2.2s ease-out infinite}
+
+  .pc-status.wait::before{animation:mBlink 1.4s ease-in-out infinite}
+
+  /* ---- Thông báo có vạch đếm thời gian ---- */
+  .toast:not([hidden])::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:3px;background:#d9b176;transform-origin:0 50%;animation:mTimer 2.6s linear forwards}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (hover:hover){
+  :is(.kpi,.pc-stat,#page-dashboard .card){transition:translate .25s var(--m-out),box-shadow .25s var(--m-out),border-color .2s}
+  :is(.kpi,.pc-stat):hover{translate:0 -4px;box-shadow:0 14px 26px -14px rgba(88,30,24,.35)}
+  :is(.kpi,.pc-stat):hover :is(.kpi-ico,.pc-stat-ico){animation:mWiggle .6s var(--m-spring)}
+  #page-dashboard .card:hover{box-shadow:0 16px 32px -18px rgba(88,30,24,.3)}
+  #page-menu .menu-cards>*{transition:translate .25s var(--m-out),box-shadow .25s var(--m-out),border-color .2s}
+  #page-menu .menu-cards>*:hover{translate:0 -5px;box-shadow:0 18px 30px -18px rgba(88,30,24,.4)}
+  #page-menu .menu-cards>* :is(img,.mi-ico svg){transition:scale .45s var(--m-out)}
+  #page-menu .menu-cards>*:hover :is(img,.mi-ico svg){scale:1.07}
+  :is(.btn,.pc-btn,.pc-now,.rep-trigger):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 16px -9px rgba(88,20,34,.45)}
+  :is(.icon-action,.mi-edit,.pc-tool):not(:disabled):hover{transform:translateY(-2px) scale(1.06)}
+  :is(.btn.primary,.pc-btn.primary,.pc-now):not(:disabled):hover::after{animation:mShine .8s var(--m-out)}
+  .navdropdown-panel button:not([aria-current="page"]):hover .ico{animation:mWiggle .55s var(--m-spring)}
+  :is(.chip,.ex-kinds button):hover{transform:translateY(-1px)}
+}

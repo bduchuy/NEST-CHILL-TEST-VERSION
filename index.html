@@ -2325,7 +2325,7 @@ function playPageEnter(page,prev){
     el.classList.remove('enter-fwd','enter-back');
     void el.offsetWidth;
     el.classList.add(dir);
-    el.addEventListener('animationend',function done(){el.classList.remove('enter-fwd','enter-back');el.removeEventListener('animationend',done)});
+    el.addEventListener('animationend',function done(e){if(e.target!==el)return;el.classList.remove('enter-fwd','enter-back');el.removeEventListener('animationend',done)});
   });
   if(window.scrollY>140)window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -3057,9 +3057,11 @@ setSync();renderForm();render();initData();
 })();
 </script>
 <script src="datetime.js"></script>
+<script src="motion.js"></script>
 
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="print-center.css">
+<link rel="stylesheet" href="motion.css">
 <script>
 /* Giao diện: thanh trên cùng */
 (function(){
