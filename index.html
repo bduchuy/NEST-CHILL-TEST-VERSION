@@ -627,10 +627,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   <section class="page-panel" id="page-print" hidden aria-label="Trung tâm in tem">
     <header class="pc-banner">
       <h1 class="sr">NEST-CHILL, Tinh hoa Yến Sào Việt</h1>
-      <div class="pc-user">
-        <span class="pc-online" id="pcOnline"><i></i><span>Online</span></span>
-        <span class="pc-admin"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.6-4.6 4-7 8.5-7s7.9 2.4 8.5 7z"/></svg></i>Admin</span>
-      </div>
     </header>
 
     <div class="pc-title">
@@ -902,6 +898,12 @@ var menuItem=function(n){return MENU.filter(function(m){return m.n===n})[0]};
 var menuDisplayName=function(item){return item?item.n+(item.label?' - '+item.label:''):''};
 var priceOf=function(l){var m=menuItem(l.item),unit=Number.isFinite(Number(l.unitPrice))?Number(l.unitPrice):(m&&m.p[l.size]||0);return unit*(l.qty||1)};
 var appColor=function(n){var a=APPS.filter(function(x){return x.n===n})[0];return a?a.c:'var(--other)'};
+/* Logo Food App trên nền vuông bo góc; app không có logo dùng ô chữ viết tắt */
+var APP_LOGOS={GrabFood:'grabfood',ShopeeFood:'shopeefood',beFood:'befood','Xanh SM':'xanhsm'};
+function appIcon(name){
+  var k=APP_LOGOS[name];
+  return k?'<span class="app-ico '+k+'" aria-hidden="true"><img src="assets/apps/'+k+'.svg" alt=""></span>':'<span class="app-ico other" aria-hidden="true">•</span>';
+}
 var statusMeta=function(k){return STATUS.filter(function(s){return s.k===k})[0]||STATUS[0]};
 var toastTimer;
 function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.hidden=true},2600)}
@@ -1237,7 +1239,7 @@ function renderList(gs){
     var statusText=g.status==='Mới'?'Chưa in':g.status==='Hủy'?'Đã hủy':g.status;
     return '<tr class="order order-row'+(sel.has(g.key)?' is-selected':'')+(g.status==='Hủy'?' is-cancelled':'')+'" data-key="'+esc(g.key)+'">'+
       '<td class="col-check"><input type="checkbox" data-delete-select '+(deleteSel.has(g.key)?'checked ':'')+'aria-label="Chọn đơn #'+g.stt+' '+esc(g.code)+' để xóa"></td>'+
-      '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" data-app="'+esc(g.app)+'" style="--app-color:'+appColor(g.app)+'"><i aria-hidden="true">'+(g.app==='GrabFood'?'GA':g.app==='ShopeeFood'?'SF':g.app==='beFood'?'be':'XS')+'</i>'+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
+      '<td class="order-identity"><b>#'+esc(g.code)+'</b><span class="order-app" data-app="'+esc(g.app)+'" style="--app-color:'+appColor(g.app)+'">'+appIcon(g.app)+esc(g.app)+'</span>'+(g.mixed?'<small class="pill warn">Trùng mã khác app</small>':'')+'</td>'+
       '<td class="order-items">'+ls+'</td>'+
       '<td class="col-qty"><span class="qty-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/></svg>'+ (g.qty||0)+'</span></td>'+
       '<td class="col-total"><b>'+money(g.total)+'</b></td>'+
@@ -2536,7 +2538,7 @@ function renderDashboard(){
   var recent=groups.slice().sort(function(a,b){return (b.time||'').localeCompare(a.time||'')}).slice(0,5);
   $('dashRecent').innerHTML=recent.length?'<table class="data-table"><thead><tr><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th class="num">Số ly</th><th class="num">Tổng tiền</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'+recent.map(function(g){
     var sm=statusMeta(g.status),first=g.lines[0],more=g.lines.length>1?' <small class="hint">+'+(g.lines.length-1)+' món</small>':'',p=date.split('-');
-    return '<tr><td><b>'+esc(g.code)+'</b></td><td><span class="app-dot" style="color:'+appColor(g.app)+'"><span style="color:var(--ink)">'+esc(g.app)+'</span></span></td><td>'+esc(first.item)+more+'</td><td class="num">'+g.qty+'</td><td class="num">'+money(g.total)+'</td><td>'+esc(g.time)+' · '+p[2]+'/'+p[1]+'</td><td><span class="pill '+sm.c+'">'+sm.lab+'</span></td><td><button class="btn small" type="button" data-recent="'+esc(g.key)+'">'+(g.status==='Mới'?'In tem':'Xem')+'</button></td></tr>';
+    return '<tr><td><b>'+esc(g.code)+'</b></td><td><span class="app-name">'+appIcon(g.app)+esc(g.app)+'</span></td><td>'+esc(first.item)+more+'</td><td class="num">'+g.qty+'</td><td class="num">'+money(g.total)+'</td><td>'+esc(g.time)+' · '+p[2]+'/'+p[1]+'</td><td><span class="pill '+sm.c+'">'+sm.lab+'</span></td><td><button class="btn small" type="button" data-recent="'+esc(g.key)+'">'+(g.status==='Mới'?'In tem':'Xem')+'</button></td></tr>';
   }).join('')+'</tbody></table>':'<div class="empty-mini">Chưa có đơn hàng trong ngày này.</div>';
   barRows('dashStatus',STATUS.map(function(status){return {label:status.lab,value:groups.filter(function(g){return g.status===status.k}).length}}),function(value){return value+' đơn'});
   Array.prototype.forEach.call(document.querySelectorAll('#revRange [data-days]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.days===revRange))});
@@ -2568,7 +2570,6 @@ $('dashDate').addEventListener('change',renderDashboard);
 
 /* ---------- Trung tâm in tem ---------- */
 var pcSel=new Set(),pcPage=1,pcFocus='',PC_PER_PAGE=5;
-var PC_SRC={GrabFood:['#5cb860','Grab'],ShopeeFood:['#ee4d2d','S'],beFood:['#ffcd00','be'],'Xanh SM':['#0a9b8a','XS']};
 function pcOrders(){
   return groupsOf(view.date).sort(function(a,b){return String(b.time||'').localeCompare(String(a.time||''))||b.stt-a.stt});
 }
@@ -2625,13 +2626,13 @@ function renderPrintCenter(){
   var pages=Math.max(1,Math.ceil(gs.length/PC_PER_PAGE));pcPage=Math.min(pcPage,pages);
   var rows=gs.slice((pcPage-1)*PC_PER_PAGE,pcPage*PC_PER_PAGE);
   $('pcRows').innerHTML=rows.length?rows.map(function(g){
-    var src=PC_SRC[g.app]||['#6b5a50','•'],live=g.lines.filter(function(l){return l.status!=='Hủy'}),list=live.length?live:g.lines;
+    var live=g.lines.filter(function(l){return l.status!=='Hủy'}),list=live.length?live:g.lines;
     var names=list.map(function(l){return l.item+' ('+l.size+') x'+(l.qty||1)}).join(', ');
     var st=g.status==='Mới'?['wait','Chờ in']:g.status==='Đã in'?['ok','Đã in']:g.status==='Đã giao'?['sent','Đã giao']:['off','Đã hủy'];
     return '<tr data-key="'+esc(g.key)+'"'+(g.key===pcFocus?' class="is-focus"':'')+'>'+
       '<td><input type="checkbox" data-pc-check '+(pcSel.has(g.key)?'checked ':'')+(g.qty?'':'disabled ')+'aria-label="Chọn đơn '+esc(g.code)+'"></td>'+
       '<td class="pc-code">#'+esc(g.code)+'</td>'+
-      '<td><span class="pc-src"><i style="background:'+src[0]+'" aria-hidden="true">'+src[1]+'</i>'+esc(g.app)+'</span></td>'+
+      '<td><span class="pc-src">'+appIcon(g.app)+esc(g.app)+'</span></td>'+
       '<td class="pc-item" title="'+esc(names)+'"><span>'+esc(list[0].item)+'</span>'+(list.length>1?'<em>+'+(list.length-1)+' món</em>':'')+'</td>'+
       '<td>'+g.qty+'</td>'+
       '<td><span class="pc-status '+st[0]+'">'+st[1]+'</span></td>'+
@@ -2693,8 +2694,6 @@ $('page-print').addEventListener('change',function(e){
   else if(t.id==='pcPerCup'||t.id==='pcCopies'){pcCfg[t.id==='pcPerCup'?'perCup':'copies']=Math.max(1,Math.min(10,parseInt(t.value,10)||1));pcSaveCfg();return}
   renderPrintCenter();
 });
-function pcOnlineState(){var on=navigator.onLine,el=$('pcOnline');el.classList.toggle('off',!on);el.lastChild.textContent=on?'Online':'Offline'}
-addEventListener('online',pcOnlineState);addEventListener('offline',pcOnlineState);pcOnlineState();
 
 /* ---------- Khởi động ---------- */
 setSync();renderForm();render();initData();
