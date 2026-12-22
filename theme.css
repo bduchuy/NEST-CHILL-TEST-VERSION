@@ -3260,3 +3260,30 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 @media(min-width:821px) and (max-width:1120px){
   #page-orders .orders-overview{display:flex;flex-direction:column}
 }
+
+/* Orders overview: compact line-chart metrics; never stretch to match order-list height */
+#page-orders .orders-overview{align-self:start;min-height:0}
+#page-orders .overview-card{flex:0 0 auto;display:block;min-height:0}
+#page-orders .overview-card>#ordersOverview{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-height:0;flex:initial;justify-content:initial}
+#page-orders .overview-stat{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;padding:8px 0 10px;border-bottom:1px solid rgba(176,132,92,.18)}
+#page-orders .overview-stat:last-child{border-bottom:0;padding-bottom:0}
+#page-orders .overview-stat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-width:0}
+#page-orders .overview-stat-head span{font-size:12px;color:#5a4338;line-height:1.25}
+#page-orders .overview-stat-head b{font-size:clamp(17px,1.35vw,21px);font-weight:750;color:#2b1a14;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+#page-orders .overview-stat .spark{display:block;position:static;width:100%;height:38px;min-width:0;overflow:visible}
+#page-orders .overview-stat .spark .sp-fill{opacity:.12}
+#page-orders .overview-stat small{min-height:13px;font-size:10px;line-height:1.2;color:#1f7a43;font-weight:600}
+#page-orders .overview-stat-done .spark .sp-line{stroke:#7a1626}
+#page-orders .overview-stat-cups .spark .sp-line{stroke:#c9a063}
+@media(min-width:1101px){
+ #page-orders .overview-card{flex:0 0 auto}
+ #page-orders .overview-card>#ordersOverview{flex:initial;justify-content:initial;gap:16px}
+}
+@media(max-width:700px){
+ #page-orders .overview-card{padding:13px 12px}
+ #page-orders .overview-card>#ordersOverview{gap:10px}
+ #page-orders .overview-stat{padding:7px 0 8px}
+ #page-orders .overview-stat .spark{height:32px}
+ #page-orders .overview-stat-head span{font-size:11px}
+ #page-orders .overview-stat-head b{font-size:17px}
+}
