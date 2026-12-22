@@ -435,7 +435,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     </figure>
     <div class="topbar">
       <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><span id="todayTxt"></span></button>
-      <label class="pill-field search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="topSearch" placeholder="Tìm kiếm mã đơn, món, ứng dụng..." aria-label="Tìm nhanh mã đơn hoặc món" autocomplete="off"></label>
       <div class="top-right">
         
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="syncTxt">Đang kết nối…</span></span>
@@ -605,7 +604,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
         <section class="pc-card pc-orders" aria-labelledby="pcListTitle">
           <div class="pc-list-head"><h3 id="pcListTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1" stroke="currentColor" stroke-width="3" fill="none"/></svg>Danh sách đơn</h3><div class="pc-list-controls"><label class="pc-toolbar-control"><select id="pcFilter" aria-label="Lọc đơn theo trạng thái"><option value="all">Tất cả đơn</option><option value="unprinted">Chưa in</option><option value="printed">Đã in</option></select></label><label class="pc-toolbar-control"><select id="pcSort" aria-label="Sắp xếp danh sách đơn"><option value="newest">Mới nhất</option><option value="oldest">Cũ nhất</option></select></label></div></div>
           <div class="pc-table-wrap"><table class="pc-table">
-            <thead><tr><th><input type="checkbox" id="pcAll" aria-label="Chọn tất cả đơn trên trang"></th><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th>Số lượng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <thead><tr><th><input type="checkbox" id="pcAll" aria-label="Chọn tất cả đơn trên trang"></th><th>Mã đơn</th><th>Nguồn đơn</th><th>Món</th><th>Số lượng</th><th>Trạng thái</th></tr></thead>
             <tbody id="pcRows"></tbody>
           </table></div>
           <div class="pc-foot"><span class="pc-count" id="pcCount" aria-live="polite"></span><nav class="pc-pages" id="pcPages" aria-label="Phân trang"></nav></div>
@@ -613,18 +612,26 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       </div>
 
       <section class="pc-card pc-preview" id="pcPreview" aria-labelledby="pcPrevTitle">
-        <div class="pc-preview-head">
-          <h3 id="pcPrevTitle"><svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M12 5c6 0 10 5 11 7-1 2-5 7-11 7S2 14 1 12c1-2 5-7 11-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.200a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z"/></svg>Xem trước tem</h3>
+        <div class="pc-sel-head">
+          <div><h3 id="pcPrevTitle">Tem đã chọn</h3><p id="pcSelInfo" aria-live="polite"></p></div>
+          <div class="pc-sel-actions">
+            <button type="button" class="pc-tool is-plain" id="pcHelpBtn" aria-expanded="false" aria-controls="pcHelp" title="Hướng dẫn in" aria-label="Hướng dẫn in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 17h.01"/></svg></button>
+            <button type="button" class="pc-tool is-plain is-text" id="pcSelPage">Chọn trang</button>
+            <button type="button" class="pc-tool is-plain" id="pcClear" title="Bỏ chọn" aria-label="Bỏ chọn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <button type="button" class="pc-now" id="pcPrintNow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>IN TEM</button>
+            <button type="button" class="pc-tool" id="pcDownload" title="Tải file in tem" aria-label="Tải file in tem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6m-3-3 3 3 3-3"/></svg></button>
+            <button type="button" class="pc-tool" id="pcMark" title="Đánh dấu đã in" aria-label="Đánh dấu đã in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3"/><path d="M6 14h7v7H6zM15 19l2 2 4-4"/></svg></button>
+          </div>
         </div>
-        <div class="pc-preview-tools">
-          <select id="pcOrderPick" aria-label="Chọn đơn để xem trước tem"></select>
-          <button type="button" class="pc-now" id="pcPrintNow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>In ngay</button>
+        <p class="pc-help" id="pcHelp" hidden>Bấm vào một dòng trong Danh sách đơn để xem đơn đó, hoặc tích nhiều ô để in cùng lúc. Trong hộp thoại in, chọn đúng khổ giấy và lề 0. Nút tải file dùng khi không mở được hộp thoại in.</p>
+        <div class="pc-queue">
+          <div><b>Hàng chờ in</b><p id="pcQueue"></p></div>
+          <button type="button" id="pcSelAll">Chọn tất cả đơn chưa in</button>
         </div>
-        <div class="pc-sheet">
-          <div class="pc-labels" id="pcLabels"></div>
-          <svg class="pc-sheet-art" viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C90 60 170 140 260 100S400 50 460 80V150H0Z" fill="#f1dcc0" opacity=".55"/><g fill="none" stroke="#d9b77d" stroke-width="1" opacity=".55"><path d="M0 130C100 70 180 150 270 105S400 55 460 70"/><path d="M0 142C110 90 190 160 290 118S410 72 460 88"/></g></svg>
-          <svg class="pc-sheet-bird" viewBox="0 0 120 70" aria-hidden="true"><use href="#bird"/></svg>
-        </div>
+        <div class="pc-order" id="pcOrder" hidden></div>
+        <div class="pc-labels" id="pcLabels" hidden></div>
+        <details class="pc-history" id="pcHistory"><summary>Lịch sử in tem</summary><ul id="pcLog"></ul></details>
+        <p class="pc-note">Lưu ý: lịch sử ghi nhận thời điểm ứng dụng gọi hộp thoại in; trình duyệt không xác nhận máy in vật lý đã in thành công.</p>
       </section>
     </div>
   </section>
@@ -1984,7 +1991,7 @@ function printTems(tems,afterPrint){
     d.open();d.write(printFile(tems));d.close();
     win.addEventListener('afterprint',function(){cleanup();if(afterPrint)afterPrint()},{once:true});
     Promise.all(Array.prototype.map.call(d.images,function(img){return img.decode?img.decode().catch(function(){}):null})).then(function(){
-      setTimeout(function(){try{win.focus();win.print()}catch(err){fail()}},300);
+      setTimeout(function(){try{win.focus();win.print();pcLogAdd(tems)}catch(err){fail()}},300);
     });
   }catch(err){fail()}
 }
@@ -2700,19 +2707,56 @@ function pcLabelHTML(t){
 function pcStat(tone,icon,label,val,unit){
   return '<div class="pc-stat"><span class="pc-stat-ico '+tone+'"><svg viewBox="0 0 48 48" aria-hidden="true">'+icon+'</svg></span><div><span>'+label+'</span><p><b>'+val+'</b>'+(unit?' <small>'+unit+'</small>':'')+'</p></div></div>';
 }
-function pcRenderPreview(gs){
-  var pickable=gs.filter(function(g){return pcSel.has(g.key)&&g.qty});
-  var focus=gs.filter(function(g){return g.key===pcFocus&&g.qty})[0]||pickable[0]||gs.filter(function(g){return g.qty})[0];
-  if(focus&&pickable.indexOf(focus)<0)pickable.unshift(focus);
+var pcShown=[],PC_LOG_KEY='nestchill_print_log_v1';
+function pcLogRead(){try{var a=JSON.parse(localStorage.getItem(PC_LOG_KEY));return Array.isArray(a)?a:[]}catch(e){return []}}
+function pcLogAdd(tems){
+  var codes=[];tems.forEach(function(t){if(codes.indexOf(t.code)<0)codes.push(t.code)});
+  var log=pcLogRead();log.unshift({at:Date.now(),codes:codes,n:tems.length});
+  try{localStorage.setItem(PC_LOG_KEY,JSON.stringify(log.slice(0,50)))}catch(e){}
+  pcRenderLog();
+}
+function pcRenderLog(){
+  var two=function(n){return (n<10?'0':'')+n};
+  $('pcLog').innerHTML=pcLogRead().map(function(r){
+    var d=new Date(r.at),codes=r.codes||[];
+    return '<li><span>'+two(d.getHours())+':'+two(d.getMinutes())+' '+two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()+'</span><span>'+esc(codes.slice(0,5).map(function(c){return '#'+c}).join(', ')+(codes.length>5?' +'+(codes.length-5)+' đơn':''))+'</span><b>'+(+r.n||0)+' tem</b></li>';
+  }).join('')||'<li>Chưa có lần in nào.</li>';
+}
+function pcChosen(){return pcOrders().filter(function(g){return pcSel.has(g.key)&&g.qty})}
+function pcOrderHTML(g){
+  return '<div class="pc-order-head"><b>Đơn #'+esc(g.code)+'</b><span class="pc-src">'+appIcon(g.app)+esc(g.app)+'</span><span>'+esc(g.time)+' • '+vnDate(g.date)+'</span><span>'+esc(statusMeta(g.status).lab)+'</span></div><ul>'+g.lines.map(function(l){
+    var more=[l.size,l.ice&&'Đá: '+l.ice,l.sweet&&'Đường: '+l.sweet].concat(Object.keys(l.options||{}).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]}),[l.note&&'Ghi chú: '+l.note]).filter(Boolean);
+    var off=l.status==='Hủy';
+    return '<li'+(off?' class="is-off"':'')+'><div><b>'+esc(l.item)+'</b><small>'+esc(more.join(' · '))+(off?' · Đã hủy':'')+'</small></div><span>x'+(l.qty||1)+'</span><span>'+money(priceOf(l))+'</span></li>';
+  }).join('')+'</ul><div class="pc-order-total"><span>Tổng cộng: <strong>'+g.qty+' ly</strong></span><b>'+money(g.total)+'</b></div>';
+}
+function pcRenderPreview(){
+  var all=groupsOf(view.date),chosen=pcChosen();
+  var focus=all.filter(function(g){return g.key===pcFocus})[0]||chosen[0];
   pcFocus=focus?focus.key:'';
-  var tems=focus?pcTems([focus]):[],shown=tems.slice(0,12);
-  $('pcOrderPick').innerHTML=focus?pickable.map(function(g){
-    return '<option value="'+esc(g.key)+'"'+(g===focus?' selected':'')+'>'+(pickable.length>1?esc(g.code)+': ':'')+'1 đơn = '+pcTems([g]).length+' tem</option>';
-  }).join(''):'<option value="">Chưa có tem</option>';
-  $('pcPrintNow').disabled=!tems.length;
-  var size=paperSize(),box=$('pcLabels');
+  $('pcOrder').hidden=!focus;$('pcOrder').innerHTML=focus?pcOrderHTML(focus):'';
+
+  pcShown=[];
+  chosen.forEach(function(g){
+    var tems=pcTems([g]);
+    tems.forEach(function(t,i){pcShown.push({t:t,cap:'#'+g.stt+' · Tem '+(i+1)+'/'+tems.length})});
+  });
+  var size=paperSize(),box=$('pcLabels'),part=pcShown.slice(0,48);
   box.style.setProperty('--ratio',size.w+'/'+size.h);
-  box.innerHTML=shown.length?shown.map(pcLabelHTML).join('')+(tems.length>shown.length?'<p class="pc-more">Còn '+(tems.length-shown.length)+' tem nữa</p>':''):'<p class="pc-more">Chọn một đơn để xem trước tem.</p>';
+  box.hidden=!pcShown.length;
+  box.innerHTML=part.map(function(x,i){
+    return '<div class="pc-tem"><span>'+esc(x.cap)+'</span>'+pcLabelHTML(x.t)+'<button type="button" data-pc-png="'+i+'" aria-label="Tải ảnh PNG '+esc(x.cap)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6m-3-3 3 3 3-3"/></svg>PNG</button></div>';
+  }).join('')+(pcShown.length>part.length?'<p class="pc-more">Còn '+(pcShown.length-part.length)+' tem nữa (vẫn được in đủ)</p>':'');
+
+  $('pcSelInfo').textContent=pcShown.length?chosen.length+' đơn, '+pcShown.length+' tem. Mỗi tem là một ảnh '+size.w+' x '+size.h+' mm.':focus?'Đơn đã chọn không có tem để in.':'Chọn đơn ở danh sách để xem tem của đơn đó.';
+  $('pcPrintNow').disabled=$('pcDownload').disabled=!pcShown.length;
+  $('pcMark').disabled=!chosen.some(function(g){return g.status==='Mới'&&!g.statusLocked});
+  $('pcClear').disabled=!pcSel.size&&!pcFocus;
+  var wait=all.filter(function(g){return g.status==='Mới'&&g.qty}),done=all.filter(function(g){return g.status==='Đã in'||g.status==='Đã giao'});
+  var cups=function(a){return pcTems(a).length};
+  $('pcQueue').textContent='Ngày '+vnDate(view.date)+': '+wait.length+' đơn chưa in · '+cups(wait)+' tem cần in · '+done.length+' đơn đã in ('+cups(done)+' tem).';
+  $('pcSelAll').disabled=!wait.length;
+  pcRenderLog();
 }
 function renderPrintCenter(){
   var gs=pcOrders(),isToday=view.date===todayStr();
@@ -2734,15 +2778,15 @@ function renderPrintCenter(){
     var live=g.lines.filter(function(l){return l.status!=='Hủy'}),list=live.length?live:g.lines;
     var names=list.map(function(l){return l.item+' ('+l.size+') x'+(l.qty||1)}).join(', ');
     var st=g.status==='Mới'?['wait','Chờ in']:g.status==='Đã in'?['ok','Đã in']:g.status==='Đã giao'?['sent','Đã giao']:['off','Đã hủy'];
-    return '<tr data-key="'+esc(g.key)+'"'+(g.key===pcFocus?' class="is-focus"':'')+'>'+
+    return '<tr tabindex="0" title="Bấm để xem chi tiết đơn" data-key="'+esc(g.key)+'"'+(g.key===pcFocus?' class="is-focus"':'')+'>'+
       '<td><input type="checkbox" data-pc-check '+(pcSel.has(g.key)?'checked ':'')+(g.qty?'':'disabled ')+'aria-label="Chọn đơn '+esc(g.code)+'"></td>'+
       '<td class="pc-code">#'+esc(g.code)+'</td>'+
       '<td><span class="pc-src">'+appIcon(g.app)+esc(g.app)+'</span></td>'+
       '<td class="pc-item" title="'+esc(names)+'"><span>'+esc(list[0].item)+'</span>'+(list.length>1?'<em>+'+(list.length-1)+' món</em>':'')+'</td>'+
       '<td>'+g.qty+'</td>'+
       '<td><span class="pc-status '+st[0]+'">'+st[1]+'</span></td>'+
-      '<td><div class="pc-acts"><button type="button" class="pc-view" data-pc-view title="Xem tem" aria-label="Xem tem"'+(g.qty?'':' disabled')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 5c6 0 10 5 11 7-1 2-5 7-11 7S2 14 1 12c1-2 5-7 11-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.200a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600z"/></svg></button><button type="button" class="pc-view" data-pc-detail title="Chi tiết đơn" aria-label="Chi tiết đơn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-text preview-icon" aria-hidden="true"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></button></div></td></tr>';
-  }).join(''):'<tr><td colspan="7" class="pc-empty">'+(ready?'Chưa có đơn nào trong ngày '+vnDate(view.date)+'.<br><button type="button" class="pc-view" id="btnAddSample">Thêm 5 đơn mẫu để thử</button>':'Đang tải đơn…')+'</td></tr>';
+      '</tr>';
+  }).join(''):'<tr><td colspan="6" class="pc-empty">'+(ready?'Chưa có đơn nào trong ngày '+vnDate(view.date)+'.<br><button type="button" class="pc-view" id="btnAddSample">Thêm 5 đơn mẫu để thử</button>':'Đang tải đơn…')+'</td></tr>';
   var able=rows.filter(function(g){return g.qty}),on=able.filter(function(g){return pcSel.has(g.key)}).length,all=$('pcAll');
   all.checked=!!able.length&&on===able.length;all.indeterminate=on>0&&on<able.length;all.disabled=!able.length;
   $('pcCount').innerHTML='Đã chọn: <b>'+pcSel.size+'</b> đơn';
@@ -2752,7 +2796,7 @@ function renderPrintCenter(){
   $('pcPrint').disabled=!pcSel.size;
   $('pcPerCup').value=pcCfg.perCup;$('pcCopies').value=pcCfg.copies;
   $('pcPrinter').value=pcCfg.printer;$('pcPaper').value=pcCfg.paper;
-  pcRenderPreview(gs);
+  pcRenderPreview();
 }
 function pcSaveCfg(){try{localStorage.setItem(PC_KEY,JSON.stringify(pcCfg))}catch(e){}renderPrintCenter()}
 function openInPrintCenter(key){
@@ -2827,8 +2871,8 @@ function openOrderDetail(g){
 }
 $('odClose').addEventListener('click',function(){$('orderDetailDialog').close()});
 $('orderDetailDialog').addEventListener('click',function(e){if(e.target===this)this.close()});
-function pcPrintSelected(only){
-  var chosen=pcOrders().filter(function(g){return only?g.key===only:pcSel.has(g.key)});
+function pcPrintSelected(){
+  var chosen=pcChosen();
   var tems=pcTems(chosen);
   if(!tems.length){toast('Chưa chọn đơn nào để in');return}
   var waiting=chosen.filter(function(g){return g.status==='Mới'&&!g.statusLocked});
@@ -2840,23 +2884,52 @@ function pcPrintSelected(only){
     });
   });
 }
+function pcShowRow(key){
+  var g=groupsOf(view.date).filter(function(x){return x.key===key})[0];
+  if(!g)return;
+  pcSel.clear();if(g.qty)pcSel.add(key);pcFocus=key;renderPrintCenter();
+  $('pcPreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 $('page-print').addEventListener('click',function(e){
   var b=e.target.closest('button');
-  if(!b)return;
-  if(b.id==='pcPrint'){pcPrintSelected();return}
-  if(b.id==='pcPrintNow'){if(pcFocus)pcPrintSelected(pcFocus);return}
-  if(b.id==='pcPreviewBtn'){
-    var first=pcOrders().filter(function(g){return pcSel.has(g.key)})[0];
-    if(first){pcFocus=first.key;renderPrintCenter()}
-    $('pcPreview').scrollIntoView({behavior:'smooth',block:'nearest'});return;
+  if(!b){
+    var tr=e.target.closest('#pcRows tr[data-key]');
+    /* ô chứa checkbox chỉ để tích chọn, không tính là bấm vào dòng */
+    if(tr&&e.target.closest('td')!==tr.cells[0])pcShowRow(tr.dataset.key);
+    return;
+  }
+  if(b.id==='pcPrint'||b.id==='pcPrintNow'){pcPrintSelected();return}
+  if(b.id==='pcPreviewBtn'){$('pcPreview').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='pcHelpBtn'){$('pcHelp').hidden=!$('pcHelp').hidden;b.setAttribute('aria-expanded',String(!$('pcHelp').hidden));return}
+  if(b.id==='pcSelPage'){Array.prototype.forEach.call($('pcRows').querySelectorAll('[data-pc-check]:not(:disabled)'),function(c){pcSel.add(c.closest('tr').dataset.key)});pcFocus='';renderPrintCenter();return}
+  if(b.id==='pcSelAll'){
+    pcFilter='all';pcSel.clear();pcFocus='';
+    pcOrders().forEach(function(g){if(g.status==='Mới'&&g.qty)pcSel.add(g.key)});
+    renderPrintCenter();return;
+  }
+  if(b.id==='pcClear'){pcSel.clear();pcFocus='';renderPrintCenter();return}
+  if(b.id==='pcDownload'){
+    var tems=pcTems(pcChosen());
+    if(tems.length)saveFile('tem-'+view.date+'-'+tems.length+'-tem.html',printFile(tems),'text/html;charset=utf-8');return;
+  }
+  if(b.id==='pcMark'){
+    var wait=pcChosen().filter(function(g){return g.status==='Mới'&&!g.statusLocked});
+    if(wait.length)openConfirmDialog('Đánh dấu đã in?','Chỉ xác nhận khi máy in đã ra đủ tem.',wait.length+' đơn','Đánh dấu đã in',function(){setStatus(new Set(wait.map(function(g){return g.key})),'Đã in')});
+    return;
+  }
+  if(b.dataset.pcPng!==undefined){
+    var x=pcShown[+b.dataset.pcPng];if(!x)return;
+    var name='tem-'+x.t.date+'-'+x.t.stt+'-'+x.t.code.replace(/[^A-Za-z0-9_-]/g,'')+'-tem'+(+b.dataset.pcPng+1)+'.png';
+    var bin=atob(temImage(x.t).split(',')[1]),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    saveFile(name,arr,'image/png');return;
   }
   if(b.dataset.step){var key=b.dataset.step==='pcPerCup'?'perCup':'copies';pcCfg[key]=Math.max(1,Math.min(10,pcCfg[key]+ +b.dataset.by));pcSaveCfg();return}
-  if(b.dataset.pcPage){pcPage=Math.max(1,+b.dataset.pcPage);renderPrintCenter();return}
-  if(b.dataset.pcDetail!==undefined){
-    var dk=b.closest('tr').dataset.key,dg=groupsOf(view.date).filter(function(x){return x.key===dk})[0];
-    if(dg)openOrderDetail(dg);return;
-  }
-  if(b.dataset.pcView!==undefined){pcFocus=b.closest('tr').dataset.key;renderPrintCenter();$('pcPreview').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(b.dataset.pcPage){pcPage=Math.max(1,+b.dataset.pcPage);renderPrintCenter()}
+});
+$('page-print').addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('#pcRows tr[data-key]')){e.preventDefault();var k=e.target.dataset.key;pcShowRow(k);
+    var again=Array.prototype.filter.call($('pcRows').rows,function(r){return r.dataset.key===k})[0];if(again)again.focus({preventScroll:true})}
 });
 $('page-print').addEventListener('change',function(e){
   var t=e.target;
@@ -2865,8 +2938,7 @@ $('page-print').addEventListener('change',function(e){
     Array.prototype.forEach.call($('pcRows').querySelectorAll('[data-pc-check]:not(:disabled)'),function(c){var k=c.closest('tr').dataset.key;if(t.checked)pcSel.add(k);else pcSel.delete(k)});
   }else if(t.dataset.pcCheck!==undefined){
     var k=t.closest('tr').dataset.key;if(t.checked){pcSel.add(k);pcFocus=k}else{pcSel.delete(k);if(pcFocus===k)pcFocus=''}
-  }else if(t.id==='pcOrderPick')pcFocus=t.value;
-  else if(t.id==='pcPrinter'){pcCfg.printer=t.value;pcSaveCfg();return}
+  }else if(t.id==='pcPrinter'){pcCfg.printer=t.value;pcSaveCfg();return}
   else if(t.id==='pcPaper'){pcCfg.paper=t.value;pcSaveCfg();return}
   else if(t.id==='pcPerCup'||t.id==='pcCopies'){pcCfg[t.id==='pcPerCup'?'perCup':'copies']=Math.max(1,Math.min(10,parseInt(t.value,10)||1));pcSaveCfg();return}
   renderPrintCenter();
@@ -2996,8 +3068,6 @@ setSync();renderForm();render();initData();
   function goOrders(){if(!ordersBtn().hasAttribute('aria-current'))ordersBtn().click()}
   $('todayPill').addEventListener('click',function(){goOrders();$('dToday').click()});
   /* Tìm nhanh trên thanh trên cùng dùng chung ô tìm của trang Đơn */
-  $('topSearch').addEventListener('input',function(e){goOrders();var v=$('vSearch');v.value=e.target.value;v.dispatchEvent(new Event('input',{bubbles:true}))});
-  $('vSearch').addEventListener('input',function(e){if($('topSearch').value!==e.target.value)$('topSearch').value=e.target.value});
   /* Chuông: số đơn chờ in của ngày đang xem; bấm để lọc */
   /* Trạng thái đồng bộ rút gọn */
   function sync(){var t=$('syncTxt').textContent.toLowerCase();$('sync').dataset.short=t.indexOf('cloud')>=0?'Online':t.indexOf('cục bộ')>=0?'Cục bộ':'Đang kết nối'}
