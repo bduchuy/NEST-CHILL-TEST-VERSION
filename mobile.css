@@ -16,12 +16,14 @@
 .navdropdown .nav-sub button{min-height:38px;padding:8px 9px;font-size:11.5px;gap:8px}
 .navdropdown .nav-sub .ico,.navdropdown .nav-sub .ico svg{width:17px;height:17px}
 
-/* Thanh điều hướng dưới: vạch mục đang chọn nằm ngang ở đáy nút thay vì vạch dọc bên trái */
+/* Thanh điều hướng dưới: vạch mục đang chọn nằm ngang ngay dưới khung mục được chọn */
 @media(max-width:900px){
+  .navdropdown{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .navdropdown-panel button[aria-current="page"]::before{
-    left:50%;right:auto;top:auto;bottom:3px;
-    width:24px;height:3px;transform:translateX(-50%);
-    border-radius:3px;background:#fff0cf;
+    left:50%;right:auto;top:auto;bottom:-5px;
+    width:22px;height:3px;transform:translateX(-50%);
+    border-radius:999px;background:#fff0cf;
+    box-shadow:0 1px 3px rgba(43,7,14,.45);
   }
 }
 
