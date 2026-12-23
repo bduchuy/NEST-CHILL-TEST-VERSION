@@ -388,3 +388,10 @@
   #page-orders #stats .kpi-val{font-size:16px!important}
   .menu-add-mobile{bottom:16px}
 }
+
+/* Dạng thẻ không có tiêu đề cột: hai nút lọc nằm trên danh sách đơn */
+@media(max-width:900px){
+  #page-orders .orders-filter-mobile{display:flex;gap:8px;margin:0 0 10px}
+  #page-orders .orders-filter-mobile .th-filter{flex:1 1 0;width:auto;height:36px;padding:0 10px;border:1px solid rgba(176,132,92,.3);background:#fffaf4;font-size:12px;font-weight:600}
+  #page-orders .orders-filter-mobile .th-filter.is-on{border-color:#8a1c2c;background:#f6e4e2}
+}

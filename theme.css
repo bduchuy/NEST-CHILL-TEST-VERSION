@@ -3417,3 +3417,17 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 
 /* Điện thoại/màn hình hẹp: bảng đơn cuộn ngang thay vì bị cắt mất cột */
 @media(max-width:900px){#page-orders .orders-table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}}
+
+/* Icon phễu lọc ở tiêu đề cột Đơn hàng / Trạng thái */
+#page-orders .orders-table .th-with-filter{display:inline-flex;align-items:center;gap:4px}
+#page-orders .th-filter{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:6px;background:transparent;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
+#page-orders .th-filter svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+#page-orders .th-filter:hover,#page-orders .th-filter[aria-expanded="true"]{background:#f3e3d3}
+#page-orders .th-filter.is-on{color:#8a1c2c;background:#f6e4e2}
+#page-orders .th-filter.is-on svg{opacity:1;fill:currentColor}
+#page-orders .orders-filter-mobile{display:none}
+.col-filter-menu{position:fixed;z-index:400;box-sizing:border-box;min-width:208px;max-height:calc(100vh - 16px);overflow:auto;padding:6px;border:1px solid #e6d6c6;border-radius:12px;background:#fffdf9;box-shadow:0 18px 40px -14px rgba(58,26,20,.34)}
+.col-filter-menu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:36px;margin:0;padding:0 10px;border:0;border-radius:8px;background:transparent;box-shadow:none;color:#3d3029;font-size:13px;text-align:left;white-space:nowrap;cursor:pointer}
+.col-filter-menu button:hover,.col-filter-menu button:focus-visible{background:#f3e3d3}
+.col-filter-menu button[aria-checked="true"]{color:#8a1c2c;font-weight:700}
+.col-filter-menu small{font-size:11px;font-weight:400;opacity:.6}
