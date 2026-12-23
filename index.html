@@ -448,7 +448,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <img class="hero-banner-blur" src="assets/banner-nestchill.webp" width="1493" height="640" decoding="async" alt="">
     </figure>
     <div class="topbar">
-      <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><span id="todayTxt"></span></button>
+      <button class="pill-field" id="todayPill" type="button" title="Về hôm nay"><span id="todayTxt"></span><span class="today-time" id="todayTxtTime"></span></button>
       <div class="top-right">
         
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="syncTxt">Đang kết nối…</span></span>
@@ -3140,7 +3140,7 @@ setSync();renderForm();render();initData();
 (function(){
   var $=function(id){return document.getElementById(id)},pad=function(n){return (n<10?'0':'')+n};
   var DOW=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-  function today(){var d=new Date();$('todayTxt').textContent=DOW[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+  function today(){var d=new Date();$('todayTxt').textContent=DOW[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();$('todayTxtTime').textContent=' • '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
   today();setInterval(today,1000);
   function ordersBtn(){return document.querySelector('#navDropdown [data-page="orders"]')}
   function goOrders(){if(!ordersBtn().hasAttribute('aria-current'))ordersBtn().click()}
