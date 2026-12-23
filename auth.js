@@ -13,6 +13,14 @@
   }
   function stored() { try { return localStorage.getItem(OK_KEY); } catch (e) { return null; } }
 
+  var eye = $('authEye');
+  function showPassword(show) {
+    $('authPassword').type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  }
+  eye.addEventListener('click', function () { showPassword($('authPassword').type === 'password'); });
+
   function lock(locked, text) {
     gate.hidden = !locked;
     Array.prototype.forEach.call(document.body.children, function (el) {
@@ -76,6 +84,7 @@
           return;
         }
         $('authPassword').value = '';
+        showPassword(false);
         return admit(res.data.session);
       })
       .catch(function () { msg.textContent = 'Không kết nối được máy chủ. Vui lòng thử lại.'; })

@@ -1,12 +1,29 @@
 /* Màn hình đăng nhập */
-.auth-gate{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;background:#5c101c;overflow:auto}
+.auth-gate{position:fixed;inset:0;z-index:2000;display:flex;padding:20px;overflow:auto;background:#fbf3e6 url(assets/login-bg.webp) center/cover no-repeat}
 .auth-gate[hidden]{display:none}
 .auth-locked body{overflow:hidden}
-.auth-card{box-sizing:border-box;width:100%;max-width:360px;margin:auto;padding:28px 24px;border:1px solid #c9a46a;border-radius:18px;background:#fffdf9;color:#34241e;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
-.auth-card h1{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:24px;color:#7a1626;text-align:center}
-.auth-card>p{margin:0 0 18px;font-size:13px;text-align:center;opacity:.7}
-.auth-card label{display:block;margin:0 0 12px;font-size:13px;font-weight:600}
-.auth-card input{box-sizing:border-box;width:100%;height:44px;margin-top:5px;padding:0 12px;border:1px solid #dcc7ae;border-radius:10px;background:#fff;color:inherit;font-size:16px}
-.auth-card button{width:100%;height:44px;margin-top:4px;border:0;border-radius:10px;background:#7a1626;color:#fff;font-weight:700;cursor:pointer}
-.auth-card button:disabled{opacity:.6;cursor:wait}
-.auth-card .auth-msg{min-height:18px;margin:12px 0 0;font-size:13px;color:#a4161f;opacity:1}
+.auth-gate .auth-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;flex:none;width:41.94em;max-width:100%;min-height:35.75em;margin:auto;padding:1.45em 1.5em;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:clamp(14px,min(.96vw,1.7vh),16px);color:#1d1512;background:rgba(255,251,244,.5);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.85);border-radius:2em;box-shadow:0 20px 50px rgba(90,50,30,.16)}
+.auth-gate .auth-mark{width:3.56em;height:auto}
+.auth-gate .auth-brand{margin-top:.4em;font-size:1.19em;line-height:1.5;font-weight:700;color:#c4121a;text-align:center}
+.auth-gate h1{margin:.4em 0 0;font-family:inherit;font-size:2.38em;line-height:1.26;font-weight:700;color:inherit}
+.auth-gate .auth-welcome{margin:.1em 0 0;font-size:1.25em;line-height:1.5;color:#3f342f}
+.auth-gate form{width:100%;max-width:29.9em;margin:1.4em 0 0;display:flex;flex-direction:column}
+.auth-gate form[hidden]{display:none}
+.auth-gate label{display:block;margin:0 0 .45em;font-size:.95em;line-height:1.45;font-weight:600}
+.auth-gate .auth-field{box-sizing:border-box;display:flex;align-items:center;gap:14px;height:max(44px,2.9em);padding-left:18px;border:1px solid #a89484;border-radius:16px;background:rgba(255,255,255,.55);color:#4a3a32}
+.auth-gate .auth-field+label{margin-top:1.1em}
+.auth-gate .auth-field:focus-within{outline:2px solid #9e0f16;outline-offset:1px}
+.auth-gate .auth-field>svg{flex:none;width:20px;height:20px}
+.auth-gate .auth-field input{flex:1;min-width:0;height:100%;margin:0;padding:0 12px 0 0;border:0;border-radius:16px;background:transparent;box-shadow:none;outline:0;font:400 16px 'Be Vietnam Pro',system-ui,sans-serif;color:#2b1a14}
+.auth-gate .auth-eye{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:42px;min-height:0;margin:0 4px 0 -10px;padding:0;border:0;border-radius:12px;background:transparent;box-shadow:none;color:inherit;cursor:pointer}
+.auth-gate .auth-eye svg{width:20px;height:20px}
+.auth-gate .eye-on,.auth-gate .auth-eye[aria-pressed=true] .eye-off{display:none}
+.auth-gate .auth-eye[aria-pressed=true] .eye-on{display:block}
+.auth-gate .auth-submit{display:flex;align-items:center;justify-content:center;gap:10px;height:max(46px,2.95em);margin:1.3em 0 0;border:0;border-radius:18px;background:#c4121a;box-shadow:0 6px 16px rgba(196,18,26,.25);color:#fff;font:600 1.1em 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+.auth-gate .auth-submit svg{width:20px;height:20px}
+.auth-gate .auth-submit:disabled{opacity:.6;cursor:wait}
+.auth-gate .auth-msg{min-height:1.4em;margin:1em 0 0;font-size:.95em;text-align:center;color:#a4161f}
+@media(max-width:700px){
+  .auth-gate{padding:16px;background-position:72% 100%}
+  .auth-gate .auth-card{width:100%;max-width:358px;min-height:0;font-size:14px;padding:23px 20px 16px;border-radius:28px}
+}
