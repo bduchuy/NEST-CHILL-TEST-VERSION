@@ -533,8 +533,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
           </button><input type="date" id="vDate" hidden><div class="date-pop" id="datePop" role="dialog" aria-label="Chọn ngày" hidden></div>
         </div>
         <span class="toolbar-spacer"></span>
-        <label class="toolbar-control toolbar-app"><select id="vApp" aria-label="Lọc theo ứng dụng"><option value="">Tất cả ứng dụng</option></select></label>
-        <label class="toolbar-control toolbar-status"><select id="ordersStatusFilter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option></select></label>
         <details class="advanced-filter"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Bộ lọc nâng cao</summary><div class="advanced-panel"><div class="advanced-panel-heading"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5z"/></svg>Lọc nâng cao</div>
 <div class="adv-grid">
 <label class="adv-field">Số ly từ<input type="number" id="advCupsMin" min="0" step="1" inputmode="numeric" placeholder="0"></label>
@@ -1142,8 +1140,6 @@ function kpi(o){
 
 /* ---------- Vẽ giao diện ---------- */
 function renderStats(gs){
-  var c={'Mới':0,'Đã in':0,'Đã giao':0,'Hủy':0};
-  gs.forEach(function(g){c[g.status]++});
   var ag=lastDays(view.date,7).map(dayAgg),cur=ag[6],prev=ag[5];
   var h='<div class="kpis">'+
     kpi({st:'',pressed:!view.status,tone:'burg',icon:'bag',label:'Tổng đơn',val:cur.orders,sub:delta(cur.orders,prev.orders),spark:spark(ag.map(function(a){return a.orders}),'burg')})+
@@ -1156,9 +1152,6 @@ function renderStats(gs){
   if(advSt)advSt.innerHTML='<option value="">Tất cả trạng thái</option>'+STATUS.map(function(x){return '<option value="'+x.k+'"'+(view.status===x.k?' selected':'')+'>'+x.lab+'</option>'}).join('');
   var advN=['cupsMin','cupsMax','totalMin','totalMax','timeFrom','timeTo'].filter(function(k){return view[k]!==''}).length;
   var advSum=document.querySelector('.advanced-filter>summary');if(advSum)advSum.setAttribute('data-count',advN||'');
-  var statusFilter=$('ordersStatusFilter');
-  if(statusFilter)statusFilter.innerHTML='<option value="">Tất cả trạng thái</option>'+
-    STATUS.map(function(s){return '<option value="'+s.k+'"'+(view.status===s.k?' selected':'')+'>'+s.lab+' ('+c[s.k]+')</option>'}).join('');
 }
 function sampleBtnHtml(){var has=lines.some(function(l){return l.sample});return '<div class="page-extra">'+(has?'<button type="button" class="sample-btn is-clear" id="btnClearSample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Xóa đơn mẫu</button>':'')+'<button type="button" class="sample-btn" id="btnAddSample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Thêm 5 đơn mẫu</button></div>'}
 /* Sắp xếp theo cột: null, hoặc {k:'qty'|'total', dir:1 tăng | -1 giảm} */
@@ -1173,6 +1166,67 @@ function sortTh(cls,key,label){
   var hint=dir===1?'Đang tăng dần, bấm để giảm dần':dir===-1?'Đang giảm dần, bấm để bỏ sắp xếp':'Bấm để sắp xếp tăng dần';
   return '<th class="'+cls+'" aria-sort="'+(dir===1?'ascending':dir===-1?'descending':'none')+'"><button type="button" class="th-sort'+(dir?' is-on':'')+'" data-col-sort="'+key+'" title="'+hint+'">'+label+'<svg viewBox="0 0 24 24" aria-hidden="true">'+SORT_ICONS[dir===1?'up':dir===-1?'down':'none']+'</svg></button></th>';
 }
+/* Bộ lọc theo ứng dụng / trạng thái: icon phễu cạnh tiêu đề cột "Đơn hàng" và "Trạng thái" */
+var FUNNEL_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>';
+var COL_FILTERS={
+  app:{name:'ứng dụng',all:'Tất cả ứng dụng',opts:function(){return APPS.map(function(a){return {v:a.n,lab:a.n}})}},
+  status:{name:'trạng thái',all:'Tất cả trạng thái',opts:function(){return STATUS.map(function(x){return {v:x.k,lab:x.lab}})}}
+};
+function filterBtn(key,label){
+  var cur=view[key],hit=COL_FILTERS[key].opts().filter(function(o){return o.v===cur})[0];
+  var hint='Lọc theo '+COL_FILTERS[key].name+(hit?': '+hit.lab:'');
+  return '<button type="button" class="th-filter'+(cur?' is-on':'')+'" data-col-filter="'+key+'" aria-haspopup="menu" aria-expanded="false" title="'+esc(hint)+'" aria-label="'+esc(hint)+'">'+(label?'<span>'+esc(hit?hit.lab:label)+'</span>':'')+FUNNEL_SVG+'</button>';
+}
+(function(){
+  var menu=null,trigger=null;
+  function close(focus){
+    if(!menu)return;
+    var key=menu.dataset.key;menu.remove();menu=null;
+    if(trigger)trigger.setAttribute('aria-expanded','false');
+    if(focus){var t=trigger&&trigger.isConnected?trigger:document.querySelector('[data-col-filter="'+key+'"]');if(t)t.focus()}
+    trigger=null;
+  }
+  function open(btn){
+    var key=btn.dataset.colFilter,cfg=COL_FILTERS[key],gs=groupsOf(view.date);
+    close();trigger=btn;btn.setAttribute('aria-expanded','true');
+    menu=document.createElement('div');menu.className='col-filter-menu';menu.dataset.key=key;
+    menu.setAttribute('role','menu');menu.setAttribute('aria-label','Lọc theo '+cfg.name);
+    menu.innerHTML=[{v:'',lab:cfg.all}].concat(cfg.opts()).map(function(o){
+      var n=o.v?gs.filter(function(g){return g[key]===o.v}).length:gs.length;
+      return '<button type="button" role="menuitemradio" aria-checked="'+(view[key]===o.v)+'" data-filter-value="'+esc(o.v)+'"><span>'+esc(o.lab)+'</span><small>'+n+'</small></button>';
+    }).join('');
+    document.body.appendChild(menu);
+    var r=btn.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
+    menu.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-w-8))+'px';
+    menu.style.top=(r.bottom+6+h>innerHeight&&r.top-h-6>8?r.top-h-6:r.bottom+6)+'px';
+    var on=menu.querySelector('[aria-checked="true"]')||menu.firstChild;on.focus({preventScroll:true});
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-col-filter]');
+    if(btn){if(trigger===btn)close(true);else open(btn);return}
+    if(!menu)return;
+    var item=menu.contains(e.target)&&e.target.closest('[data-filter-value]');
+    if(item){
+      view[menu.dataset.key]=item.dataset.filterValue;currentOrderPage=1;
+      var key=menu.dataset.key;render();trigger=null;close();
+      var t=Array.prototype.filter.call(document.querySelectorAll('[data-col-filter="'+key+'"]'),function(x){return x.offsetParent})[0];
+      if(t)t.focus({preventScroll:true});
+      document.dispatchEvent(new CustomEvent('orders-filter'));
+    }else if(!menu.contains(e.target))close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!menu)return;
+    if(e.key==='Escape'){e.preventDefault();close(true)}
+    else if(e.key==='Tab')close();
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      var items=Array.prototype.slice.call(menu.children),i=items.indexOf(document.activeElement);
+      items[(i+(e.key==='ArrowDown'?1:items.length-1))%items.length].focus();
+    }
+  });
+  addEventListener('scroll',function(e){if(menu&&!menu.contains(e.target))close()},true);
+  addEventListener('resize',function(){close()});
+})();
 function renderList(gs){
   var q=view.q.trim().toLowerCase();
   var shown=gs.filter(function(g){
@@ -1198,12 +1252,15 @@ function renderList(gs){
     el.innerHTML='<div class="empty"><b>Chưa có đơn nào trong ngày '+vnDate(view.date)+'</b>Nhập món ở khung bên trái. Mỗi lần bấm “Thêm món” sẽ thêm một dòng vào đơn.<br><button class="btn" id="btnSample" type="button">Nạp vài đơn mẫu để thử</button></div>';
     var b=$('btnSample');if(b)b.onclick=loadSample;$('pagination').innerHTML='<span></span><span></span>'+sampleBtnHtml();return;
   }
-  if(!shown.length){el.innerHTML='<div class="empty"><b>Không có đơn khớp bộ lọc</b>Bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.</div>';return}
+  var mobileFilters='<div class="orders-filter-mobile">'+filterBtn('app','Đơn hàng')+filterBtn('status','Trạng thái')+'</div>';
+  var thead=function(checked,disabled){return '<thead><tr><th class="col-check"><input type="checkbox" data-delete-select-all aria-label="Chọn tất cả đơn trên trang" '+(checked?'checked':'')+(disabled?' disabled':'')+'></th><th><span class="th-with-filter">Đơn hàng'+filterBtn('app')+'</span></th><th>Món trong đơn</th>'+sortTh('col-qty','qty','Tổng số ly')+sortTh('col-total','total','Tổng tiền')+'<th><span class="th-with-filter">Trạng thái'+filterBtn('status')+'</span></th>'+sortTh('col-time','time','Thời gian')+'<th class="col-actions">Thao tác</th></tr></thead>'};
+  /* Lọc không ra đơn nào vẫn giữ tiêu đề cột để còn đổi / bỏ lọc */
+  if(!shown.length){el.innerHTML=mobileFilters+'<div class="orders-table-wrap"><table class="orders-table">'+thead(false,true)+'<tbody></tbody></table><div class="empty"><b>Không có đơn khớp bộ lọc</b>Bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.</div></div>';return}
   var pageCount=Math.min(ordersPerPage,shown.length);
   var selectedOnPage=pageItems.filter(function(g){return deleteSel.has(g.key)}).length;
   if(bulkBar)bulkBar.classList.remove('is-empty');
   if(selAllBtn){var allSel=pageCount>0&&selectedOnPage===pageCount;selAllBtn.textContent=allSel?'Bỏ chọn tất cả':'Chọn tất cả';selAllBtn.disabled=!pageCount}
-  el.innerHTML='<div class="orders-table-wrap"><table class="orders-table"><thead><tr><th class="col-check"><input type="checkbox" data-delete-select-all aria-label="Chọn tất cả đơn trên trang" '+(pageCount&&selectedOnPage===pageCount?'checked':'')+'></th><th>Đơn hàng</th><th>Món trong đơn</th>'+sortTh('col-qty','qty','Tổng số ly')+sortTh('col-total','total','Tổng tiền')+'<th>Trạng thái</th>'+sortTh('col-time','time','Thời gian')+'<th class="col-actions">Thao tác</th></tr></thead><tbody>'+pageItems.map(function(g){
+  el.innerHTML=mobileFilters+'<div class="orders-table-wrap"><table class="orders-table">'+thead(pageCount&&selectedOnPage===pageCount)+'<tbody>'+pageItems.map(function(g){
     var sm=statusMeta(g.status);
     var ls=g.lines.map(function(l){
       var cx=l.status==='Hủy';
@@ -1263,7 +1320,6 @@ function render(){
   renderReportInfo();
   if(activePage==='dashboard')renderDashboard();
   if(activePage==='print')renderPrintCenter();
-  $('vApp').innerHTML='<option value="">Tất cả ứng dụng</option>'+APPS.map(function(a){return '<option value="'+esc(a.n)+'"'+(view.app===a.n?' selected':'')+'>'+esc(a.n)+'</option>'}).join('');
 }
 
 /* ---------- Form nhập ---------- */
@@ -1858,7 +1914,6 @@ document.addEventListener('click',function(e){
   if(b.id==='repHelpBtn'){var h=$('repHint');h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));return}
   if(b.id==='btnAddSample'){loadSample();return}
   if(b.id==='btnClearSample'){var sIds=lines.filter(function(l){return l.sample}).map(function(l){return l.id});sel.clear();Promise.all(sIds.map(removeLine)).then(function(){toast('Đã xóa đơn mẫu')});return}
-  if(b.dataset.vapp!==undefined&&b.closest('#vApp')){view.app=b.dataset.vapp;currentOrderPage=1;render();return}
   var card=b.closest('.order');
   if(card){
     var key=card.dataset.key,g=groupsOf(view.date).filter(function(x){return x.key===key})[0];
@@ -2031,8 +2086,6 @@ $('orderSort').addEventListener('change',function(){colSort=null;currentOrderPag
 
 document.addEventListener('click',function(e){if(repMenuOpen&&!e.composedPath().some(function(n){return n.id==='repKind'})){repMenuOpen=false;renderReportInfo()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&repMenuOpen){repMenuOpen=false;renderReportInfo()}});
-$('vApp').addEventListener('change',function(e){view.app=e.target.value;currentOrderPage=1;render()});
-$('ordersStatusFilter').addEventListener('change',function(e){view.status=e.target.value;currentOrderPage=1;render()});
 $('btnSelNone').onclick=function(){sel.clear();render()};
 $('btnMarkPrinted').onclick=function(){
   var gs=groupsOf(view.date).filter(function(g){return sel.has(g.key)&&g.status==='Mới'&&!g.statusLocked});

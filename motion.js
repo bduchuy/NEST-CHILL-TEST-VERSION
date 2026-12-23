@@ -85,9 +85,10 @@
       prepareLines(target);flash(target,'m-rows',900);
     });
   },true);
+  document.addEventListener('orders-filter',function(){requestAnimationFrame(function(){flash(document.getElementById('list'),'m-rows',900)})});
   document.addEventListener('change',function(e){
     var id=e.target.id;
-    if(id==='vApp'||id==='ordersStatusFilter'||id==='vDate')requestAnimationFrame(function(){flash(document.getElementById('list'),'m-rows',900)});
+    if(id==='vDate')requestAnimationFrame(function(){flash(document.getElementById('list'),'m-rows',900)});
     if(id==='dashDate')enter(document.getElementById('page-dashboard'));
   });
 })();
