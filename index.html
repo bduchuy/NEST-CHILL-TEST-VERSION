@@ -812,6 +812,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
   </div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="auth.js"></script>
+<script src="cloud.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
 (function(){
@@ -882,6 +885,7 @@ function loadMenuConfig(){
 function saveMenuConfig(){
   try{
     localStorage.setItem(MENU_CONFIG_KEY,JSON.stringify({version:MENU_CONFIG_VERSION,menu:MENU,groups:GROUPS,ice:ICE,sweet:SWEET,notes:NOTES,extraOptions:EXTRA_OPTIONS}));
+    if(mode==='cloud')pushMenu();
     return true;
   }catch(e){toast('Không thể lưu menu vào bộ nhớ trình duyệt');return false}
 }
@@ -959,17 +963,19 @@ var LS='donvatem_v1', store=null, mode='connecting', lines=[], ready=false;
 function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(lines))}catch(e){toast('Không thể lưu: bộ nhớ trình duyệt có thể đã đầy')}}
 function useLocal(){mode='local';lines=lsLoad();ready=true;setSync();render()}
-function setSync(){var s=$('sync');s.className='sync'+(mode==='db'?' ok':'');$('syncTxt').textContent=mode==='db'?'Đã lưu trên cloud, dùng được từ nhiều máy':mode==='local'?'Đang lưu cục bộ':'Đang kết nối…'}
+function setSync(){var s=$('sync');s.className='sync'+(mode==='db'||mode==='cloud'&&ready?' ok':'');$('syncTxt').textContent=mode==='cloud'?(ready?'Đã đồng bộ cloud, dùng được từ nhiều máy':'Đang tải dữ liệu…'):mode==='db'?'Đã lưu trên cloud, dùng được từ nhiều máy':mode==='local'?'Đang lưu cục bộ':'Đang kết nối…'}
 var newId=function(){return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
 function saveLine(l){
-  var i=lines.findIndex(function(x){return x.id===l.id});
+  var i=lines.findIndex(function(x){return x.id===l.id}),before=i<0?null:lines[i];
   if(i<0)lines.push(l);else lines[i]=l;
   render();
+  if(mode==='cloud')return guard(cloud.save(l,before));
   if(mode==='db'){var d=Object.assign({},l);delete d.id;return store.doc(l.id).set(d).catch(function(){toast('Chưa lưu được, thử lại sau')})}
   lsSave();return Promise.resolve();
 }
 function removeLine(id){
   lines=lines.filter(function(x){return x.id!==id});render();
+  if(mode==='cloud')return guard(cloud.remove(id));
   if(mode==='db')return store.doc(id).delete().catch(function(){toast('Chưa xóa được, thử lại sau')});
   lsSave();return Promise.resolve();
 }
@@ -982,6 +988,7 @@ function deleteOrders(keys){
     render();
     toast('Đã xóa '+keys.size+' đơn hàng');
   }
+  if(mode==='cloud'){finish();return guard(cloud.commit({lines:[],remove:ids,mustExist:[],requireFree:false}))}
   if(mode==='db')return Promise.all(ids.map(function(id){return store.doc(id).delete()})).then(finish,function(){toast('Chưa xóa được toàn bộ đơn, vui lòng thử lại')});
   finish();lsSave();return Promise.resolve();
 }
@@ -1005,13 +1012,105 @@ function setStatus(keys,status){
     if(keys.has(l.date+'|'+l.code)&&l.status!==status&&canChange){l.status=status;l.statusLocked=locked;ps.push(l)}
   });
   render();
+  if(mode==='cloud')return ps.length?cloud.setStatus(ps.map(function(l){return l.id}),status).catch(function(){toast('Chưa cập nhật được trạng thái, hãy thử lại');return reloadCloud()}):Promise.resolve();
   if(mode==='db')return Promise.all(ps.map(function(l){return store.doc(l.id).update({status:status,statusLocked:locked})})).catch(function(){toast('Chưa cập nhật được trạng thái')});
   lsSave();return Promise.resolve();
 }
 function isFinalStatus(status){
   return status==='Đã giao'||status==='Hủy';
 }
+/* ---------- Đồng bộ Supabase ---------- */
+var cloud=null,configRevision=0,configQueue=Promise.resolve(),configSaving=0,loading=null,loadAgain=false;
+function cloudError(err){
+  var m=String(err&&err.message||'');
+  if(m.indexOf('ORDER_EXISTS')>=0)return 'Mã đơn này đã có trong ngày.';
+  if(m.indexOf('ORDER_CHANGED')>=0)return 'Đơn vừa bị máy khác thay đổi hoặc xóa. Danh sách đã được tải lại.';
+  return 'Không kết nối được máy chủ.';
+}
+/* Lưu lỗi thì tải lại dữ liệu thật và cho gửi lại đúng thao tác đó. Không âm thầm lưu vào máy. */
+function guard(job){
+  return job.catch(function(err){
+    var msg=cloudError(err),again=err&&err.op&&!/ORDER_/.test(String(err.message));
+    reloadCloud();
+    setTimeout(function(){
+      toast('Chưa lưu được. '+msg);
+      if(again&&!$('confirmDialog').open)openConfirmDialog('Chưa lưu được',msg+' Thay đổi vừa rồi chưa có trên cloud.','Kiểm tra mạng rồi bấm thử lại.','Thử lại',function(){guard(cloud.commit(err.op)).then(reloadCloud)});
+    },0);
+  });
+}
+function reloadCloud(){
+  if(loading){loadAgain=true;return loading}
+  loading=cloud.loadLines().then(function(rows){
+    var first=!ready;
+    lines=rows;ready=true;setSync();render();
+    if(first)offerUpload();
+  }).catch(function(){
+    if(!ready){toast('Chưa tải được đơn, đang thử lại…');setTimeout(reloadCloud,5000)}
+  }).then(function(){loading=null;if(loadAgain){loadAgain=false;return reloadCloud()}});
+  return loading;
+}
+function applyMenu(data){
+  try{
+    var own=localStorage.getItem(MENU_CONFIG_KEY),keep=MENU_CONFIG_KEY+'_before_cloud';
+    if(own&&!localStorage.getItem(keep))localStorage.setItem(keep,own);
+  }catch(e){}
+  try{localStorage.setItem(MENU_CONFIG_KEY,JSON.stringify(data))}catch(e){}
+  loadMenuConfig();renderForm();if(activePage==='menu')renderMenuAdmin();render();
+}
+function reloadMenu(){
+  return cloud.loadConfig().then(function(row){
+    if(!row||configSaving||row.revision===configRevision)return;
+    configRevision=row.revision;applyMenu(row.data);
+  }).catch(function(){});
+}
+function pushMenu(){
+  configSaving++;
+  configQueue=configQueue.then(function(){
+    var photos=MENU.filter(function(m){return /^data:image\//.test(m.img||'')});
+    return photos.reduce(function(run,m){return run.then(function(){return cloud.uploadPhoto(m.img).then(function(url){m.img=url})})},Promise.resolve()).then(function(){
+      var data={version:MENU_CONFIG_VERSION,menu:MENU,groups:GROUPS,ice:ICE,sweet:SWEET,notes:NOTES,extraOptions:EXTRA_OPTIONS};
+      return cloud.saveConfig(data,configRevision).then(function(r){
+        configRevision=r;try{localStorage.setItem(MENU_CONFIG_KEY,JSON.stringify(data))}catch(e){}
+      });
+    });
+  }).then(function(){configSaving--},function(err){
+    configSaving--;configRevision=0;
+    toast(String(err&&err.message).indexOf('CONFIG_CHANGED')>=0?'Thực đơn vừa được sửa ở máy khác. Đã tải bản mới, hãy sửa lại.':'Chưa lưu được thực đơn lên cloud, hãy thử lại.');
+    return reloadMenu();
+  });
+}
+/* Lần đầu trên máy có dữ liệu cũ: hỏi trước khi đưa lên. Dữ liệu trên máy được giữ nguyên. */
+var UPLOADED_KEY='nestchill.uploaded';
+function offerUpload(){
+  var old=lsLoad().filter(function(l){return !l.sample}),done=false;
+  try{done=!!localStorage.getItem(UPLOADED_KEY)}catch(e){}
+  var menu=!configRevision&&localStorage.getItem(MENU_CONFIG_KEY);
+  if(done||!old.length&&!menu)return;
+  openConfirmDialog('Đưa dữ liệu cũ lên cloud?','Đơn đang lưu trên máy này sẽ được thêm lên cloud'+(menu?', cùng với thực đơn':'')+'. Đơn đã có sẵn được bỏ qua và dữ liệu trên máy vẫn giữ nguyên.',old.length+' dòng đơn hàng','Đưa lên',function(){uploadOld(old)});
+}
+function uploadOld(old,menu){
+  return cloud.importLines(old).then(function(n){
+    try{localStorage.setItem(UPLOADED_KEY,'1')}catch(e){}
+    if(menu||!configRevision){if(menu){MENU=menu.menu;GROUPS=menu.groups||GROUPS;ICE=menu.ice||ICE;SWEET=menu.sweet||SWEET;NOTES=menu.notes||NOTES;EXTRA_OPTIONS=menu.extraOptions||EXTRA_OPTIONS}saveMenuConfig();renderForm();render()}
+    toast('Đã đưa '+n+' dòng đơn lên cloud');return reloadCloud();
+  }).catch(function(){toast('Chưa đưa được dữ liệu lên cloud. Hãy thử lại trong mục Sao lưu dữ liệu.')});
+}
+function startCloud(client){
+  cloud=window.ncCloud.create(client);
+  reloadMenu().then(reloadCloud);
+  cloud.subscribe({
+    upsert:function(l){if(!ready||loading){loadAgain=!!loading;return}var i=lines.findIndex(function(x){return x.id===l.id});if(i<0)lines.push(l);else lines[i]=l;scheduleRender()},
+    remove:function(id){if(!ready||loading){loadAgain=!!loading;return}lines=lines.filter(function(x){return x.id!==id});scheduleRender()},
+    config:reloadMenu,
+    resync:function(){reloadMenu();reloadCloud()}
+  });
+  addEventListener('online',function(){reloadMenu();reloadCloud()});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){reloadMenu();reloadCloud()}});
+}
+var renderTimer;
+function scheduleRender(){clearTimeout(renderTimer);renderTimer=setTimeout(render,150)}
 function initData(){
+  if(window.ncAuth&&window.ncCloud){mode='cloud';setSync();render();window.ncAuth.ready.then(startCloud);return}
   var timer=setTimeout(function(){if(!ready)useLocal()},10000);
   var p=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null);
   p.then(function(db){
@@ -1569,6 +1668,11 @@ function compressOrderImage(file,maxEdge,quality){
   });
 }
 function saveImportedLines(records){
+  if(mode==='cloud'){
+    var first=records[0],has=lines.some(function(l){return l.date===first.date&&String(l.code).trim().toLowerCase()===first.code.toLowerCase()});
+    var job=has?cloud.commit({lines:records,remove:[],mustExist:[],requireFree:false}):cloud.createOrder(records);
+    return job.then(reloadCloud,function(err){reloadCloud();throw new Error(cloudError(err))});
+  }
   if(mode==='db'){
     var writes;
     if(store&&store.firestore&&typeof store.firestore.batch==='function'){
@@ -2516,7 +2620,7 @@ var MENU_PHOTO_MAX=640,MENU_PHOTO_QUALITY=.8,menuPhotoPlaceholder=$('menuPhotoPr
 var pendingMenuPhoto='';
 function menuPhotoSrc(item){
   var src=item&&typeof item.img==='string'?item.img:'';
-  return /^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(src)?src:'';
+  return /^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(src)||/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/menu-photos\//i.test(src)?src:'';
 }
 function setMenuPhotoPreview(src){
   $('menuPhotoPreview').innerHTML=src?'<img src="'+esc(src)+'" alt="">':menuPhotoPlaceholder;
@@ -2988,7 +3092,7 @@ $('bkExport').addEventListener('click',function(){
   backupDownload('nest-chill-sao-luu');$('backupDialog').close();
 });
 $('bkImport').addEventListener('click',function(){
-  if(mode!=='local'){$('backupDialog').close();toast('Nhập dữ liệu chỉ dùng được khi đang lưu trên trình duyệt');return}
+  if(mode!=='local'&&!(mode==='cloud'&&ready)){$('backupDialog').close();toast('Nhập dữ liệu chỉ dùng được khi đang lưu trên trình duyệt');return}
   $('bkFile').click();
 });
 $('bkFile').addEventListener('change',function(e){
@@ -2997,6 +3101,10 @@ $('bkFile').addEventListener('change',function(e){
   file.text().then(function(text){
     var d=backupParse(text);
     $('backupDialog').close();
+    if(mode==='cloud'){
+      openConfirmDialog('Thêm dữ liệu lên cloud?','Đơn chưa có sẽ được thêm, đơn đã có được giữ nguyên.'+(d.menu?' Thực đơn trên cloud sẽ được thay bằng thực đơn trong file.':''),d.orders.length+' dòng đơn hàng','Thêm lên cloud',function(){uploadOld(d.orders,d.menu)});
+      return;
+    }
     openConfirmDialog('Nhập dữ liệu?','Dữ liệu hiện tại sẽ được tải về máy làm bản dự phòng rồi bị thay thế.',d.orders.length+' dòng đơn hàng'+(d.menu?', '+d.menu.menu.length+' món':''),'Nhập dữ liệu',function(){
       backupDownload('nest-chill-truoc-khi-nhap');setTimeout(function(){backupRestore(d)},400);
     });
@@ -3207,8 +3315,6 @@ setSync();renderForm();render();initData();
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="auth.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-<script src="auth.js"></script>
 <script>
 /* Giao diện: thanh trên cùng */
 (function(){

@@ -13,7 +13,11 @@
   }
   function stored() { try { return localStorage.getItem(OK_KEY); } catch (e) { return null; } }
 
+  var admitted;
+  var ready = new Promise(function (resolve) { admitted = resolve; });
+
   function lock(locked, text) {
+    if (!locked) admitted(client);
     gate.hidden = !locked;
     Array.prototype.forEach.call(document.body.children, function (el) {
       if (el !== gate && el.tagName !== 'SCRIPT') el.inert = locked;
@@ -44,6 +48,7 @@
   }
 
   window.ncAuth = {
+    ready: ready,
     token: function () {
       if (!client) return Promise.resolve('');
       return client.auth.getSession().then(function (res) {
