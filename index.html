@@ -482,6 +482,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
     <button class="btn small primary navtoggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navDropdown">Menu <span class="navarrow" aria-hidden="true">▾</span></button>
     <div class="navdropdown-panel" id="navDropdown">
       <button type="button" data-page="orders" aria-current="page"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span><b>Đơn hàng</b></span></button>
+      <button type="button" data-page="intake"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span><b>Nhận đơn</b></span></button>
       <button type="button" data-page="menu"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.1-1.3 6.1-.9 9 1.1v14c-2.9-2-5.9-2.4-9-1.1z"/><path d="M21 5.5c-3.1-1.3-6.1-.9-9 1.1v14c2.9-2 5.9-2.4 9-1.1z"/><path d="M6 9h3M15 9h3M6 13h3M15 13h3"/></svg></span><span><b>Thực đơn</b></span></button>
       <button type="button" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M10 19v-8M16 19V8M22 19V3"/></svg></span><span><b>Tổng quan</b></span></button>
       
@@ -667,6 +668,18 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       </section>
   </section>
 
+  <section class="page-panel intake" id="page-intake" hidden aria-label="Tiếp nhận đơn">
+    <div class="card intake-card">
+      <button class="btn primary intake-pick" id="btnIntakePick" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Chọn ảnh đơn</button>
+      <p class="hint">Chọn từ thư viện ảnh, tối đa 4 ảnh của cùng một đơn. Đơn chỉ được lưu sau khi bạn kiểm tra và xác nhận.</p>
+      <input id="intakeInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+      <div id="intakeProgress"></div>
+    </div>
+    <div class="card intake-card">
+      <h3>Đơn mới nhất hôm nay</h3>
+      <ul class="intake-list" id="intakeList"></ul>
+    </div>
+  </section>
   <section class="page-panel" id="page-export" hidden>
     <div class="ex-bar card">
       <div class="ex-kinds" id="exKinds" role="group" aria-label="Kỳ báo cáo"></div>
@@ -1425,6 +1438,7 @@ function renderTems(gs){
 }
 var lastTems=[];
 function render(){
+  renderIntake();
   var gs=groupsOf(view.date);
   sel.forEach(function(k){if(!gs.some(function(g){return g.key===k}))sel.delete(k)});
   deleteSel.forEach(function(k){if(!gs.some(function(g){return g.key===k}))deleteSel.delete(k)});
@@ -1739,7 +1753,7 @@ function importOrderImages(files){
   if(!ready){toast('Đơn hàng chưa tải xong, vui lòng thử lại');return}
   if(files.length>4){toast('Chọn tối đa 4 ảnh của cùng một đơn');return}
   var button=$('btnImportImage'),oldContent=button.innerHTML,oldAriaLabel=button.getAttribute('aria-label'),top=$('btnImportImageTop'),topHtml=top.innerHTML,analysisTimer=null,analysisProgress=78;
-  button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Đang đọc ảnh…';top.disabled=true;top.textContent='Đang đọc ảnh…';button.setAttribute('aria-label','Đang đọc ảnh, vui lòng chờ');
+  button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Đang đọc ảnh…';$('btnIntakePick').disabled=true;top.disabled=true;top.textContent='Đang đọc ảnh…';button.setAttribute('aria-label','Đang đọc ảnh, vui lòng chờ');
   updateOrderImageProgress(4,'Đang chuẩn bị ảnh…','Đang nén '+files.length+' ảnh để gửi đi.');
   Promise.all(files.map(function(file,index){
     return compressOrderImage(file).then(function(image){
@@ -1769,7 +1783,7 @@ function importOrderImages(files){
     if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null}
     hideOrderImageProgress();toast(err.message||'Không thể đọc ảnh đơn hàng');
   }).then(function(){
-    button.disabled=false;button.removeAttribute('aria-busy');top.disabled=false;top.innerHTML=topHtml;
+    button.disabled=false;button.removeAttribute('aria-busy');$('btnIntakePick').disabled=false;top.disabled=false;top.innerHTML=topHtml;
     if(oldContent)button.innerHTML=oldContent;
     if(oldAriaLabel)button.setAttribute('aria-label',oldAriaLabel);else button.removeAttribute('aria-label');
     if(analysisTimer){clearInterval(analysisTimer);analysisTimer=null}
@@ -1946,7 +1960,23 @@ function importImageFiles(list){
   if($('btnImportImage').disabled){toast('Đang đọc ảnh, vui lòng chờ xong rồi thử lại');return}
   importOrderImages(files);
 }
-function dropAllowed(){return (activePage==='orders'||activePage==='menu')&&!document.querySelector('dialog[open]')}
+function dropAllowed(){return (activePage==='orders'||activePage==='intake'||activePage==='menu')&&!document.querySelector('dialog[open]')}
+/* ---------- Trang tiếp nhận đơn từ điện thoại ---------- */
+/* Dùng chung luồng đọc ảnh và kiểm tra của trang Đơn; chỉ chuyển khung tiến trình sang trang đang mở. */
+function placeImportProgress(page){
+  var panel=$('orderImageProgress');
+  if(page==='intake')$('intakeProgress').appendChild(panel);
+  else if(panel.parentNode===$('intakeProgress'))$('page-orders').insertBefore(panel,$('page-orders').children[1]);
+}
+function renderIntake(){
+  if(activePage!=='intake')return;
+  var recent=ready?groupsOf(todayStr()).slice(-5).reverse():[];
+  $('intakeList').innerHTML=recent.length?recent.map(function(g){
+    return '<li><span><b>'+esc(g.code)+'</b><small>'+esc(g.app)+' · '+esc(g.time)+'</small></span><span><b>'+g.qty+' ly</b><small>'+esc(g.status)+'</small></span></li>';
+  }).join(''):'<li class="empty">'+(ready?'Chưa có đơn nào hôm nay.':'Đang tải đơn…')+'</li>';
+}
+$('btnIntakePick').addEventListener('click',function(){$('intakeInput').click()});
+$('intakeInput').addEventListener('change',function(e){var files=Array.prototype.slice.call(e.target.files||[]);e.target.value='';importImageFiles(files)});
 function dragHasFiles(e){var t=e.dataTransfer&&e.dataTransfer.types;return !!t&&Array.prototype.indexOf.call(t,'Files')>=0}
 var dragDepth=0;
 function showDrop(on){
@@ -2558,7 +2588,7 @@ document.addEventListener('click',function(e){var sub=$('navSettingsSub');if(sub
 
 /* ---------- Điều hướng trang, quản lý menu và dashboard ---------- */
 var activePage='orders',editingMenuName=null;
-var PAGE_ORDER=['orders','menu','dashboard','print','export'];
+var PAGE_ORDER=['orders','intake','menu','dashboard','print','export'];
 function playPageEnter(page,prev){
   if(page===prev||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
   var dir=PAGE_ORDER.indexOf(page)>PAGE_ORDER.indexOf(prev)?'enter-fwd':'enter-back';
@@ -2576,7 +2606,9 @@ function showPage(page){
   activePage=page;
   PAGE_ORDER.forEach(function(k){$('page-'+k).hidden=k!==page});
   playPageEnter(page,prevPage);
+  placeImportProgress(page);
   var caption={
+    intake:['Tiếp nhận đơn','Chụp màn hình đơn trên Food App rồi chọn ảnh tại đây.'],
     orders:['Quản lý đơn hàng','Theo dõi và quản lý đơn hàng từ các ứng dụng Food App một cách hiệu quả.'],
     menu:['Thực đơn','Quản lý danh sách món và tùy chọn đi kèm.'],
     dashboard:['Tổng quan','Theo dõi hoạt động kinh doanh của bạn theo thời gian thực.'],
@@ -2586,11 +2618,12 @@ function showPage(page){
   $('toolbarCaptionTitle').textContent=caption[0];
   $('toolbarCaptionDescription').textContent=caption[1];
   $('toolbarCaptionDescription').hidden=!caption[1];
-  if($('currentPageLabel'))$('currentPageLabel').textContent=page==='orders'?'Đơn':page==='menu'?'Menu':page==='export'?'Báo cáo':page==='print'?'In tem':'Dashboard';
+  if($('currentPageLabel'))$('currentPageLabel').textContent=page==='orders'?'Đơn':page==='intake'?'Nhận đơn':page==='menu'?'Menu':page==='export'?'Báo cáo':page==='print'?'In tem':'Dashboard';
   Array.prototype.forEach.call(document.querySelectorAll('#navDropdown [data-page]'),function(b){if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   setNav(false);
   var nSub=$('navSettingsSub');if(nSub&&!nSub.hidden){nSub.hidden=true;$('navSettings').setAttribute('aria-expanded','false')}
   if(page==='menu')renderMenuAdmin();
+  if(page==='intake'){window.scrollTo(0,0);renderIntake()}
   if(page==='print'){window.scrollTo(0,0);renderPrintCenter()}
   if(page==='export'){$('exDate').value=view.date;renderExport()}
   if(page==='dashboard'){$('dashDate').value=view.date;renderDashboard()}
