@@ -15,6 +15,10 @@
 .auth-gate .auth-field:focus-within{outline:2px solid #9e0f16;outline-offset:1px}
 .auth-gate .auth-field>svg{flex:none;width:20px;height:20px}
 .auth-gate .auth-field input{flex:1;min-width:0;height:100%;margin:0;padding:0 12px 0 0;border:0;border-radius:16px;background:transparent;box-shadow:none;outline:0;font:400 16px 'Be Vietnam Pro',system-ui,sans-serif;color:#2b1a14}
+/* Không cho trình duyệt tô nền xanh khi tự điền email/mật khẩu */
+.auth-gate .auth-field input:-webkit-autofill,.auth-gate .auth-field input:-webkit-autofill:hover,.auth-gate .auth-field input:-webkit-autofill:focus{-webkit-text-fill-color:#2b1a14;caret-color:#2b1a14;transition:background-color 0s 600000s}
+/* Ẩn nút xem mật khẩu có sẵn của Edge, chỉ giữ nút của trang */
+.auth-gate .auth-field input::-ms-reveal,.auth-gate .auth-field input::-ms-clear{display:none}
 .auth-gate .auth-eye{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:42px;min-height:0;margin:0 4px 0 -10px;padding:0;border:0;border-radius:12px;background:transparent;box-shadow:none;color:inherit;cursor:pointer}
 .auth-gate .auth-eye svg{width:20px;height:20px}
 .auth-gate .eye-on,.auth-gate .auth-eye[aria-pressed=true] .eye-off{display:none}
