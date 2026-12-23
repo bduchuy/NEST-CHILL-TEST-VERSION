@@ -15,6 +15,18 @@
 </style>
 
 </head><body>
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <h1 id="authTitle">Nest Chill</h1>
+    <p>Đăng nhập tài khoản của quán</p>
+    <form id="authForm" hidden>
+      <label>Email<input type="email" id="authEmail" autocomplete="username" required></label>
+      <label>Mật khẩu<input type="password" id="authPassword" autocomplete="current-password" required></label>
+      <button type="submit" id="authSubmit">Đăng nhập</button>
+    </form>
+    <p class="auth-msg" id="authMsg" role="alert"></p>
+  </div>
+</div>
 <meta name="claude:search" content="Công cụ nhập đơn từ GrabFood, ShopeeFood, beFood, Xanh SM cho quán nước yến, cà phê, matcha, trà. Nhập món, chọn size, xem tem 50x30mm, tải file in tem, theo dõi trạng thái đơn và doanh thu trong ngày. Có bộ lọc trạng thái đơn và xuất báo cáo Excel theo ngày, tuần, tháng.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500..800;1,500..700&display=swap">
@@ -470,7 +482,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <button type="button" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M10 19v-8M16 19V8M22 19V3"/></svg></span><span><b>Tổng quan</b></span></button>
       
       <button type="button" data-page="print"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><span><b>Trung tâm in tem</b></span></button>
-      <div class="nav-group"><button type="button" id="navSettings" aria-expanded="false" aria-controls="navSettingsSub"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></span><span><b>Cài đặt</b></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-sub" id="navSettingsSub" hidden><button type="button" data-page="export"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><b>Xuất báo cáo</b></span></button><button type="button" id="navBackup" aria-haspopup="dialog"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><b>Sao lưu dữ liệu</b></span></button></div></div>
+      <div class="nav-group"><button type="button" id="navSettings" aria-expanded="false" aria-controls="navSettingsSub"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></span><span><b>Cài đặt</b></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-sub" id="navSettingsSub" hidden><button type="button" data-page="export"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><b>Xuất báo cáo</b></span></button><button type="button" id="navBackup" aria-haspopup="dialog"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><b>Sao lưu dữ liệu</b></span></button>
+        <button type="button" id="navLogout"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span><b>Đăng xuất</b></span></button></div></div>
     </div>
     <div class="side-foot"><svg class="waves" viewBox="0 0 236 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 94 C66 26 130 114 236 53" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.85"/><path d="M0 107 C66 39 130 127 236 66" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.76"/><path d="M0 120 C66 52 130 140 236 79" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.67"/><path d="M0 133 C66 65 130 153 236 92" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.58"/><path d="M0 146 C66 78 130 166 236 105" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.49"/><path d="M0 159 C66 91 130 179 236 118" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.4"/><path d="M0 172 C66 104 130 192 236 131" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.31"/></svg><p>Tinh hoa Tổ Yến<br>Cho cuộc sống an lành</p>
 <svg class="side-scene" viewBox="0 0 236 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1607,7 +1620,10 @@ function parseOrderImagesRequest(images,onUpload,onAnalyzing){
     xhr.onerror=function(){reject(new Error('Không thể kết nối máy chủ để đọc ảnh. Vui lòng thử lại.'))};
     xhr.ontimeout=function(){reject(new Error('Đọc ảnh mất quá nhiều thời gian. Vui lòng thử lại.'))};
     xhr.timeout=120000;
-    xhr.send(JSON.stringify({images:images,menu:MENU,ice:ICE,sweet:SWEET,extraOptions:EXTRA_OPTIONS}));
+    (window.ncAuth?window.ncAuth.token():Promise.resolve('')).then(function(token){
+      if(token)xhr.setRequestHeader('Authorization','Bearer '+token);
+      xhr.send(JSON.stringify({images:images,menu:MENU,ice:ICE,sweet:SWEET,extraOptions:EXTRA_OPTIONS}));
+    }).catch(function(){reject(new Error('Không lấy được phiên đăng nhập. Hãy tải lại trang.'))});
   });
 }
 function importOrderImages(files){
@@ -1681,10 +1697,12 @@ function importMenuImages(files){
     return total(images)<=4000000?images:compress(1600,0.7);
   }).then(function(images){
     if(total(images)>4000000)throw new Error('Ảnh vẫn còn quá lớn. Hãy chọn ít ảnh hơn hoặc chia menu thành nhiều lần nhập.');
-    return fetch('/api/parse-menu',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({images:images,menu:MENU.map(function(m){return {n:m.n,label:m.label||''}}),groups:GROUPS})
+    return (window.ncAuth?window.ncAuth.token():Promise.resolve('')).then(function(token){
+      return fetch('/api/parse-menu',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+        body:JSON.stringify({images:images,menu:MENU.map(function(m){return {n:m.n,label:m.label||''}}),groups:GROUPS})
+      });
     });
   }).then(function(response){
     return response.text().then(function(text){
@@ -3188,6 +3206,9 @@ setSync();renderForm();render();initData();
 <link rel="stylesheet" href="print-center.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="auth.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="auth.js"></script>
 <script>
 /* Giao diện: thanh trên cùng */
 (function(){

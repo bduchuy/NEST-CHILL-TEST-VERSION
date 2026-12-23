@@ -2,6 +2,7 @@
 
 const { generateVisionJSON } = require('./_lib/vision');
 const { reserveVisionRequest } = require('./_lib/usage-limit');
+const { requireShopMember } = require('./_lib/auth');
 
 /**
  * POST /api/parse-menu
@@ -283,7 +284,7 @@ function applyCors(req, res) {
   res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   return true;
 }
 
@@ -296,6 +297,9 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'POST, OPTIONS');
     return fail(res, 405, 'method_not_allowed', 'Chỉ hỗ trợ POST.');
   }
+
+  const auth = await requireShopMember(req);
+  if (!auth.ok) return fail(res, auth.status, auth.code, auth.message);
 
   let body = req.body;
   if (typeof body === 'string') {
