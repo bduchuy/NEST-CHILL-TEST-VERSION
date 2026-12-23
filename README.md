@@ -1,6 +1,10 @@
 # NEST-CHILL
 Manage orders on Food Apps
 
+## Đăng nhập
+
+Web yêu cầu đăng nhập bằng tài khoản Supabase có trong bảng `shop_members`. `/api/parse-order` và `/api/parse-menu` bắt buộc header `Authorization: Bearer <access_token>` (thiếu hoặc sai: `401`, không phải thành viên: `403`). Thêm thành viên trong SQL Editor của Supabase: `insert into public.shop_members (user_id) select id from auth.users where email = '...';`
+
 ## API đọc ảnh đơn bằng Vision AI
 
 `POST /api/parse-order` là một Vercel Function đọc ảnh đơn Food App (GrabFood, ShopeeFood, beFood, Xanh SM) **và** các tài liệu dạng bảng như phiếu xuất kho/phiếu chuyển kho/bảng kê hàng hóa. Vision AI nhận diện cột tên hàng và số lượng, sau đó chuẩn hóa về JSON đúng cấu trúc dòng đơn mà `index.html` đang lưu. Ảnh không cần có giao diện Food App.
