@@ -1368,7 +1368,7 @@ function openOrderEdit(g){
   oeRender();$('orderEditDialog').showModal();
 }
 function oeRender(){
-  var max=oe.imported?9999:50;
+  var max=oe.imported||oe.src.some(function(x){return x.qty>50})?9999:50;
   $('oeWarnings').textContent=(oe.imported?oe.warnings:[]).map(function(w){return (w.index==null?'':'Dòng '+(w.index+1)+': ')+w.message}).join(' · ');
   $('orderEditDialog').querySelector('[data-oe="save"]').disabled=!oe.rows.length;
   var names=MENU.map(function(m){return m.n});
@@ -1399,7 +1399,7 @@ function oeSum(){
 function oeSave(){
   var code=$('oeCode').value.trim(),app=$('oeApp').value,date=$('oeDate').value,time=$('oeTime').value,err=$('oeErr');
   if(!code||!app||!date||!time){err.textContent='Nhập đủ mã đơn, Food App, ngày và giờ.';return}
-  var max=oe.imported?9999:50;
+  var max=oe.imported||oe.src.some(function(x){return x.qty>50})?9999:50;
   if(!oe.rows.length){err.textContent='Đơn cần có ít nhất một món.';return}
   if(oe.rows.some(function(l){return !l.item||!String(l.size||'').trim()||!(+l.qty>=1&&+l.qty<=max)})){err.textContent='Mỗi món cần tên món, size và số lượng từ 1 đến '+max+'.';return}
   if(oe.imported){oeSaveImport(code,app,date,time);return}
