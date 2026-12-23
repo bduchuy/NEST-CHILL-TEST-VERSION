@@ -395,3 +395,16 @@
   #page-orders .orders-filter-mobile .th-filter{flex:1 1 0;width:auto;height:36px;padding:0 10px;border:1px solid rgba(176,132,92,.3);background:#fffaf4;font-size:12px;font-weight:600}
   #page-orders .orders-filter-mobile .th-filter.is-on{border-color:#8a1c2c;background:#f6e4e2}
 }
+
+/* ---------- Trang tiếp nhận đơn ---------- */
+.intake{max-width:520px;margin:0 auto}
+.intake-card{margin:0 0 14px;padding:18px}
+.intake-card .intake-pick{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:96px;font-size:18px}
+.intake-pick .i{width:28px;height:28px}
+.intake-card .hint{margin:10px 0 0;text-align:center}
+.intake-card h3{margin:0 0 8px;font-size:15px}
+.intake-list{margin:0;padding:0;list-style:none}
+.intake-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.intake-list li span:last-child{text-align:right}
+.intake-list small{display:block;opacity:.7}
+.intake-list .empty{justify-content:center;opacity:.7}
