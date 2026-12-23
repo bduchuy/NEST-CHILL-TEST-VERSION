@@ -1,6 +1,7 @@
 'use strict';
 
-const { generateVision } = require('./_lib/vision');
+const { generateVisionJSON } = require('./_lib/vision');
+const { reserveVisionRequest } = require('./_lib/usage-limit');
 
 /**
  * POST /api/parse-menu
@@ -15,15 +16,12 @@ const { generateVision } = require('./_lib/vision');
  *   groups  string[] (tùy chọn) Tên các nhóm món hiện có, để AI dùng lại đúng tên nhóm
  *
  * Biến môi trường:
- *   GEMINI_API_KEY     (bắt buộc)
- *   GEMINI_MODEL       (tùy chọn, mặc định gemini-2.5-flash)
+ *   GEMINI_API_KEY / GROQ_API_KEY / CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN (cấu hình ít nhất một)
+ *   AI_FREE_PROVIDERS (tùy chọn): giới hạn provider được phép; bỏ trống dùng các provider có API key
+ *   Thứ tự provider cố định: Gemini -> Groq -> Cloudflare
  *   ALLOWED_ORIGINS    (tùy chọn) Danh sách origin được phép, ngăn cách bằng dấu phẩy
  */
 
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
-const DEFAULT_MODEL = 'gemini-2.5-flash';
-// Menu dài cần nhiều token đầu ra hơn đọc một đơn hàng nên timeout rộng hơn parse-order.
-const TIMEOUT_MS = 50000;
 const MAX_IMAGES = 4;
 // Vercel giới hạn body 4.5 MB; base64 là chuỗi nên đếm theo số ký tự.
 const MAX_TOTAL_BASE64_CHARS = 4300000;
@@ -299,9 +297,6 @@ module.exports = async function handler(req, res) {
     return fail(res, 405, 'method_not_allowed', 'Chỉ hỗ trợ POST.');
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return fail(res, 500, 'server_not_configured', 'Server chưa cấu hình GEMINI_API_KEY.');
-
   let body = req.body;
   if (typeof body === 'string') {
     try {
@@ -333,23 +328,29 @@ module.exports = async function handler(req, res) {
   const existing = sanitizeExisting(body.menu);
   const groups = sanitizeList(body.groups);
 
-  let vision;
+  let usageLimit;
   try {
-    vision = await generateVision({
-      systemPrompt: SYSTEM_PROMPT,
+    usageLimit = await reserveVisionRequest(images.length);
+  } catch (err) {
+    return fail(res, err.status || 503, err.code || 'usage_guard_unavailable', err.message || 'Không thể kiểm tra hạn mức Vision AI.');
+  }
+
+  let ai;
+  try {
+    ai = await generateVisionJSON({
       images,
+      systemPrompt: SYSTEM_PROMPT,
       userText: buildUserText({ groups }),
-      maxOutputTokens: 16000,
       responseSchema: buildResponseSchema(),
-      timeoutMs: 45000,
+      maxOutputTokens: 16000,
+      task: 'menu',
     });
   } catch (err) {
-    if (err.code === 'vision_not_configured') return fail(res, 500, 'server_not_configured', 'Cần cấu hình GEMINI_API_KEY hoặc GROQ_API_KEY trên Vercel.');
-    console.error('parse-menu: tất cả Vision provider đều thất bại', err.failures || err);
-    return fail(res, 502, 'vision_unavailable', 'Các dịch vụ Vision AI hiện không khả dụng hoặc đã hết hạn mức. Vui lòng thử lại sau.');
+    console.error('parse-menu: tất cả nhà cung cấp Vision AI đều thất bại', err);
+    return fail(res, err.status || 503, err.code || 'vision_unavailable', err.message || 'Không thể đọc ảnh bằng Vision AI.');
   }
-  const parsed = vision.parsed;
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fail(res, 502, 'bad_model_output', 'Vision AI không trả về kết quả đúng cấu trúc.');
+  const parsed = ai.data;
+  const model = ai.model;
   if (parsed.is_menu === false) {
     return fail(res, 422, 'not_a_menu', 'Ảnh này không giống menu hoặc bảng giá đồ uống.');
   }
@@ -358,8 +359,11 @@ module.exports = async function handler(req, res) {
   return res.status(200).json({
     ok: true,
     ...result,
-    model: vision.model,
-    provider: vision.provider,
-    usage: vision.usage,
+    provider: ai.provider,
+    fallback: ai.fallback,
+    model_fallback: ai.model_fallback,
+    model,
+    usage: ai.usage,
+    usage_limit: { used: usageLimit.used, limit: usageLimit.limit, reset_timezone: 'Asia/Ho_Chi_Minh' },
   });
 };
