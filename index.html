@@ -17,12 +17,16 @@
 </head><body>
 <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-card">
-    <h1 id="authTitle">Nest Chill</h1>
-    <p>Đăng nhập tài khoản của quán</p>
+    <img class="auth-mark" src="assets/login-mark.png" alt="" width="57" height="58">
+    <span class="auth-brand">CTCP YẾN SÀO NHA TRANG</span>
+    <h1 id="authTitle">Đăng nhập</h1>
+    <p class="auth-welcome">Chào mừng bạn trở lại!</p>
     <form id="authForm" hidden>
-      <label>Email<input type="email" id="authEmail" autocomplete="username" required></label>
-      <label>Mật khẩu<input type="password" id="authPassword" autocomplete="current-password" required></label>
-      <button type="submit" id="authSubmit">Đăng nhập</button>
+      <label for="authEmail">Email</label>
+      <div class="auth-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><input type="email" id="authEmail" autocomplete="username" placeholder="Nhập email của bạn" required></div>
+      <label for="authPassword">Mật khẩu</label>
+      <div class="auth-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="authPassword" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" class="auth-eye" id="authEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="eye-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg><svg class="eye-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <button type="submit" class="auth-submit" id="authSubmit">Đăng nhập <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
     <p class="auth-msg" id="authMsg" role="alert"></p>
   </div>

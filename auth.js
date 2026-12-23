@@ -15,6 +15,13 @@
 
   var admitted;
   var ready = new Promise(function (resolve) { admitted = resolve; });
+  var eye = $('authEye');
+  function showPassword(show) {
+    $('authPassword').type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  }
+  eye.addEventListener('click', function () { showPassword($('authPassword').type === 'password'); });
 
   function lock(locked, text) {
     if (!locked) admitted(client);
@@ -81,6 +88,7 @@
           return;
         }
         $('authPassword').value = '';
+        showPassword(false);
         return admit(res.data.session);
       })
       .catch(function () { msg.textContent = 'Không kết nối được máy chủ. Vui lòng thử lại.'; })
