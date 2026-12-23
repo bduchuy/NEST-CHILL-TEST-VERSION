@@ -11,6 +11,16 @@
 .order-image-progress[hidden]{display:none}
 #oeWarnings:empty,#oeCheck:empty{display:none}
 #oeWarnings,#oeCheck{margin:0 0 12px}
+.oe-date-check{margin:0 0 12px;padding:12px;border:1px solid #e0a93f;border-radius:12px;background:#fff6dc;color:#5a3a06;font-size:13.5px}
+.oe-date-check[hidden]{display:none}
+.oe-date-check p{margin:0 0 10px;line-height:1.45}
+.oe-date-actions{display:flex;flex-wrap:wrap;gap:8px}
+.oe-date-actions button{flex:1 1 140px;min-height:40px;padding:0 10px;border:1px solid #c9962f;border-radius:10px;background:#fff;color:#5a3a06;font-weight:700;cursor:pointer}
+.oe-date-actions button[aria-pressed="true"]{border-color:#6b1423;background:#6b1423;color:#fff}
+.order-notice{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 36px));padding:12px 14px;border:1px solid #e0a93f;border-radius:14px;background:#fff6dc;color:#4a2f05;box-shadow:0 10px 30px rgba(60,20,10,.22);font-size:13.5px}
+.order-notice[hidden]{display:none}
+.order-notice button{flex:none}
+@media(max-width:640px){.order-notice{display:none}}
 .order-edit .oe-copy{position:absolute;top:-19px;right:92px;padding:2px 8px;border:1px solid #dccbb8;border-radius:7px;background:#fff;color:#6b1423;font-size:11.5px;cursor:pointer}
 </style>
 
@@ -762,6 +772,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
 <div class="toast" id="toast" hidden></div>
 <div class="drop-overlay" id="dropOverlay" aria-hidden="true"><div><span id="dropTitle">Thả ảnh đơn vào đây</span><small id="dropHint">JPG, PNG, WebP hoặc GIF · tối đa 4 ảnh của cùng một đơn</small></div></div>
 
+<div class="order-notice" id="orderNotice" role="status" hidden><span id="orderNoticeText"></span><button type="button" class="btn small primary" id="orderNoticeView">Xem</button><button type="button" class="btn small" id="orderNoticeClose" aria-label="Đóng thông báo">×</button></div>
+
 <dialog class="order-edit" id="orderEditDialog" aria-labelledby="oeTitle">
   <header><h2 id="oeTitle">Sửa đơn</h2><button type="button" class="oe-x" data-oe="close" aria-label="Đóng">×</button></header>
   <div class="oe-body">
@@ -770,6 +782,13 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;background-ima
       <label>Food App<select id="oeApp"></select></label>
       <label>Ngày<input id="oeDate" type="date"></label>
       <label>Giờ<input id="oeTime" type="time"></label>
+    </div>
+    <div class="oe-date-check" id="oeDateCheck" role="alert" hidden>
+      <p id="oeDateText"></p>
+      <div class="oe-date-actions">
+        <button type="button" data-oe="date-today" id="oeDateToday" aria-pressed="false">Đổi thành hôm nay</button>
+        <button type="button" data-oe="date-keep" id="oeDateKeep" aria-pressed="false"></button>
+      </div>
     </div>
     <div class="note warn" id="oeWarnings"></div>
     <div class="note" id="oeCheck" role="status" aria-live="polite"></div>
@@ -1109,7 +1128,7 @@ function uploadOld(old,menu){
   return cloud.importLines(old).then(function(n){
     try{localStorage.setItem(UPLOADED_KEY,'1')}catch(e){}
     if(menu||!configRevision){if(menu){MENU=menu.menu;GROUPS=menu.groups||GROUPS;ICE=menu.ice||ICE;SWEET=menu.sweet||SWEET;NOTES=menu.notes||NOTES;EXTRA_OPTIONS=menu.extraOptions||EXTRA_OPTIONS}saveMenuConfig();renderForm();render()}
-    toast('Đã đưa '+n+' dòng đơn lên cloud');return reloadCloud();
+    toast('Đã đưa '+n+' dòng đơn lên cloud');seenIds=null;return reloadCloud();
   }).catch(function(){toast('Chưa đưa được dữ liệu lên cloud. Hãy thử lại trong mục Sao lưu dữ liệu.')});
 }
 function startCloud(client){
@@ -1437,7 +1456,35 @@ function renderTems(gs){
   grid.innerHTML=tems.map(function(t,i){return '<div class="tembox"><div class="cap">#'+t.stt+' · Tem '+(i+1)+'/'+tems.length+'</div><img class="temimg" src="'+TEMIMG[i].url+'" alt="'+esc(TEMIMG[i].alt)+'" width="591" height="354"><div class="tact"><button class="btn small" type="button" data-png="'+i+'">Tải ảnh PNG</button></div></div>'}).join('');
 }
 var lastTems=[];
+/* Đơn mới từ máy khác nhưng khác ngày đang xem sẽ không hiện trong danh sách, nên phải báo riêng. */
+var seenIds=null,seenUntil=0,otherDay=[];
+function checkOtherDayOrders(){
+  if(mode!=='cloud'||!ready)return;
+  if(!seenIds){
+    seenIds=new Set();
+    lines.forEach(function(l){seenIds.add(l.id);seenUntil=Math.max(seenUntil,l.createdAt||0)});
+  }else{
+    lines.forEach(function(l){
+      if(seenIds.has(l.id))return;
+      seenIds.add(l.id);
+      var key=l.date+'|'+l.code;
+      if((l.createdAt||0)>seenUntil&&!otherDay.some(function(o){return o.key===key}))otherDay.push({key:key,date:l.date,code:l.code,app:l.app});
+    });
+  }
+  /* Đã xem ngày đó hoặc đơn không còn thì bỏ thông báo */
+  otherDay=otherDay.filter(function(o){return o.date!==view.date&&lines.some(function(l){return l.date+'|'+l.code===o.key})});
+  var last=otherDay[otherDay.length-1];
+  $('orderNotice').hidden=!last;
+  if(last)$('orderNoticeText').textContent='Đơn mới '+last.code+' ('+last.app+') thuộc ngày '+vnDate(last.date)+(otherDay.length>1?', và '+(otherDay.length-1)+' đơn khác':'')+'.';
+}
+$('orderNoticeView').addEventListener('click',function(){
+  var last=otherDay[otherDay.length-1];if(!last)return;
+  view.date=last.date;view.app='';view.status='';view.q='';$('vSearch').value='';sel.clear();currentOrderPage=1;
+  showPage('orders');render();renderForm();
+});
+$('orderNoticeClose').addEventListener('click',function(){otherDay=[];$('orderNotice').hidden=true});
 function render(){
+  checkOtherDayOrders();
   renderIntake();
   var gs=groupsOf(view.date);
   sel.forEach(function(k){if(!gs.some(function(g){return g.key===k}))sel.delete(k)});
@@ -1535,8 +1582,30 @@ function openImageImport(result){
   $('oeTitle').textContent='Kiểm tra đơn đọc từ ảnh';
   $('oeCode').value=o.code||'';$('oeApp').innerHTML=oeOptions(APPS.map(function(a){return a.n}),o.app||'Khác');
   $('oeDate').value=o.date||todayStr();$('oeTime').value=o.time||new Date().toTimeString().slice(0,5);$('oeErr').textContent='';
-  oeRender();$('orderEditDialog').showModal();
+  oe.readDate=$('oeDate').value;oe.dateChoice='';
+  oeDateCheck();oeRender();$('orderEditDialog').showModal();
 }
+/* Ngày đọc từ ảnh khác hôm nay: bắt người dùng chọn đổi hay giữ, vì đơn sẽ không nằm trong danh sách hôm nay. */
+function oeDateCheck(){
+  var box=$('oeDateCheck'),today=todayStr(),need=!!(oe&&oe.imported&&oe.readDate!==today&&oe.dateChoice!=='manual');
+  box.hidden=!need;
+  if(!need)return;
+  $('oeDateText').textContent='Ngày đọc từ ảnh là '+vnDate(oe.readDate)+', khác hôm nay ('+vnDate(today)+'). Bạn muốn đổi thành hôm nay không?';
+  $('oeDateKeep').textContent='Giữ ngày '+vnDate(oe.readDate);
+  $('oeDateToday').setAttribute('aria-pressed',String(oe.dateChoice==='today'));
+  $('oeDateKeep').setAttribute('aria-pressed',String(oe.dateChoice==='keep'));
+}
+function chooseImportDate(choice){
+  oe.dateChoice=choice;$('oeDate').value=choice==='today'?todayStr():oe.readDate;
+  $('oeErr').textContent='';oeDateCheck();
+}
+/* Tự sửa ô ngày cũng là một lựa chọn */
+$('oeDate').addEventListener('change',function(){
+  if(!oe||!oe.imported)return;
+  var value=$('oeDate').value;
+  oe.dateChoice=value===todayStr()?'today':value===oe.readDate?'keep':'manual';
+  $('oeErr').textContent='';oeDateCheck();
+});
 function importSignature(l){
   var fold=function(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()};
   var o=l.options||{},opts=Object.keys(o).filter(function(k){return o[k]}).sort().map(function(k){return fold(k)+':'+fold(o[k])}).join(',');
@@ -1555,7 +1624,7 @@ function openOrderEdit(g){
   var src=lines.filter(function(x){return ids.indexOf(x.id)>=0});
   if(!src.length)return;
   oe={key:g.key,src:src,rows:src.map(function(x){return Object.assign({},x,{orig:x,options:Object.assign({},x.options||{})})})};
-  $('oeTitle').textContent='Sửa đơn '+g.code;
+  $('oeTitle').textContent='Sửa đơn '+g.code;$('oeDateCheck').hidden=true;
   $('oeCode').value=src[0].code;$('oeApp').innerHTML=oeOptions(APPS.map(function(a){return a.n}),src[0].app);
   $('oeDate').value=src[0].date;$('oeTime').value=src[0].time;$('oeErr').textContent='';
   oeRender();$('orderEditDialog').showModal();
@@ -1595,7 +1664,13 @@ function oeSave(){
   var max=oe.imported||oe.src.some(function(x){return x.qty>50})?9999:50;
   if(!oe.rows.length){err.textContent='Đơn cần có ít nhất một món.';return}
   if(oe.rows.some(function(l){return !l.item||!String(l.size||'').trim()||!(+l.qty>=1&&+l.qty<=max)})){err.textContent='Mỗi món cần tên món, size và số lượng từ 1 đến '+max+'.';return}
-  if(oe.imported){oeSaveImport(code,app,date,time);return}
+  if(oe.imported){
+    if(!$('oeDateCheck').hidden&&!oe.dateChoice){
+      err.textContent='Hãy chọn đổi thành hôm nay hay giữ ngày trên ảnh.';
+      $('oeDateCheck').scrollIntoView({block:'center'});return;
+    }
+    oeSaveImport(code,app,date,time);return;
+  }
   var own=oe.src.map(function(x){return x.id});
   if(lines.some(function(x){return own.indexOf(x.id)<0&&x.date===date&&x.code===code})){err.textContent='Mã đơn này đã có trong ngày đã chọn.';return}
   var first=oe.src[0],kept={};
@@ -1610,6 +1685,11 @@ function oeSave(){
 }
 /* Lưu đơn đọc từ ảnh: chặn dòng trùng với đơn đã lưu cùng mã, ứng dụng và ngày */
 function oeSaveImport(code,app,date,time){
+  var taken=lines.some(function(l){return l.date===date&&String(l.code||'').trim().toLowerCase()===code.toLowerCase()});
+  /* Điện thoại chỉ tạo đơn mới: trùng ngày + mã là từ chối, kể cả khác Food App */
+  if(taken&&(activePage==='intake'||window.matchMedia('(max-width:640px)').matches)){
+    $('oeErr').textContent='Đơn '+code+' ngày '+vnDate(date)+' đã có. Muốn thêm món, hãy sửa đơn trên máy tính.';return;
+  }
   var known={},dup=0,stamp=Date.now();
   var same=lines.filter(function(l){return l.date===date&&l.app===app&&String(l.code||'').trim().toLowerCase()===code.toLowerCase()});
   same.forEach(function(l){var k=importSignature(l);known[k]=(known[k]||0)+1});
@@ -1624,7 +1704,7 @@ function oeSaveImport(code,app,date,time){
   var draft=oe,save=$('orderEditDialog').querySelector('[data-oe="save"]');save.disabled=true;
   saveImportedLines(recs).then(function(){
     if(oe===draft)$('orderEditDialog').close();
-    view.date=date;sel.clear();currentOrderPage=1;render();toast('Đã nhập '+recs.length+' dòng từ ảnh');
+    view.date=date;sel.clear();currentOrderPage=1;render();toast('Đã nhập '+recs.length+' dòng từ ảnh'+(date===todayStr()?'':' vào ngày '+vnDate(date)));
   }).catch(function(err){save.disabled=false;$('oeErr').textContent='Chưa lưu được đơn: '+(err&&err.message||'vui lòng thử lại')});
 }
 $('orderEditDialog').addEventListener('click',function(e){
@@ -1632,6 +1712,8 @@ $('orderEditDialog').addEventListener('click',function(e){
   var a=b.dataset.oe;
   if(a==='close')this.close();
   else if(a==='save')oeSave();
+  else if(a==='date-today')chooseImportDate('today');
+  else if(a==='date-keep')chooseImportDate('keep');
   else if(a==='add'){oe.rows.push({item:'',size:'',qty:1,ice:'',sweet:'',note:'',options:{}});oeRender()}
   else if(a==='copy'){var c=oe.rows[+b.dataset.i];oe.rows.splice(+b.dataset.i+1,0,Object.assign({},c,{options:Object.assign({},c.options)}));oeRender()}
   else if(a==='remove'){oe.rows.splice(+b.dataset.i,1);oeRender()}
