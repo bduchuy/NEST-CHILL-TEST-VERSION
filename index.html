@@ -1385,8 +1385,8 @@ function orderDetailHTML(g){
     var more=[l.ice,l.sweet,l.note].concat(Object.keys(l.options||{}).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]})).filter(Boolean).join(' · ');
     return '<div class="ox-line'+(cx?' is-cancelled':'')+'"><div class="ox-main"><div class="ox-name"><b>'+esc(l.item)+'</b> <span>('+esc(l.size)+')</span> × <input type="number" min="1" max="99" inputmode="numeric" data-line-qty="'+l.id+'" value="'+(l.qty||1)+'" aria-label="Số lượng '+esc(name)+'"'+off+'></div><small>'+esc(more)+(cx&&g.status!=='Hủy'?' · hủy':'')+'</small></div>'+
       '<b class="ox-price">'+money(priceOf(l))+'</b>'+
-      '<div class="table-item-actions"><button type="button" data-edit="'+l.id+'"'+off+'>Sửa</button><button type="button" data-del="'+l.id+'"'+off+'>Xóa</button></div></div>';
-  }).join('')+'</div><div class="ox-foot"><button type="button" class="btn small" data-print-order'+(!g.qty||off?' disabled':'')+'>In tem</button><span>Tổng số ly <b>'+g.qty+' ly</b></span><strong>'+money(g.total)+'</strong></div>';
+      '<div class="table-item-actions"><button type="button" class="ox-act" data-edit="'+l.id+'" title="Sửa món" aria-label="Sửa '+esc(name)+'"'+off+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></button><button type="button" class="ox-act is-del" data-del="'+l.id+'" title="Xóa món" aria-label="Xóa '+esc(name)+'"'+off+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div></div>';
+  }).join('')+'</div><div class="ox-foot"><span>Tổng số ly <b>'+g.qty+' ly</b></span><strong>'+money(g.total)+'</strong></div>';
 }
 function toggleOrder(key){
   var open=!expanded.has(key);
@@ -2225,7 +2225,9 @@ document.addEventListener('click',function(e){
     if(b.dataset.edit){var l=lines.filter(function(x){return x.id===b.dataset.edit})[0];if(l){editing=l.id;f={code:l.code,app:l.app,date:l.date,time:l.time,group:(menuItem(l.item)||{}).g||l.group||'',item:l.item,size:l.size,ice:l.ice,sweet:l.sweet,qty:l.qty||1,note:l.note||'',options:Object.assign({},l.options||{})};renderForm();openOrderForm()}return}
     if(b.dataset.del){
       if(b.dataset.armed){removeLine(b.dataset.del);toast('Đã xóa món');return}
-      b.dataset.armed='1';b.textContent='Bấm lại để xóa';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='Xóa'}},3000);return;
+      var label=b.getAttribute('aria-label');
+      b.dataset.armed='1';b.title='Bấm lại để xóa';b.setAttribute('aria-label','Bấm lại để xóa');toast('Bấm lần nữa để xóa món');
+      setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.title='Xóa món';b.setAttribute('aria-label',label)}},3000);return;
     }
   }
 });
