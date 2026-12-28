@@ -944,7 +944,7 @@ var appColor=function(n){var a=APPS.filter(function(x){return x.n===n})[0];retur
 var APP_LOGOS={GrabFood:'grabfood',ShopeeFood:'shopeefood',beFood:'befood','Xanh SM':'xanhsm'};
 function appIcon(name){
   var k=APP_LOGOS[name];
-  return k?'<span class="app-ico '+k+'" aria-hidden="true"><img src="assets/apps/'+k+'.svg" alt=""></span>':'<span class="app-ico other" aria-hidden="true"><img src="assets/apps/other.png" alt=""></span>';
+  return k?'<span class="app-ico '+k+'" aria-hidden="true"><img src="assets/apps/'+k+'.svg" alt=""></span>':'<span class="app-ico other" aria-hidden="true"><img src="assets/apps/other.png?v=2" alt=""></span>';
 }
 var statusMeta=function(k){return STATUS.filter(function(s){return s.k===k})[0]||STATUS[0]};
 var toastTimer;
