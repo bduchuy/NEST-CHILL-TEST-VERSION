@@ -84,6 +84,8 @@
   :is(.orders-table,.pc-table,.data-table) tbody td{transition:background-color .2s}
   input:not([type=checkbox]):not([type=radio]),textarea,.seltrigger{transition:border-color .2s,box-shadow .2s,background-color .2s}
   input[type=checkbox]:checked{animation:mPop .3s var(--m-spring)}
+  /* bảng Trung tâm in tem vẽ lại sau mỗi lần chọn: không cho ô đã tích nảy lại */
+  #page-print .pc-table input[type=checkbox]:checked{animation:none}
   :is(.chip,.seg-tabs button,.ex-kinds button){transition:background-color .2s,color .2s,border-color .2s,transform .18s var(--m-out),box-shadow .2s}
   :is(.chip[aria-pressed="true"],.seg-tabs button[aria-pressed="true"]){animation:mPop .3s var(--m-spring)}
 
