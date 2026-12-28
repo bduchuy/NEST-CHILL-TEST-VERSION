@@ -1,7 +1,7 @@
 /* ==========================================================================
    Chuyển động: chỉ gắn class và hiệu ứng, không đụng dữ liệu.
    - .m-enter: trang vừa mở, các khối lần lượt hiện ra (gỡ sau đó để việc vẽ lại không nhấp nháy)
-   - .m-rows: danh sách vừa đổi (chuyển trang, lọc, chọn đơn)
+   - .m-rows: danh sách vừa đổi (chuyển trang, lọc)
    - .m-reveal: khối nằm dưới màn hình, hiện dần khi cuộn tới
    Tắt hoàn toàn khi máy bật "giảm chuyển động".
    ========================================================================== */
@@ -76,7 +76,6 @@
     var target=null;
     if(t.closest('#pagination,#list thead th'))target=document.getElementById('list');
     else if(t.closest('#pcPages,.pc-list-controls'))target=page.querySelector('.pc-orders');
-    else if(t.closest('#pcRows tr,#pcSelAll,#pcClear'))target=page;
     else if(t.closest('#menuGroupChips'))target=document.getElementById('menuAdminList');
     else if(t.closest('#exKinds'))target=page.querySelector('.ex-desk');
     else if(t.closest('#revRange'))target=document.getElementById('revChart');
