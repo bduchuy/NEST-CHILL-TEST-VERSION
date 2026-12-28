@@ -28,6 +28,40 @@
   ind.setAttribute('aria-hidden', 'true');
   panel.insertBefore(ind, panel.firstChild);
 
+  /* Bản chữ đậm nằm trong khung kem: khung đi tới đâu, chữ đậm lộ ra tới đó */
+  var lens = document.createElement('span'), ghost = document.createElement('span');
+  lens.className = 'side-lens';
+  ghost.className = 'side-ghost';
+  lens.appendChild(ghost);
+  ind.appendChild(lens);
+
+  function offset(el) {
+    /* offsetTop/Left không tính transform nên không bị lệch khi mục đang chạy hiệu ứng */
+    var x = 0, y = 0;
+    while (el && el !== panel) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    return { x: x, y: y };
+  }
+
+  function paint() {
+    var pad = parseFloat(getComputedStyle(panel).paddingLeft) || 0;
+    var copy = document.createDocumentFragment();
+    Array.prototype.forEach.call(panel.querySelectorAll('button'), function (b) {
+      if (!b.offsetHeight) return;
+      var item = document.createElement('span'), at = offset(b), name = b.querySelector('b');
+      item.className = 'side-copy';
+      item.style.cssText = 'top:' + at.y + 'px;left:' + (at.x - pad) + 'px;height:' + b.offsetHeight + 'px';
+      if (b.getAttribute('aria-expanded') === 'true') item.setAttribute('data-open', '');
+      if (name) item.style.font = getComputedStyle(name).font;
+      /* chỉ chép icon, tên và mũi tên; bỏ qua vệt sóng khi bấm */
+      Array.prototype.forEach.call(b.children, function (c) {
+        if (c.matches('.ico,.nav-caret') || c.querySelector('b')) item.appendChild(c.cloneNode(true));
+      });
+      copy.appendChild(item);
+    });
+    ghost.textContent = '';
+    ghost.appendChild(copy);
+  }
+
   /* Tên mục hiện khi rê chuột lúc thanh đang thu gọn */
   function titles(mini) {
     Array.prototype.forEach.call(panel.querySelectorAll('button'), function (b) {
@@ -35,8 +69,6 @@
       if (mini && name) b.title = name.textContent; else b.removeAttribute('title');
     });
   }
-
-  var current = null;
 
   /* Đặt tab vào mục đang chọn; mục nằm trong Cài đặt đang đóng thì đặt vào nút Cài đặt */
   function place() {
@@ -46,18 +78,13 @@
     Array.prototype.forEach.call(panel.querySelectorAll('.side-on'), function (b) { if (b !== on) b.classList.remove('side-on'); });
     if (on && on.getAttribute('aria-current') !== 'page') on.classList.add('side-on');
     if (!on || !on.offsetHeight) { ind.style.opacity = '0'; return; }
-    /* offsetTop không tính transform nên không bị lệch khi mục đang chạy hiệu ứng */
-    var top = 0, el = on;
-    while (el && el !== panel) { top += el.offsetTop; el = el.offsetParent; }
+    var top = offset(on).y;
+    paint();
     ind.style.height = on.offsetHeight + 'px';
-    ind.style.transform = 'translateY(' + top + 'px)';
+    /* hai lớp đi ngược nhau cùng nhịp, nên chữ đậm luôn đứng yên đúng chỗ */
+    ind.style.transform = 'translate3d(0,' + top + 'px,0)';
+    ghost.style.transform = 'translate3d(0,' + -top + 'px,0)';
     ind.style.opacity = '1';
-    if (on !== current) {
-      current = on;
-      ind.classList.remove('side-grow');
-      void ind.offsetWidth;
-      ind.classList.add('side-grow');
-    }
   }
 
   function setMini(mini, save) {

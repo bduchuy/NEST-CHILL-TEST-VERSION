@@ -1,7 +1,7 @@
 /* ==========================================================================
    SIDEBAR (máy tính, ≥821px): thanh bên vuông cạnh, trang bên phải bo góc; thu
-   gọn/mở rộng, mục đang chọn là "tab" nối liền vào nền trang và đi theo mục
-   đang chọn. Điện thoại giữ thanh dưới.
+   gọn/mở rộng, mục đang chọn là "tab" nối liền vào nền trang, trượt lên/xuống
+   giữa các mục. Điện thoại giữ thanh dưới.
    Nạp sau cùng.
    ========================================================================== */
 .side-head,.side-ind,.side-stars{display:none}
@@ -79,16 +79,23 @@
   html body .navdropdown .navdropdown-panel button .ico svg{width:19px;height:19px}
   html body .navdropdown .navdropdown-panel button .nav-caret{margin-left:auto;flex:none}
 
-  /* Mục đang chọn: trong suốt, nền là "tab" trượt phía sau */
-  html body .navdropdown .navdropdown-panel button[aria-current="page"],
-  html body .navdropdown .navdropdown-panel button.side-on{
-    width:100%;border-radius:999px 0 0 999px;background:transparent;box-shadow:none;color:#6b1423;
-  }
-  html body .side-ind{display:block;position:absolute;z-index:0;left:14px;right:0;top:0;height:44px;opacity:0;pointer-events:none;
+  /* Mục đang chọn: khung kem trượt lên/xuống phía trên các nút, mang theo bản chữ đậm */
+  html body .side-ind{display:block;position:absolute;z-index:3;left:14px;right:0;top:0;height:44px;opacity:0;pointer-events:none;
     border-radius:22px 0 0 22px;background:var(--side-tab)}
   .side-ind::before,.side-ind::after{content:"";position:absolute;right:0;width:20px;height:20px}
   .side-ind::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 19.5px,var(--side-tab) 20px)}
   .side-ind::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--side-tab) 20px)}
+
+  .side-lens{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+  .side-ghost{position:absolute;left:0;right:0;top:0}
+  .side-copy{position:absolute;right:14px;display:flex;align-items:center;gap:11px;padding:0 12px;color:#6b1423;white-space:nowrap}
+  .side-copy>span:not(.ico){display:block;min-width:0;overflow:hidden}
+  .side-copy b{display:block;overflow:hidden;text-overflow:ellipsis;font:inherit}
+  .side-copy .ico{display:grid;place-items:center;flex:none;width:20px;height:20px}
+  .side-copy .ico svg{width:19px;height:19px}
+  .side-copy .nav-caret{margin-left:auto;flex:none}
+  .side-copy[data-open] .nav-caret{transform:rotate(180deg)}
+  .navdropdown-panel:has(button[aria-current="page"]:focus-visible) .side-ind{box-shadow:inset 0 0 0 2px var(--side-top)}
 
   /* Mục con của Cài đặt */
   html body .navdropdown .nav-group{position:static;display:flex;flex-direction:column;flex:none;gap:10px}
@@ -105,9 +112,8 @@
   html.side-mini body .navdropdown .navdropdown-panel button{width:44px;justify-content:center;gap:0;padding:0;border-radius:50%}
   html.side-mini body .navdropdown .navdropdown-panel button span:not(.ico),
   html.side-mini body .navdropdown .navdropdown-panel button .nav-caret{display:none}
-  html.side-mini body .navdropdown .navdropdown-panel button[aria-current="page"],
-  html.side-mini body .navdropdown .navdropdown-panel button.side-on{width:66px;justify-content:flex-start;padding-left:12px;border-radius:999px 0 0 999px}
   html.side-mini body .side-ind{left:22px}
+  html.side-mini .side-copy>span:not(.ico),html.side-mini .side-copy .nav-caret{display:none}
   html.side-mini body .navdropdown .nav-sub{padding-left:0}
 
   /* Đốm sáng trang trí */
@@ -126,13 +132,11 @@
   html.side-anim body .wrap{transition:margin-left .38s cubic-bezier(.22,.9,.3,1)}
   html.side-anim body::before,html.side-anim body::after{transition:left .38s cubic-bezier(.22,.9,.3,1)}
   html.side-anim body .navdropdown .navdropdown-panel{transition:padding .38s cubic-bezier(.22,.9,.3,1)}
-  html.side-anim body .navdropdown .navdropdown-panel button{transition:width .38s cubic-bezier(.22,.9,.3,1),padding .38s,background-color .2s,color .28s,transform .18s}
-  html.side-anim body .side-ind{transition:left .38s cubic-bezier(.22,.9,.3,1),opacity .2s}
-  /* Đổi mục: tab chạy từ phía trang vào đúng mục, mép phải luôn dính liền với trang */
-  html.side-anim body .side-ind.side-grow{animation:sideGrow .32s cubic-bezier(.22,.9,.3,1) backwards}
-  /* Mục vừa chọn đổi nền và bề rộng ngay, nếu chạy chậm sẽ lộ một hộp hụt đè lên tab */
-  html.side-anim body .navdropdown .navdropdown-panel button[aria-current="page"],
-  html.side-anim body .navdropdown .navdropdown-panel button.side-on{transition:color .28s}
+  html.side-anim body .navdropdown .navdropdown-panel button{transition:width .38s cubic-bezier(.22,.9,.3,1),padding .38s,background-color .2s,color .2s,transform .18s}
+  /* Đổi mục: khung trượt dọc; khung và lớp chữ phải cùng thời lượng, cùng nhịp */
+  html.side-anim body .side-ind{will-change:transform;
+    transition:transform .42s cubic-bezier(.4,0,.2,1),left .38s cubic-bezier(.22,.9,.3,1),height .38s,opacity .2s}
+  html.side-anim body .side-ghost{will-change:transform;transition:transform .42s cubic-bezier(.4,0,.2,1)}
   html.side-anim body .navdropdown .navdropdown-panel button:not([aria-current="page"]):not(.side-on):hover{transform:translateX(3px)}
   html.side-anim body .navdropdown .navdropdown-panel button:active{transform:scale(.95)}
   .side-toggle svg{transition:transform .38s cubic-bezier(.34,1.5,.6,1)}
@@ -150,7 +154,6 @@
   .nav-sub:not([hidden])>button:nth-child(2){animation-delay:.06s}
   .side-stars i{animation:sideTwinkle 3.2s ease-in-out infinite}
 }
-@keyframes sideGrow{from{left:calc(100% - 44px)}}
 @keyframes sideIn{from{opacity:0;transform:translateX(-18px)}}
 @keyframes sideText{from{opacity:0;transform:translateX(-8px)}}
 @keyframes sidePop{from{opacity:0;transform:scale(.6) rotate(-30deg)}}
