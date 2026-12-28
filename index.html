@@ -1055,6 +1055,9 @@ function setStatus(keys,status){
   if(mode==='db')return Promise.all(ps.map(function(l){return store.doc(l.id).update({status:status,statusLocked:locked})})).catch(function(){toast('Chưa cập nhật được trạng thái')});
   lsSave();return Promise.resolve();
 }
+/* Đơn đã giao hoặc đã hủy thì khóa, không sửa thông tin được nữa */
+function isOrderClosed(g){return g.status==='Đã giao'||g.status==='Hủy'}
+function isDelivered(date,code){return groupsOf(date).some(function(g){return g.code===code&&g.status==='Đã giao'})}
 function isFinalStatus(status){
   return status==='Đã giao'||status==='Hủy';
 }
@@ -1382,7 +1385,7 @@ function filterBtn(key,label){
 var expanded=new Set(),narrowList=matchMedia('(max-width:900px)');
 narrowList.addEventListener('change',function(){render()});
 function orderDetailHTML(g){
-  var off=g.status==='Hủy'?' disabled':'';
+  var off=isOrderClosed(g)?' disabled':'';
   return '<div class="ox-lines'+(g.lines.length>1?' is-multi':'')+'">'+g.lines.map(function(l){
     var cx=l.status==='Hủy',name=l.item+' ('+l.size+')';
     var more=[l.ice,l.sweet,l.note].concat(Object.keys(l.options||{}).filter(function(k){return l.options[k]}).map(function(k){return k+': '+l.options[k]})).filter(Boolean).join(' · ');
@@ -1450,7 +1453,7 @@ function renderList(gs){
         ?'<span class="pill '+sm.c+' status-pill">'+'<svg class="status-symbol" viewBox="0 0 24 24" aria-hidden="true">'+(g.status==='Mới'?'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>':g.status==='Đã in'?'<path d="m5 12 4 4L19 6"/>':g.status==='Đã giao'?'<path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/>':'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>')+'</svg>'+statusText+'</span>'
         :'<div class="order-more-wrap status-wrap"><button type="button" class="pill '+sm.c+' status-pill" data-more-toggle aria-expanded="false" title="Đổi trạng thái">'+'<svg class="status-symbol" viewBox="0 0 24 24" aria-hidden="true">'+(g.status==='Mới'?'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>':g.status==='Đã in'?'<path d="m5 12 4 4L19 6"/>':g.status==='Đã giao'?'<path d="M3 7h11v11H3z"/><path d="M14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/>':'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>')+'</svg>'+statusText+'<svg class="status-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="order-more-menu" hidden>'+STATUS.map(function(s){return '<button type="button" data-set="'+s.k+'" aria-pressed="'+(g.status===s.k)+'"'+(g.status===s.k?' disabled':'')+'><span class="status-swatch s-'+s.c+'"></span>'+s.lab+'</button>'}).join('')+'</div></div>')+'</td>'+
       '<td class="order-time"><span>'+esc(g.time)+' • '+esc(vnDate(g.date))+'</span></td>'+
-      '<td class="col-actions"><div class="table-actions"><button type="button" class="icon-action" data-sel="1" title="Xem chi tiết đơn" aria-label="Xem chi tiết đơn"'+(!g.qty?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="icon-action print-action '+(g.status==='Mới'?'is-pending':'')+'" data-print-order title="In tem" aria-label="In tem"'+(!g.qty||g.status==='Hủy'?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></button><div class="order-more-wrap"><button type="button" class="icon-action" data-more-toggle aria-expanded="false" title="Thao tác khác" aria-label="Thao tác khác"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><div class="order-more-menu" hidden><button type="button" data-edit-order="1"'+(g.status==='Hủy'?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Chỉnh sửa toàn bộ đơn</button><button type="button" data-duplicate-order="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3M14.5 11.5v6M11.5 14.5h6"/></svg>Nhân bản đơn</button><button type="button" data-add="'+esc(g.code)+'"'+(g.status==='Hủy'?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2M13 5v5M10.5 7.5h5"/></svg>Thêm món vào đơn</button><button type="button" class="is-danger" data-delete-order><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 20H9l-5.3-5.3a1.5 1.5 0 0 1 0-2.1l8.9-8.9a1.5 1.5 0 0 1 2.1 0l5.7 5.7a1.5 1.5 0 0 1 0 2.1L12.5 20.5"/><path d="M7 11.5 15 19.5"/></svg>Xóa đơn</button></div></div></div></td></tr>'+(narrow?'':'<tr class="order-detail" style="--line-color:'+appLine(g.app)+'" data-key="'+esc(g.key)+'" data-detail="'+esc(g.key)+'"'+(open?'':' hidden')+'><td colspan="8">'+detail+'</td></tr>');
+      '<td class="col-actions"><div class="table-actions"><button type="button" class="icon-action" data-edit-order="1" title="Chỉnh sửa toàn bộ đơn" aria-label="Chỉnh sửa toàn bộ đơn"'+(isOrderClosed(g)?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></button><button type="button" class="icon-action print-action '+(g.status==='Mới'?'is-pending':'')+'" data-print-order title="In tem" aria-label="In tem"'+(!g.qty||g.status==='Hủy'?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></button><div class="order-more-wrap"><button type="button" class="icon-action" data-more-toggle aria-expanded="false" title="Thao tác khác" aria-label="Thao tác khác"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><div class="order-more-menu" hidden><button type="button" data-duplicate-order="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3M14.5 11.5v6M11.5 14.5h6"/></svg>Nhân bản đơn</button><button type="button" data-add="'+esc(g.code)+'"'+(isOrderClosed(g)?' disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2M13 5v5M10.5 7.5h5"/></svg>Thêm món vào đơn</button><button type="button" class="is-danger" data-delete-order><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 20H9l-5.3-5.3a1.5 1.5 0 0 1 0-2.1l8.9-8.9a1.5 1.5 0 0 1 2.1 0l5.7 5.7a1.5 1.5 0 0 1 0 2.1L12.5 20.5"/><path d="M7 11.5 15 19.5"/></svg>Xóa đơn</button></div></div></div></td></tr>'+(narrow?'':'<tr class="order-detail" style="--line-color:'+appLine(g.app)+'" data-key="'+esc(g.key)+'" data-detail="'+esc(g.key)+'"'+(open?'':' hidden')+'><td colspan="8">'+detail+'</td></tr>');
   }).join('')+'</tbody></table></div>';
   var pageButtons='',pageStart=Math.max(1,Math.min(currentOrderPage-2,totalPages-4)),pageEnd=Math.min(totalPages,pageStart+4);
   for(var p=pageStart;p<=pageEnd;p++)pageButtons+='<button type="button" class="page-number '+(p===currentOrderPage?'active':'')+'" data-order-page="'+p+'" aria-current="'+(p===currentOrderPage?'page':'false')+'">'+p+'</button>';
@@ -1582,6 +1585,8 @@ function addOrSave(){
   $('fErr').textContent='';
   var code=f.code.trim();
   var exist=lines.filter(function(l){return l.date===f.date&&l.code===code})[0];
+  var cur=editing&&lines.filter(function(l){return l.id===editing})[0];
+  if(isDelivered(f.date,code)||(cur&&isDelivered(cur.date,cur.code))){$('fErr').textContent='Đơn đã giao, không thể chỉnh sửa.';return}
   var rec;
   if(editing){var old=lines.filter(function(l){return l.id===editing})[0];rec=Object.assign({},old)}
   else rec={id:newId(),createdAt:Date.now(),status:exist&&exist.statusLocked?exist.status:'Mới',statusLocked:!!(exist&&exist.statusLocked)};
@@ -1693,6 +1698,7 @@ function oeSave(){
     }
     oeSaveImport(code,app,date,time);return;
   }
+  if(oe.src.some(function(x){return isDelivered(x.date,x.code)})){err.textContent='Đơn đã giao, không thể chỉnh sửa.';return}
   var own=oe.src.map(function(x){return x.id});
   if(lines.some(function(x){return own.indexOf(x.id)<0&&x.date===date&&x.code===code})){err.textContent='Mã đơn này đã có trong ngày đã chọn.';return}
   var first=oe.src[0],kept={};
@@ -1712,6 +1718,7 @@ function oeSaveImport(code,app,date,time){
   if(taken&&(activePage==='intake'||window.matchMedia('(max-width:640px)').matches)){
     $('oeErr').textContent='Đơn '+code+' ngày '+vnDate(date)+' đã có. Muốn thêm món, hãy sửa đơn trên máy tính.';return;
   }
+  if(isDelivered(date,code)){$('oeErr').textContent='Đơn '+code+' đã giao, không thể thêm món.';return}
   var known={},dup=0,stamp=Date.now();
   var same=lines.filter(function(l){return l.date===date&&l.app===app&&String(l.code||'').trim().toLowerCase()===code.toLowerCase()});
   same.forEach(function(l){var k=importSignature(l);known[k]=(known[k]||0)+1});
@@ -2211,7 +2218,7 @@ document.addEventListener('click',function(e){
       b.setAttribute('aria-expanded',String(!!open));return;
     }
     if(b.dataset.deleteOrder!==undefined){requestDeleteOrders(new Set([key]));return}
-    if(b.dataset.editOrder!==undefined&&g){b.closest('.order-more-menu').hidden=true;openOrderEdit(g);return}
+    if(b.dataset.editOrder!==undefined&&g){openOrderEdit(g);return}
     if(b.dataset.duplicateOrder!==undefined&&g){
       var ids={};g.lines.forEach(function(x){ids[x.id]=1});
       var newCode=g.code+'-'+(Math.floor(Math.random()*90)+10),copies=lines.filter(function(x){return ids[x.id]}).map(function(x,i){var c=Object.assign({},x);c.id=newId();c.code=newCode;c.status='Mới';c.createdAt=Date.now()+i;delete c.sample;return c});
