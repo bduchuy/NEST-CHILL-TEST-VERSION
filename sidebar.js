@@ -1,4 +1,4 @@
-/* Sidebar máy tính: thu gọn/mở rộng và "tab" trượt theo mục đang chọn. */
+/* Sidebar máy tính: thu gọn/mở rộng và "tab" đi theo mục đang chọn. */
 (function () {
   var nav = document.querySelector('.navdropdown'), panel = document.getElementById('navDropdown');
   if (!nav || !panel) return;
@@ -36,6 +36,8 @@
     });
   }
 
+  var current = null;
+
   /* Đặt tab vào mục đang chọn; mục nằm trong Cài đặt đang đóng thì đặt vào nút Cài đặt */
   function place() {
     var on = panel.querySelector('button[aria-current="page"]');
@@ -50,6 +52,12 @@
     ind.style.height = on.offsetHeight + 'px';
     ind.style.transform = 'translateY(' + top + 'px)';
     ind.style.opacity = '1';
+    if (on !== current) {
+      current = on;
+      ind.classList.remove('side-grow');
+      void ind.offsetWidth;
+      ind.classList.add('side-grow');
+    }
   }
 
   function setMini(mini, save) {
