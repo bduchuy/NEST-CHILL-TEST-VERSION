@@ -2829,6 +2829,9 @@ function resetMenuEditor(){
   pendingMenuPhoto='';setMenuPhotoPreview('');
 }
 var menuFilter={q:'',g:''};
+/* Nhóm món đang thu gọn, nhớ lại trên máy này */
+var MENU_COLLAPSE_KEY='nestchill.menuCollapsed',menuCollapsed=new Set();
+try{menuCollapsed=new Set(JSON.parse(localStorage.getItem(MENU_COLLAPSE_KEY)||'[]'))}catch(e){}
 var foldText=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')};
 function renderMenuAdmin(){
   $('menuCount').textContent=MENU.length+' món';
@@ -2851,7 +2854,10 @@ function renderMenuAdmin(){
   $('menuAdminList').innerHTML=used.filter(function(g){return !menuFilter.g||g===menuFilter.g}).map(function(group){
     var items=MENU.filter(function(item){return item.g===group&&(!q||foldText(menuDisplayName(item)).indexOf(q)>=0)});
     if(!items.length)return '';
-    return '<section class="menu-admin-group"><h3><span>'+esc(group)+'</span><small>'+items.length+' món</small></h3><div class="menu-cards">'+items.map(function(item){
+    /* Đang tìm kiếm thì luôn mở để không giấu mất kết quả */
+    var closed=!q&&menuCollapsed.has(group),label=(closed?'Mở rộng':'Thu gọn')+' nhóm '+group;
+    var toggle=q?'':'<button type="button" class="mg-toggle" data-mcollapse="'+esc(group)+'" aria-expanded="'+!closed+'" aria-label="'+esc(label)+'" title="'+esc(label)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
+    return '<section class="menu-admin-group'+(closed?' is-collapsed':'')+'"><h3><span>'+esc(group)+'</span><small>'+items.length+' món</small>'+toggle+'</h3><div class="menu-cards"'+(closed?' hidden':'')+'>'+items.map(function(item){
       var sizes=Object.keys(item.p),min=Math.min.apply(null,sizes.map(function(s){return item.p[s]})),photo=menuPhotoSrc(item);
       var sizesHtml=sizes.length>1
         ?'<div class="mi-sizes">'+sizes.map(function(size){return '<span class="mi-size"><span>'+esc(size)+'</span><em>'+money(item.p[size])+'</em></span>'}).join('')+'</div>'
@@ -2865,6 +2871,16 @@ function renderMenuAdmin(){
   }).join('')||'<div class="empty-mini">'+(MENU.length?'Không có món nào khớp bộ lọc.':'Chưa có món nào. Hãy thêm món mới hoặc nhập từ ảnh menu.')+'</div>';
   $('optionsAdmin').innerHTML=[{name:'Đá',values:ICE,kind:'ice'},{name:'Độ ngọt',values:SWEET,kind:'sweet'},{name:'Ghi chú nhanh',values:NOTES,kind:'notes'}].concat(EXTRA_OPTIONS.map(function(o,i){return {name:o.name,values:o.values,kind:'extra',index:i}})).map(function(o){return '<div class="options-admin-card"><div class="category-head"><b>'+esc(o.name)+'</b>'+(o.kind==='extra'?'<button class="btn small danger" type="button" data-remove-option="'+o.index+'">Xóa nhóm</button>':'')+'</div><div class="field"><textarea rows="4" data-option-kind="'+o.kind+'" data-option-index="'+(o.index==null?'':o.index)+'">'+esc(o.values.join('\n'))+'</textarea></div></div>'}).join('');
 }
+/* Bấm icon hoặc cả dòng tên nhóm để thu gọn / mở rộng */
+$('menuAdminList').addEventListener('click',function(e){
+  var head=e.target.closest('.menu-admin-group>h3'),b=head&&head.querySelector('[data-mcollapse]');if(!b)return;
+  var group=b.dataset.mcollapse;
+  if(menuCollapsed.has(group))menuCollapsed.delete(group);else menuCollapsed.add(group);
+  try{localStorage.setItem(MENU_COLLAPSE_KEY,JSON.stringify(Array.from(menuCollapsed)))}catch(err){}
+  renderMenuAdmin();
+  var again=Array.prototype.filter.call($('menuAdminList').querySelectorAll('[data-mcollapse]'),function(x){return x.dataset.mcollapse===group})[0];
+  if(again)again.focus({preventScroll:true});
+});
 $('menuSearch').addEventListener('input',function(e){menuFilter.q=e.target.value;renderMenuAdmin()});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-mgroup]');if(b){menuFilter.g=b.dataset.mgroup;renderMenuAdmin()}});
 function editMenuItem(name){

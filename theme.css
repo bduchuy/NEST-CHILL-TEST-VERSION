@@ -3478,3 +3478,13 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-orders .advanced-filter>summary{gap:5px;padding:0 7px}
 #page-orders .advanced-filter>summary:after{flex:none}
 #page-orders .advanced-filter>summary svg{flex:none}
+
+/* ---------- Thực đơn: thu gọn / mở rộng từng nhóm ---------- */
+#page-menu .menu-admin-group>h3:has(.mg-toggle){cursor:pointer;user-select:none}
+#page-menu .mg-toggle{order:9;display:grid;place-items:center;flex:none;width:34px;height:34px;min-height:34px;padding:0;border:1px solid #d3b89a;border-radius:8px;background:#fffbf6;color:var(--burgundy-800);cursor:pointer}
+#page-menu .mg-toggle:hover{background:#f3e3d3}
+#page-menu .mg-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}
+#page-menu .mg-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+#page-menu .menu-cards[hidden]{display:none!important}
+#page-menu .menu-admin-group.is-collapsed{padding-bottom:6px}
+#page-menu .menu-admin-group.is-collapsed>h3{margin-bottom:0}
