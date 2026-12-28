@@ -3431,3 +3431,39 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 .col-filter-menu button:hover,.col-filter-menu button:focus-visible{background:#f3e3d3}
 .col-filter-menu button[aria-checked="true"]{color:#8a1c2c;font-weight:700}
 .col-filter-menu small{font-size:11px;font-weight:400;opacity:.6}
+
+/* ---------- Đơn hàng: mỗi đơn một dòng, bấm để xổ chi tiết ---------- */
+#page-orders .orders-table tr.order-row{cursor:pointer}
+#page-orders .ox-toggle{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:4px 0;border:0;background:transparent;color:#50342e;font:600 12px var(--font);text-align:left;cursor:pointer}
+#page-orders .ox-summary{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-orders .ox-toggle em{flex:none;padding:2px 9px;border-radius:99px;background:#f5e6df;color:var(--burgundy-800);font-style:normal;font-size:11px;white-space:nowrap}
+#page-orders .ox-toggle svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page-orders .ox-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+#page-orders .orders-table tr.order-detail>td{width:auto;padding:4px 18px 14px 50px;border-bottom:1px solid rgba(176,132,92,.19);background:#fffdf9}
+#page-orders .orders-table tr.order-detail[hidden],#page-orders .ox-detail[hidden]{display:none}
+#page-orders .ox-lines.is-multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+#page-orders .ox-line{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 0;border-bottom:1px dashed #e0ccb4}
+#page-orders .ox-line.is-cancelled .ox-main,#page-orders .ox-line.is-cancelled .ox-price{opacity:.55;text-decoration:line-through}
+#page-orders .ox-main{flex:1;min-width:0}
+#page-orders .ox-name{color:#2b1a14;font-size:12.5px}
+#page-orders .ox-name span,#page-orders .ox-main small{color:#7a5d4f;font-size:11px}
+#page-orders .ox-main small{display:block;margin-top:2px}
+#page-orders .ox-name input{width:52px;height:26px;min-height:0;margin-left:2px;padding:0 4px;border:1px solid #cdb7a3;border-radius:6px;background:#fff;text-align:center;font:600 12px var(--font)}
+#page-orders .ox-price{flex:none;font-size:13px}
+#page-orders .ox-line .table-item-actions{display:flex;flex:none;gap:6px;margin:0;opacity:1;visibility:visible}
+#page-orders .ox-line .table-item-actions button{padding:4px 9px;border:1px solid #d3b89a;border-radius:6px;background:#fffbf6;color:#4a2418;font-size:11px;cursor:pointer}
+#page-orders .ox-line .table-item-actions button:disabled{opacity:.4;cursor:not-allowed}
+#page-orders .ox-foot{display:flex;align-items:center;gap:18px;padding-top:10px;font-size:12px;color:#6a5348}
+#page-orders .ox-foot span{margin-left:auto}
+#page-orders .ox-foot b,#page-orders .ox-foot strong{color:var(--burgundy-800)}
+#page-orders .ox-foot strong{font-size:16px}
+@media(max-width:900px){
+  #page-orders .ox-lines.is-multi{display:block}
+  #page-orders .ox-line{flex-wrap:wrap}
+  #page-orders .ox-main{flex-basis:100%}
+  #page-orders .ox-line .table-item-actions{margin-left:auto}
+}
+/* mũi tên nút Bộ lọc nâng cao không được co lại (bị co sẽ chỉ còn một nét như ký tự thừa) */
+#page-orders .advanced-filter>summary{gap:5px;padding:0 7px}
+#page-orders .advanced-filter>summary:after{flex:none}
+#page-orders .advanced-filter>summary svg{flex:none}
