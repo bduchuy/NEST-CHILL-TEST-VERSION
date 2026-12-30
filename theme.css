@@ -2934,7 +2934,7 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 :is(#page-orders,#page-dashboard,.dt-layer) .date-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:300;box-sizing:border-box;width:304px;padding:14px;border:1px solid #e6d6c6;border-radius:16px;background:#fffdf9;box-shadow:0 22px 48px -14px rgba(58,26,20,.34);cursor:default}
 :is(#page-orders,#page-dashboard,.dt-layer) .date-pop[hidden]{display:none}
 :is(#page-orders,#page-dashboard,.dt-layer) .dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-:is(#page-orders,#page-dashboard,.dt-layer) .dp-head b{font-family:var(--serif);font-size:17px;color:#6b1423}
+:is(#page-orders,#page-dashboard,.dt-layer) .dp-head b{font-family:var(--font);font-size:15.5px;font-weight:700;color:#6b1423}
 :is(#page-orders,#page-dashboard,.dt-layer) .dp-nav{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #e6d6c6;border-radius:9px;background:#fff;color:#6b1423;cursor:pointer}
 :is(#page-orders,#page-dashboard,.dt-layer) .date-pop .dp-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :is(#page-orders,#page-dashboard,.dt-layer) .dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -2957,10 +2957,9 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 :is(#page-orders,#page-dashboard,.dt-layer) .dp-day{height:32px}
 :is(#page-orders,#page-dashboard,.dt-layer) .dp-head{margin-bottom:8px}
 
-/* Đồng hồ: bề rộng cố định để ô tìm kiếm không xê dịch; dùng font Patriot nếu có */
-@font-face{font-family:"NC Patriot";src:local("Patriot"),local("Patriot Regular"),local("Patriot-Regular")}
+/* Đồng hồ: bề rộng cố định để ô tìm kiếm không xê dịch */
 #todayPill{flex:0 0 auto;width:268px;box-sizing:border-box;overflow:hidden}
-#todayPill #todayTxt{font-family:"NC Patriot",var(--font);font-variant-numeric:tabular-nums}
+#todayPill #todayTxt{font-family:var(--font);font-variant-numeric:tabular-nums}
 @media(max-width:700px){#todayPill{width:230px;font-size:12px}}
 /* Sidebar: Cài đặt và mục con */
 .nav-group{position:relative;display:flex;flex-direction:column;gap:4px}
@@ -3488,3 +3487,7 @@ input:focus,select:focus,textarea:focus{border-color:#a7835b;box-shadow:0 0 0 3p
 #page-menu .menu-cards[hidden]{display:none!important}
 #page-menu .menu-admin-group.is-collapsed{padding-bottom:6px}
 #page-menu .menu-admin-group.is-collapsed>h3{margin-bottom:0}
+
+/* Chữ số cao bằng nhau ở mọi nơi: Playfair Display mặc định dùng số kiểu cổ (cao thấp lệch nhau).
+   Dùng font-feature-settings để không bị các quy tắc tabular-nums ghi đè. */
+html body{font-feature-settings:"lnum" 1}
